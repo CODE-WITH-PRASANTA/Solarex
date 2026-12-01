@@ -1,0 +1,338 @@
+/* =========================================================
+   Topbar.css  —  Elite Solar Solutions
+   All class names start with "Topbar"
+   ========================================================= */
+
+.Topbar {
+  --Topbar-green: #39a900;
+  --Topbar-green-bright: #6fe03a;
+  --Topbar-green-dark: #0d5c18;
+  --Topbar-green-deep: #08430f;
+  --Topbar-text: #ffffff;
+  --Topbar-muted: rgba(255, 255, 255, 0.78);
+  --Topbar-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  position: relative;
+  z-index: 1001;
+  width: 100%;
+
+  /* Height-agnostic collapse: 1fr -> 0fr */
+  display: grid;
+  grid-template-rows: 1fr;
+  visibility: visible;
+
+  background: linear-gradient(
+    100deg,
+    var(--Topbar-green-deep) 0%,
+    var(--Topbar-green-dark) 45%,
+    #167a0b 100%
+  );
+  color: var(--Topbar-text);
+  font-family: inherit;
+
+  transition:
+    grid-template-rows 0.45s var(--Topbar-ease),
+    opacity 0.35s ease,
+    visibility 0s linear 0s;
+}
+
+.Topbar *,
+.Topbar *::before,
+.Topbar *::after {
+  box-sizing: border-box;
+}
+
+/* Subtle highlight line along the bottom edge */
+.Topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(111, 224, 58, 0.7) 30%,
+    rgba(111, 224, 58, 0.7) 70%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Hidden state (after scrolling) */
+.Topbar.Topbar--hidden {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.45s var(--Topbar-ease),
+    opacity 0.3s ease,
+    visibility 0s linear 0.45s;
+}
+
+.Topbar .Topbar__wrapper {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.Topbar .Topbar__container {
+  width: 100%;
+  max-width: 1500px;
+  min-height: 44px;
+  margin: 0 auto;
+  padding: 6px clamp(16px, 2.5vw, 36px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+/* ---------- Left: contacts ---------- */
+
+.Topbar .Topbar__contacts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Topbar .Topbar__contact {
+  margin: 0;
+  padding: 0;
+}
+
+.Topbar .Topbar__contact + .Topbar__contact {
+  position: relative;
+}
+
+.Topbar .Topbar__contact + .Topbar__contact::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-50%);
+}
+
+.Topbar .Topbar__contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 4px 0;
+
+  color: var(--Topbar-text);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+.Topbar .Topbar__contact-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 26px;
+  height: 26px;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--Topbar-green-bright);
+  font-size: 11px;
+
+  transition:
+    background 0.3s var(--Topbar-ease),
+    color 0.3s var(--Topbar-ease),
+    transform 0.3s var(--Topbar-ease);
+}
+
+.Topbar .Topbar__contact-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.Topbar .Topbar__contact-link:hover,
+.Topbar .Topbar__contact-link:focus-visible {
+  color: var(--Topbar-green-bright);
+}
+
+.Topbar .Topbar__contact-link:hover .Topbar__contact-icon,
+.Topbar .Topbar__contact-link:focus-visible .Topbar__contact-icon {
+  background: var(--Topbar-green-bright);
+  color: var(--Topbar-green-deep);
+  transform: scale(1.1) rotate(-6deg);
+}
+
+/* ---------- Right: socials ---------- */
+
+.Topbar .Topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.Topbar .Topbar__socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Topbar .Topbar__social {
+  margin: 0;
+  padding: 0;
+}
+
+.Topbar .Topbar__social-link {
+  display: grid;
+  place-items: center;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--Topbar-text);
+  font-size: 12px;
+  text-decoration: none;
+
+  transition:
+    background 0.3s var(--Topbar-ease),
+    color 0.3s var(--Topbar-ease),
+    transform 0.3s var(--Topbar-ease);
+}
+
+.Topbar .Topbar__social-link:hover,
+.Topbar .Topbar__social-link:focus-visible {
+  background: var(--Topbar-green-bright);
+  color: var(--Topbar-green-deep);
+  transform: translateY(-2px);
+}
+
+/* ---------- Focus ---------- */
+
+.Topbar a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* Small laptops */
+@media (max-width: 1024px) {
+  .Topbar .Topbar__contacts {
+    gap: 4px 22px;
+  }
+
+  .Topbar .Topbar__contact-link {
+    font-size: 13.5px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .Topbar .Topbar__container {
+    gap: 8px 16px;
+  }
+}
+
+/* Phones: centre contacts, hide socials */
+@media (max-width: 640px) {
+  .Topbar .Topbar__container {
+    justify-content: center;
+    padding: 6px 14px;
+  }
+
+  .Topbar .Topbar__actions {
+    display: none;
+  }
+
+  .Topbar .Topbar__contacts {
+    justify-content: center;
+    gap: 2px 20px;
+    width: 100%;
+  }
+
+  .Topbar .Topbar__contact + .Topbar__contact::before {
+    left: -11px;
+  }
+
+  .Topbar .Topbar__contact-link {
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .Topbar .Topbar__contact-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+}
+
+/* Small phones: stack and tighten */
+@media (max-width: 420px) {
+  .Topbar .Topbar__contacts {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 2px 10px;
+  }
+
+  .Topbar .Topbar__contact + .Topbar__contact::before {
+    display: none;
+  }
+
+  .Topbar .Topbar__contact-link {
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .Topbar .Topbar__contact-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 9px;
+  }
+}
+
+/* Very small phones (≤340px): icons stay, stack vertically */
+@media (max-width: 340px) {
+  .Topbar .Topbar__contacts {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1600px) {
+  .Topbar .Topbar__container {
+    max-width: 1680px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .Topbar,
+  .Topbar *,
+  .Topbar *::before,
+  .Topbar *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

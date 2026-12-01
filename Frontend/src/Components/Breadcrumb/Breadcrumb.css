@@ -1,0 +1,175 @@
+
+.solar-breadcrumb {
+  width: 100%;
+  min-height: 260px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Overlay */
+
+.solar-breadcrumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.25),
+    rgba(255, 255, 255, 0.02)
+  );
+  z-index: 1;
+}
+
+/* Container */
+
+.solar-breadcrumb-container {
+  width: 100%;
+  max-width: 1320px;
+  padding: 40px 25px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Content */
+
+.solar-breadcrumb-content {
+  max-width: 550px;
+}
+
+/* Heading */
+
+.solar-breadcrumb-content h1 {
+  font-size: 46px;
+  font-weight: 800;
+  color: #101d35;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  letter-spacing: -1px;
+}
+
+/* Description */
+
+.solar-breadcrumb-content p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #29364a;
+  font-weight: 500;
+  max-width: 450px;
+  margin-bottom: 22px;
+}
+
+/* Navigation */
+
+.breadcrumb-navigation {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 11px 18px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(39, 170, 55, 0.15);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* Links */
+
+.breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #27364a;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.breadcrumb-link:hover {
+  color: #239b32;
+}
+
+.breadcrumb-home {
+  color: #24a53b;
+  font-size: 15px;
+}
+
+/* Arrow */
+
+.breadcrumb-arrow {
+  font-size: 11px;
+  color: #7c8b81;
+}
+
+/* Current Page */
+
+.breadcrumb-current {
+  color: #209c32;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+  .solar-breadcrumb {
+    min-height: 230px;
+    background-position: 65% center;
+  }
+
+  .solar-breadcrumb-content h1 {
+    font-size: 38px;
+  }
+
+  .solar-breadcrumb-container {
+    padding: 35px 25px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+  .solar-breadcrumb {
+    min-height: 200px;
+    background-position: 65% center;
+  }
+
+  .solar-breadcrumb-container {
+    padding: 30px 18px;
+  }
+
+  .solar-breadcrumb-content {
+    max-width: 100%;
+  }
+
+  .solar-breadcrumb-content h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+  }
+
+  .solar-breadcrumb-content p {
+    font-size: 13px;
+    max-width: 280px;
+    margin-bottom: 15px;
+  }
+
+  .breadcrumb-navigation {
+    gap: 8px;
+    padding: 9px 13px;
+  }
+
+  .breadcrumb-link,
+  .breadcrumb-current {
+    font-size: 12px;
+  }
+
+  .breadcrumb-arrow {
+    font-size: 9px;
+  }
+}
