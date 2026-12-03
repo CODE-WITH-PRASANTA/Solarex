@@ -1,0 +1,208 @@
+.slx-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  opacity: 1;
+  transition: opacity var(--fade) ease;
+}
+.slx-loader--hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slx-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 2vw, 14px);
+}
+
+/* stage = square jisme emblem, orbits aur rays hain */
+.slx-stage {
+  --s: clamp(220px, 56vw, 320px);
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  margin-bottom: clamp(4px, 1.5vw, 12px);
+}
+
+.slx-glow {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 170, 40, 0.45), rgba(244, 170, 40, 0) 70%);
+  filter: blur(10px);
+  opacity: 0;
+  animation: slxGlow 1.6s ease-in-out infinite alternate, slxFade 0.5s ease forwards;
+}
+
+/* ---------- Emblem ---------- */
+.slx-emblem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--s) * 0.4);
+  height: calc(var(--s) * 0.4);
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(244, 160, 30, 0.45));
+}
+.slx-disc {
+  transform-origin: 100px 100px;
+  transform: scale(0.4);
+  opacity: 0;
+  animation: slxDisc 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+.slx-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: slxDraw 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.slx-stroke.s1 { animation-delay: 0.40s; }
+.slx-stroke.s2 { animation-delay: 0.52s; }
+.slx-stroke.s3 { animation-delay: 0.64s; }
+.slx-stroke.s4 { animation-delay: 0.50s; animation-duration: 0.9s; }
+.slx-stroke.s5 { animation-delay: 0.78s; }
+.slx-stroke.s6 { animation-delay: 0.90s; }
+
+/* ---------- Orbits ---------- */
+.slx-orbit {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+}
+.slx-orbit--cw {
+  inset: 0;
+  animation: slxCW 1.2s linear infinite, slxFade 0.5s ease 0.15s forwards;
+}
+.slx-orbit--ccw {
+  inset: 9%;
+  animation: slxCCW 1.6s linear infinite, slxFade 0.5s ease 0.3s forwards;
+}
+.slx-arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+}
+/* clockwise: head upar, trail uske peeche */
+.slx-orbit--cw .slx-arc {
+  background: conic-gradient(from 0deg, rgba(244, 194, 74, 0) 0deg, rgba(232, 138, 0, 0.25) 140deg, #f4c24a 335deg, #fff3c4 360deg);
+}
+/* anti-clockwise: head upar, trail uske peeche */
+.slx-orbit--ccw .slx-arc {
+  background: conic-gradient(from 0deg, #fff3c4 0deg, #f4c24a 25deg, rgba(232, 138, 0, 0.25) 220deg, rgba(244, 194, 74, 0) 300deg, rgba(244, 194, 74, 0) 360deg);
+}
+.slx-dot {
+  position: absolute;
+  top: -3.5px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #fff3c4;
+  box-shadow: 0 0 10px 3px rgba(244, 194, 74, 0.95), 0 0 24px 8px rgba(232, 138, 0, 0.55);
+}
+
+/* ---------- Rays ---------- */
+.slx-ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: calc(var(--s) * var(--L));
+  margin: calc(var(--s) * var(--L) / -2) 0 0 -1px;
+  border-radius: 2px;
+  background: linear-gradient(to top, rgba(244, 194, 74, 0), #f4c24a 55%, #fff3c4);
+  opacity: 0;
+  transform: rotate(var(--a)) translateY(calc(var(--s) * -0.3)) scaleY(0.2);
+  animation: slxRay 1.2s ease-in-out var(--dl) infinite;
+}
+
+/* ---------- Wordmark ---------- */
+.slx-word {
+  display: flex;
+  font-family: "Trebuchet MS", "Segoe UI", "Gill Sans", Calibri, sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 6.4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+.slx-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(6px);
+  background: linear-gradient(90deg, #f6d27a 0%, #f0b43a 35%, #e88a00 70%, #c25e00 100%);
+  background-size: 700% 100%;
+  background-position: calc(var(--i) * 16.666%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: slxLetter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.8s + var(--i) * 0.08s);
+}
+.slx-tag {
+  font-family: "Trebuchet MS", "Segoe UI", Calibri, sans-serif;
+  font-size: clamp(0.6rem, 2vw, 0.8rem);
+  color: #f0c46a;
+  white-space: nowrap;
+  opacity: 0;
+  animation: slxTag 0.9s ease 1.4s forwards;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes slxCW  { to { transform: rotate(360deg); } }
+@keyframes slxCCW { to { transform: rotate(-360deg); } }
+@keyframes slxFade { to { opacity: 1; } }
+@keyframes slxGlow {
+  from { transform: scale(0.9); }
+  to   { transform: scale(1.1); }
+}
+@keyframes slxDisc {
+  0%   { opacity: 0; transform: scale(0.4) rotate(-40deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes slxDraw { to { stroke-dashoffset: 0; } }
+@keyframes slxRay {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(var(--s) * -0.3)) scaleY(0.2);
+  }
+  35% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(var(--s) * -0.47)) scaleY(1);
+  }
+}
+@keyframes slxLetter {
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes slxTag {
+  from { opacity: 0; letter-spacing: 0.4em; }
+  to   { opacity: 0.95; letter-spacing: 0.12em; }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .slx-orbit, .slx-ray, .slx-glow { animation: none !important; }
+  .slx-orbit { opacity: 1; }
+  .slx-ray { display: none; }
+  .slx-disc, .slx-stroke, .slx-letter, .slx-tag {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

@@ -1,13 +1,23 @@
+
 /* =========================================================
    HomeAbout – Famous Power
-   Colours: green #1d9a1d, dark #0d1b12, sky #d6ecfb
+   Premium Burgundy / Orange / Golden Theme
    ========================================================= */
 
 .HomeAbout {
-  --HomeAbout-green: #1d9a1d;
-  --HomeAbout-green-dark: #0f7a1a;
-  --HomeAbout-dark: #0d1b12;
-  --HomeAbout-text: #2f3a33;
+  --HomeAbout-burgundy: #650D18;
+  --HomeAbout-burnt: #A83B16;
+  --HomeAbout-copper: #C65A27;
+  --HomeAbout-orange: #DF812D;
+  --HomeAbout-saffron: #E9A83B;
+  --HomeAbout-gold: #F2C75C;
+  --HomeAbout-cream: #F8EBD5;
+  --HomeAbout-white: #FFFFFF;
+
+  --HomeAbout-green: #650D18;
+  --HomeAbout-green-dark: #A83B16;
+  --HomeAbout-dark: #3D1715;
+  --HomeAbout-text: #79574D;
 
   position: relative;
   width: 100%;
@@ -16,7 +26,7 @@
   font-family: "Poppins", "Plus Jakarta Sans", "Segoe UI", sans-serif;
   background:
     radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.9), transparent 45%),
-    linear-gradient(180deg, #d6ecfb 0%, #eaf6fd 45%, #f7fcf5 100%);
+    linear-gradient(180deg, #F8EBD5 0%, #FFFFFF 45%, #F8EBD5 100%);
   box-sizing: border-box;
 }
 
@@ -31,6 +41,7 @@
 }
 
 /* ---------- Layout ---------- */
+
 .HomeAbout-container {
   position: relative;
   z-index: 2;
@@ -44,6 +55,7 @@
 }
 
 /* ---------- Decorative leaves ---------- */
+
 .HomeAbout-leaf {
   position: absolute;
   z-index: 1;
@@ -51,11 +63,13 @@
   transform-origin: top left;
   animation: HomeAbout-sway 6s ease-in-out infinite;
 }
+
 .HomeAbout-leaf-top {
   top: 0;
   left: 0;
   width: 100px;
 }
+
 .HomeAbout-leaf-left {
   top: 210px;
   left: 0;
@@ -64,20 +78,25 @@
 }
 
 /* ---------- Content ---------- */
+
 .HomeAbout-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 8px 18px 8px 13px;
   border-radius: 50px;
-  background: #dff3d9;
-  color: var(--HomeAbout-green-dark);
+  background: #F8EBD5;
+  color: #A83B16;
+  border: 1px solid rgba(101, 13, 24, 0.12);
   font-weight: 600;
   font-size: 15.5px;
+  box-shadow: 0 5px 15px rgba(101, 13, 24, 0.08);
 }
+
 .HomeAbout-badge svg {
   width: 16px;
   height: 16px;
+  color: #C65A27;
 }
 
 .HomeAbout-title {
@@ -88,29 +107,42 @@
   font-weight: 800;
   letter-spacing: -1.3px;
 }
+
 .HomeAbout-title-dark,
 .HomeAbout-title-green {
   display: block;
 }
+
 .HomeAbout-title-dark {
-  color: var(--HomeAbout-dark);
+  color: #650D18;
 }
+
 .HomeAbout-title-green {
-  background: linear-gradient(90deg, #0f7a1a, #2fb82f);
+  background: linear-gradient(
+    90deg,
+    #650D18 0%,
+    #A83B16 35%,
+    #C65A27 60%,
+    #E9A83B 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
 .HomeAbout-underline {
   width: 190px;
   height: 18px;
   margin-top: 6px;
   margin-left: 16px;
 }
+
 .HomeAbout-underline path {
+  stroke: #DF812D;
   stroke-dasharray: 260;
   stroke-dashoffset: 260;
 }
+
 .HomeAbout-visible .HomeAbout-underline path {
   animation: HomeAbout-draw 1.1s 0.9s ease forwards;
 }
@@ -120,7 +152,7 @@
   font-size: clamp(17px, 1.9vw, 24px);
   font-weight: 600;
   line-height: 1.3;
-  color: var(--HomeAbout-dark);
+  color: #650D18;
 }
 
 .HomeAbout-text {
@@ -128,16 +160,18 @@
   max-width: 610px;
   font-size: clamp(14.5px, 1.1vw, 17px);
   line-height: 1.65;
-  color: var(--HomeAbout-text);
+  color: #79574D;
 }
 
 /* ---------- Features ---------- */
+
 .HomeAbout-features {
   margin-top: 28px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   max-width: 630px;
 }
+
 .HomeAbout-feature {
   display: flex;
   flex-direction: column;
@@ -146,6 +180,7 @@
   padding: 0 8px;
   position: relative;
 }
+
 .HomeAbout-feature:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -153,42 +188,53 @@
   top: 8px;
   height: 76px;
   width: 1px;
-  background: #cfd9d0;
+  background: rgba(101, 13, 24, 0.18);
 }
+
 .HomeAbout-feature-icon {
   width: 66px;
   height: 66px;
   border-radius: 19px;
   display: grid;
   place-items: center;
-  color: var(--HomeAbout-green);
-  background: linear-gradient(145deg, #e9f9e3, #c9ecc0);
-  box-shadow: 0 8px 18px rgba(40, 150, 40, 0.18), inset 0 1px 0 #fff;
+  color: #A83B16;
+  background: linear-gradient(145deg, #FFFFFF, #F8EBD5);
+  border: 1px solid rgba(198, 90, 39, 0.16);
+  box-shadow:
+    0 8px 18px rgba(101, 13, 24, 0.12),
+    inset 0 1px 0 #FFFFFF;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
+
 .HomeAbout-feature-icon svg {
   width: 34px;
   height: 34px;
 }
+
 .HomeAbout-feature:hover .HomeAbout-feature-icon {
   transform: translateY(-6px) rotate(-4deg);
-  box-shadow: 0 14px 26px rgba(40, 150, 40, 0.3);
+  color: #650D18;
+  background: linear-gradient(145deg, #F2C75C, #E9A83B);
+  box-shadow: 0 14px 26px rgba(168, 59, 22, 0.24);
 }
+
 .HomeAbout-feature-text {
   margin: 10px 0 0;
   font-size: 14.5px;
   font-weight: 500;
   line-height: 1.3;
-  color: var(--HomeAbout-dark);
+  color: #650D18;
 }
 
 /* ---------- Buttons ---------- */
+
 .HomeAbout-buttons {
   margin-top: 30px;
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
 }
+
 .HomeAbout-btn {
   display: inline-flex;
   align-items: center;
@@ -202,68 +248,81 @@
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
+
 .HomeAbout-btn svg {
   width: 18px;
   height: 18px;
   transition: transform 0.3s ease;
 }
+
 .HomeAbout-btn-primary {
-  color: #fff;
-  background: linear-gradient(180deg, #22b422, #0f8a1a);
-  box-shadow: 0 10px 22px rgba(20, 140, 30, 0.35);
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #650D18 0%, #A83B16 60%, #C65A27 100%);
+  box-shadow: 0 10px 22px rgba(101, 13, 24, 0.30);
 }
+
 .HomeAbout-btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 16px 28px rgba(20, 140, 30, 0.45);
+  background: linear-gradient(135deg, #A83B16, #DF812D);
+  box-shadow: 0 16px 28px rgba(101, 13, 24, 0.38);
 }
+
 .HomeAbout-btn-primary:hover svg {
   transform: translateX(5px);
 }
+
 .HomeAbout-btn-outline {
   padding-right: 11px;
-  color: var(--HomeAbout-green-dark);
-  background: rgba(255, 255, 255, 0.75);
-  border: 1.5px solid #1d9a1d;
+  color: #650D18;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid #A83B16;
 }
+
 .HomeAbout-btn-outline:hover {
   transform: translateY(-3px);
-  background: #fff;
-  box-shadow: 0 12px 24px rgba(20, 140, 30, 0.2);
+  background: #F8EBD5;
+  box-shadow: 0 12px 24px rgba(101, 13, 24, 0.16);
 }
+
 .HomeAbout-btn-bolt {
   width: 36px;
   height: 36px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #dff3d9;
-  color: var(--HomeAbout-green);
+  background: #F8EBD5;
+  color: #C65A27;
 }
+
 .HomeAbout-btn-bolt svg {
   width: 16px;
   height: 16px;
 }
+
 .HomeAbout-btn-outline:hover .HomeAbout-btn-bolt svg {
   transform: scale(1.25) rotate(-10deg);
 }
 
 /* ---------- Gallery ---------- */
+
 .HomeAbout-gallery {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: 275px 245px;
   gap: 14px;
 }
+
 .HomeAbout-image-box {
   position: relative;
   overflow: hidden;
   border-radius: 24px;
   border: 5px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 16px 36px rgba(20, 70, 110, 0.22);
-  background: #fff;
+  box-shadow: 0 16px 36px rgba(101, 13, 24, 0.16);
+  background: #F8EBD5;
   opacity: 0;
   transition: transform 0.45s ease, box-shadow 0.45s ease;
 }
+
 .HomeAbout-image-box-1 { grid-column: 1 / span 7; }
 .HomeAbout-image-box-2 { grid-column: 8 / span 5; }
 .HomeAbout-image-box-3 { grid-column: 1 / span 5; }
@@ -276,11 +335,13 @@
   display: block;
   transition: transform 0.8s ease;
 }
+
 .HomeAbout-image-box:hover {
   transform: translateY(-8px) scale(1.015);
-  box-shadow: 0 24px 46px rgba(20, 90, 60, 0.32);
+  box-shadow: 0 24px 46px rgba(101, 13, 24, 0.27);
   z-index: 3;
 }
+
 .HomeAbout-image-box:hover .HomeAbout-image {
   transform: scale(1.1);
 }
@@ -288,19 +349,27 @@
 .HomeAbout-image-shine {
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 65%
+  );
   transform: translateX(-130%);
   pointer-events: none;
 }
+
 .HomeAbout-visible .HomeAbout-image-shine {
   animation: HomeAbout-shine 1.4s ease forwards;
 }
+
 .HomeAbout-visible .HomeAbout-image-box-1 .HomeAbout-image-shine { animation-delay: 1s; }
 .HomeAbout-visible .HomeAbout-image-box-2 .HomeAbout-image-shine { animation-delay: 1.25s; }
 .HomeAbout-visible .HomeAbout-image-box-3 .HomeAbout-image-shine { animation-delay: 1.5s; }
 .HomeAbout-visible .HomeAbout-image-box-4 .HomeAbout-image-shine { animation-delay: 1.75s; }
 
 /* ---------- Scenery ---------- */
+
 .HomeAbout-scenery {
   position: absolute;
   left: 0;
@@ -310,6 +379,7 @@
   z-index: 1;
   pointer-events: none;
 }
+
 .HomeAbout-trees {
   position: absolute;
   left: 0;
@@ -317,17 +387,18 @@
   bottom: 0;
   height: 62px;
   background:
-    radial-gradient(circle at 5% 100%, #2f8a2a 0 34px, transparent 35px),
-    radial-gradient(circle at 12% 100%, #3a9d34 0 25px, transparent 26px),
-    radial-gradient(circle at 20% 100%, #2a7a27 0 31px, transparent 32px),
-    radial-gradient(circle at 33% 100%, #3a9d34 0 23px, transparent 24px),
-    radial-gradient(circle at 47% 100%, #2f8a2a 0 29px, transparent 30px),
-    radial-gradient(circle at 60% 100%, #3a9d34 0 32px, transparent 33px),
-    radial-gradient(circle at 72% 100%, #2a7a27 0 25px, transparent 26px),
-    radial-gradient(circle at 85% 100%, #3a9d34 0 31px, transparent 32px),
-    radial-gradient(circle at 95% 100%, #2f8a2a 0 27px, transparent 28px),
-    linear-gradient(180deg, transparent 80%, #5cc23a 80%, #46a82c 100%);
+    radial-gradient(circle at 5% 100%, #650D18 0 34px, transparent 35px),
+    radial-gradient(circle at 12% 100%, #A83B16 0 25px, transparent 26px),
+    radial-gradient(circle at 20% 100%, #8C241C 0 31px, transparent 32px),
+    radial-gradient(circle at 33% 100%, #C65A27 0 23px, transparent 24px),
+    radial-gradient(circle at 47% 100%, #650D18 0 29px, transparent 30px),
+    radial-gradient(circle at 60% 100%, #A83B16 0 32px, transparent 33px),
+    radial-gradient(circle at 72% 100%, #8C241C 0 25px, transparent 26px),
+    radial-gradient(circle at 85% 100%, #C65A27 0 31px, transparent 32px),
+    radial-gradient(circle at 95% 100%, #650D18 0 27px, transparent 28px),
+    linear-gradient(180deg, transparent 80%, #E9A83B 80%, #DF812D 100%);
 }
+
 .HomeAbout-panels {
   position: absolute;
   right: 0;
@@ -337,9 +408,11 @@
   transform: translateY(40px);
   opacity: 0;
 }
+
 .HomeAbout-visible .HomeAbout-panels {
   animation: HomeAbout-rise 1.1s 0.8s ease forwards;
 }
+
 .HomeAbout-sun {
   transform-origin: 260px 60px;
   animation: HomeAbout-pulse 3.5s ease-in-out infinite;
@@ -348,13 +421,16 @@
 /* =========================================================
    ENTRANCE ANIMATIONS
    ========================================================= */
+
 .HomeAbout-anim {
   opacity: 0;
   transform: translateY(30px);
 }
+
 .HomeAbout-visible .HomeAbout-anim {
   animation: HomeAbout-fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
 .HomeAbout-delay-1 { animation-delay: 0.05s !important; }
 .HomeAbout-delay-2 { animation-delay: 0.2s !important; }
 .HomeAbout-delay-3 { animation-delay: 0.35s !important; }
@@ -366,126 +442,231 @@
 }
 
 .HomeAbout-visible .HomeAbout-image-box-1 {
-  animation: HomeAbout-fromLeft 1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-             HomeAbout-float 6s 1.4s ease-in-out infinite;
+  animation:
+    HomeAbout-fromLeft 1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    HomeAbout-float 6s 1.4s ease-in-out infinite;
 }
+
 .HomeAbout-visible .HomeAbout-image-box-2 {
-  animation: HomeAbout-fromTop 1s 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-             HomeAbout-float 6.5s 1.7s ease-in-out infinite;
+  animation:
+    HomeAbout-fromTop 1s 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    HomeAbout-float 6.5s 1.7s ease-in-out infinite;
 }
+
 .HomeAbout-visible .HomeAbout-image-box-3 {
-  animation: HomeAbout-fromBottom 1s 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-             HomeAbout-float 7s 2s ease-in-out infinite;
+  animation:
+    HomeAbout-fromBottom 1s 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    HomeAbout-float 7s 2s ease-in-out infinite;
 }
+
 .HomeAbout-visible .HomeAbout-image-box-4 {
-  animation: HomeAbout-fromRight 1s 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-             HomeAbout-float 6.2s 2.3s ease-in-out infinite;
+  animation:
+    HomeAbout-fromRight 1s 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    HomeAbout-float 6.2s 2.3s ease-in-out infinite;
 }
+
 .HomeAbout-visible .HomeAbout-image-box:hover {
   animation-play-state: paused;
 }
 
 /* ---------- Keyframes ---------- */
+
 @keyframes HomeAbout-fadeUp {
   from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(0); }
 }
+
 @keyframes HomeAbout-fromLeft {
   from { opacity: 0; transform: translateX(-80px) scale(0.9) rotate(-2deg); }
-  to   { opacity: 1; transform: translateX(0) scale(1) rotate(0); }
+  to { opacity: 1; transform: translateX(0) scale(1) rotate(0); }
 }
+
 @keyframes HomeAbout-fromRight {
   from { opacity: 0; transform: translateX(80px) scale(0.9) rotate(2deg); }
-  to   { opacity: 1; transform: translateX(0) scale(1) rotate(0); }
+  to { opacity: 1; transform: translateX(0) scale(1) rotate(0); }
 }
+
 @keyframes HomeAbout-fromTop {
   from { opacity: 0; transform: translateY(-70px) scale(0.9); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
 @keyframes HomeAbout-fromBottom {
   from { opacity: 0; transform: translateY(70px) scale(0.9); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
 @keyframes HomeAbout-float {
   0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-7px); }
+  50% { transform: translateY(-7px); }
 }
+
 @keyframes HomeAbout-shine {
   to { transform: translateX(130%); }
 }
+
 @keyframes HomeAbout-draw {
   to { stroke-dashoffset: 0; }
 }
+
 @keyframes HomeAbout-rise {
   to { transform: translateY(0); opacity: 1; }
 }
+
 @keyframes HomeAbout-sway {
   0%, 100% { transform: rotate(0deg); }
-  50%      { transform: rotate(4deg); }
+  50% { transform: rotate(4deg); }
 }
+
 @keyframes HomeAbout-pulse {
   0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.1); }
+  50% { transform: scale(1.1); }
 }
 
 /* =========================================================
    RESPONSIVE
    ========================================================= */
+
 @media (max-width: 1200px) {
-  .HomeAbout-container { gap: 30px; padding: 0 28px; }
-  .HomeAbout-gallery { grid-template-rows: 230px 205px; }
-  .HomeAbout-btn { padding: 0 28px; font-size: 16.5px; }
+  .HomeAbout-container {
+    gap: 30px;
+    padding: 0 28px;
+  }
+
+  .HomeAbout-gallery {
+    grid-template-rows: 230px 205px;
+  }
+
+  .HomeAbout-btn {
+    padding: 0 28px;
+    font-size: 16.5px;
+  }
 }
 
 @media (max-width: 991px) {
-  .HomeAbout { padding: 52px 0 130px; }
+  .HomeAbout {
+    padding: 52px 0 130px;
+  }
+
   .HomeAbout-container {
     grid-template-columns: 1fr;
     gap: 40px;
   }
+
   .HomeAbout-text,
-  .HomeAbout-features { max-width: 100%; }
-  .HomeAbout-gallery { grid-template-rows: 260px 235px; }
-  .HomeAbout-panels { width: 65%; }
+  .HomeAbout-features {
+    max-width: 100%;
+  }
+
+  .HomeAbout-gallery {
+    grid-template-rows: 260px 235px;
+  }
+
+  .HomeAbout-panels {
+    width: 65%;
+  }
 }
 
 @media (max-width: 767px) {
-  .HomeAbout { padding: 44px 0 105px; }
-  .HomeAbout-container { padding: 0 18px; gap: 32px; }
-  .HomeAbout-badge { font-size: 14px; }
-  .HomeAbout-underline { width: 150px; }
+  .HomeAbout {
+    padding: 44px 0 105px;
+  }
+
+  .HomeAbout-container {
+    padding: 0 18px;
+    gap: 32px;
+  }
+
+  .HomeAbout-badge {
+    font-size: 14px;
+  }
+
+  .HomeAbout-underline {
+    width: 150px;
+  }
+
   .HomeAbout-features {
     grid-template-columns: repeat(2, 1fr);
     row-gap: 22px;
   }
-  .HomeAbout-feature:nth-child(2)::after { display: none; }
+
+  .HomeAbout-feature:nth-child(2)::after {
+    display: none;
+  }
+
   .HomeAbout-gallery {
     grid-template-rows: 190px 170px;
     gap: 10px;
   }
-  .HomeAbout-image-box { border-radius: 18px; border-width: 4px; }
-  .HomeAbout-leaf-left { display: none; }
-  .HomeAbout-leaf-top { width: 76px; }
-  .HomeAbout-scenery { height: 100px; }
+
+  .HomeAbout-image-box {
+    border-radius: 18px;
+    border-width: 4px;
+  }
+
+  .HomeAbout-leaf-left {
+    display: none;
+  }
+
+  .HomeAbout-leaf-top {
+    width: 76px;
+  }
+
+  .HomeAbout-scenery {
+    height: 100px;
+  }
 }
 
 @media (max-width: 480px) {
-  .HomeAbout-buttons { flex-direction: column; gap: 12px; }
-  .HomeAbout-btn { width: 100%; justify-content: center; height: 50px; font-size: 16px; }
-  .HomeAbout-btn-outline { padding-right: 18px; }
+  .HomeAbout-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .HomeAbout-btn {
+    width: 100%;
+    justify-content: center;
+    height: 50px;
+    font-size: 16px;
+  }
+
+  .HomeAbout-btn-outline {
+    padding-right: 18px;
+  }
+
   .HomeAbout-gallery {
     grid-template-rows: auto;
     grid-template-columns: 1fr 1fr;
   }
+
   .HomeAbout-image-box-1,
   .HomeAbout-image-box-2,
   .HomeAbout-image-box-3,
-  .HomeAbout-image-box-4 { grid-column: auto; height: 145px; }
-  .HomeAbout-image-box-1 { grid-column: 1 / -1; height: 190px; }
-  .HomeAbout-image-box-4 { grid-column: 1 / -1; height: 170px; }
-  .HomeAbout-feature-text { font-size: 13px; }
-  .HomeAbout-panels { width: 90%; }
+  .HomeAbout-image-box-4 {
+    grid-column: auto;
+    height: 145px;
+  }
+
+  .HomeAbout-image-box-1 {
+    grid-column: 1 / -1;
+    height: 190px;
+  }
+
+  .HomeAbout-image-box-4 {
+    grid-column: 1 / -1;
+    height: 170px;
+  }
+
+  .HomeAbout-feature-text {
+    font-size: 13px;
+  }
+
+  .HomeAbout-panels {
+    width: 90%;
+  }
 }
+
+/* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .HomeAbout *,
@@ -495,7 +676,11 @@
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
   }
+
   .HomeAbout-anim,
   .HomeAbout-image-box,
-  .HomeAbout-panels { opacity: 1; transform: none; }
+  .HomeAbout-panels {
+    opacity: 1;
+    transform: none;
+  }
 }

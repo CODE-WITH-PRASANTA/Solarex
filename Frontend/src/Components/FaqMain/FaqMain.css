@@ -1,12 +1,29 @@
+
+/* =========================================================
+   FaqMain.css
+   SolarX Burgundy / Orange / Golden Theme
+   All existing class names preserved
+   ========================================================= */
+
 .FaqMain {
-  --FaqMain-green: #1f8a3b;
-  --FaqMain-green-bright: #37b14f;
-  --FaqMain-green-dark: #0f5a28;
-  --FaqMain-green-soft: #e3f6dd;
-  --FaqMain-ink: #0e1a12;
-  --FaqMain-muted: #4b5a50;
-  --FaqMain-line: #d5e3d6;
-  --FaqMain-amber: #ffc83d;
+  --FaqMain-green: #650D18;
+  --FaqMain-green-bright: #DF812D;
+  --FaqMain-green-dark: #A83B16;
+  --FaqMain-green-soft: #F8EBD5;
+
+  --FaqMain-burgundy: #650D18;
+  --FaqMain-burnt-orange: #A83B16;
+  --FaqMain-copper: #C65A27;
+  --FaqMain-golden-orange: #DF812D;
+  --FaqMain-saffron: #E9A83B;
+  --FaqMain-golden-yellow: #F2C75C;
+  --FaqMain-cream: #F8EBD5;
+  --FaqMain-white: #FFFFFF;
+
+  --FaqMain-ink: #321318;
+  --FaqMain-muted: #806C69;
+  --FaqMain-line: #E9CFB0;
+  --FaqMain-amber: #F2C75C;
 
   position: relative;
   overflow: hidden;
@@ -14,8 +31,8 @@
   font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   color: var(--FaqMain-ink);
   background:
-    radial-gradient(800px 320px at 85% -10%, #dbf5d2 0%, rgba(219, 245, 210, 0) 70%),
-    linear-gradient(180deg, #f3fcf0 0%, #ffffff 60%, #f4fcf1 100%);
+    radial-gradient(800px 320px at 85% -10%, #F8EBD5 0%, rgba(248, 235, 213, 0) 70%),
+    linear-gradient(180deg, #FFF8EE 0%, #FFFFFF 60%, #F8EBD5 100%);
   box-sizing: border-box;
 }
 
@@ -76,7 +93,7 @@
 .FaqMain-glow-one {
   width: 280px;
   height: 280px;
-  background: #c8f0bd;
+  background: rgba(223, 129, 45, 0.30);
   top: 30%;
   left: -100px;
 }
@@ -84,7 +101,7 @@
 .FaqMain-glow-two {
   width: 240px;
   height: 240px;
-  background: #fff1b8;
+  background: rgba(242, 199, 92, 0.35);
   bottom: 14%;
   right: -80px;
 }
@@ -111,9 +128,11 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 24px;
-  background: linear-gradient(180deg, #e4f6dd, #f4fcf1);
-  border: 4px solid #fff;
-  box-shadow: 0 24px 50px rgba(18, 70, 32, 0.2), 0 0 0 1px rgba(31, 138, 59, 0.1);
+  background: linear-gradient(180deg, #F8EBD5, #FFF8EE);
+  border: 4px solid #FFFFFF;
+  box-shadow:
+    0 24px 50px rgba(101, 13, 24, 0.16),
+    0 0 0 1px rgba(198, 90, 39, 0.12);
 }
 
 .FaqMain-side-media {
@@ -144,7 +163,11 @@
   right: 0;
   bottom: 0;
   height: 35%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(235, 249, 229, 0.95));
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0),
+    rgba(248, 235, 213, 0.96)
+  );
   pointer-events: none;
 }
 
@@ -158,9 +181,9 @@
   margin: -44px 14px 14px;
   padding: 24px 16px 18px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(31, 138, 59, 0.16);
-  box-shadow: 0 16px 34px rgba(18, 70, 32, 0.2);
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(198, 90, 39, 0.20);
+  box-shadow: 0 16px 34px rgba(101, 13, 24, 0.15);
   text-align: center;
   animation: FaqMain-float 5s ease-in-out infinite;
 }
@@ -173,10 +196,10 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #37b14f, #167a31);
-  color: #fff;
-  border: 3px solid #fff;
-  box-shadow: 0 8px 18px rgba(22, 122, 49, 0.4);
+  background: linear-gradient(145deg, #DF812D, #650D18);
+  color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 8px 18px rgba(101, 13, 24, 0.30);
 }
 
 .FaqMain-help-icon svg {
@@ -189,6 +212,7 @@
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.01em;
+  color: var(--FaqMain-ink);
 }
 
 .FaqMain-help-text {
@@ -214,12 +238,13 @@
   display: inline-block;
   padding: 5px 16px;
   border-radius: 999px;
-  background: #d8f5cf;
+  background: linear-gradient(135deg, #F8EBD5, #FFF5E3);
   color: var(--FaqMain-green-dark);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.03em;
-  box-shadow: 0 6px 16px rgba(31, 138, 59, 0.16);
+  box-shadow: 0 6px 16px rgba(198, 90, 39, 0.13);
+  border: 1px solid #E9CFB0;
 }
 
 .FaqMain-title {
@@ -228,11 +253,18 @@
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -0.03em;
+  color: var(--FaqMain-ink);
 }
 
 .FaqMain-title-accent {
   color: var(--FaqMain-green);
-  background: linear-gradient(90deg, #1f8a3b, #4fbf4d 55%, #1f8a3b);
+  background: linear-gradient(
+    90deg,
+    #650D18,
+    #C65A27 45%,
+    #DF812D 70%,
+    #650D18
+  );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -249,21 +281,24 @@
 
 .FaqMain-item {
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.97);
   border: 1.5px solid var(--FaqMain-line);
-  box-shadow: 0 4px 12px rgba(18, 70, 32, 0.05);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 12px rgba(101, 13, 24, 0.045);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .FaqMain-item:hover {
-  border-color: #9fcf9f;
-  box-shadow: 0 8px 18px rgba(18, 70, 32, 0.1);
+  border-color: #D9A77B;
+  box-shadow: 0 8px 18px rgba(101, 13, 24, 0.09);
 }
 
 .FaqMain-item-open {
-  background: linear-gradient(180deg, #ecfae8, #f6fdf3);
-  border-color: rgba(31, 138, 59, 0.55);
-  box-shadow: 0 12px 26px rgba(18, 70, 32, 0.14);
+  background: linear-gradient(180deg, #FFF5E6, #FFFFFF);
+  border-color: rgba(198, 90, 39, 0.55);
+  box-shadow: 0 12px 26px rgba(101, 13, 24, 0.11);
 }
 
 .FaqMain-item-heading {
@@ -307,9 +342,12 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #eef4ee;
+  background: #F8EBD5;
   color: var(--FaqMain-ink);
-  transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease;
 }
 
 .FaqMain-question-chevron svg {
@@ -320,7 +358,7 @@
 .FaqMain-item-open .FaqMain-question-chevron {
   transform: rotate(180deg);
   background: var(--FaqMain-green);
-  color: #fff;
+  color: #FFFFFF;
 }
 
 .FaqMain-answer {
@@ -360,14 +398,22 @@
   gap: 10px;
   height: 46px;
   padding: 0 28px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
-  background: linear-gradient(180deg, #3cbb55 0%, #17802f 100%);
-  color: #fff;
+  background: linear-gradient(
+    180deg,
+    #DF812D 0%,
+    #C65A27 48%,
+    #650D18 100%
+  );
+  color: #FFFFFF;
   font-size: 15px;
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 12px 24px rgba(26, 138, 53, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 12px 24px rgba(101, 13, 24, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -378,14 +424,21 @@
   left: -60%;
   width: 40%;
   height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
   transform: skewX(-20deg);
   transition: left 0.7s ease;
 }
 
 .FaqMain-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 30px rgba(26, 138, 53, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 18px 30px rgba(101, 13, 24, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .FaqMain-button:hover::after {
@@ -422,9 +475,21 @@
 }
 
 @keyframes FaqMain-ring {
-  0% { box-shadow: 0 12px 24px rgba(26, 138, 53, 0.36), 0 0 0 0 rgba(55, 177, 79, 0.55); }
-  70% { box-shadow: 0 12px 24px rgba(26, 138, 53, 0.36), 0 0 0 16px rgba(55, 177, 79, 0); }
-  100% { box-shadow: 0 12px 24px rgba(26, 138, 53, 0.36), 0 0 0 0 rgba(55, 177, 79, 0); }
+  0% {
+    box-shadow:
+      0 12px 24px rgba(101, 13, 24, 0.25),
+      0 0 0 0 rgba(223, 129, 45, 0.55);
+  }
+  70% {
+    box-shadow:
+      0 12px 24px rgba(101, 13, 24, 0.25),
+      0 0 0 16px rgba(223, 129, 45, 0);
+  }
+  100% {
+    box-shadow:
+      0 12px 24px rgba(101, 13, 24, 0.25),
+      0 0 0 0 rgba(223, 129, 45, 0);
+  }
 }
 
 /* ---------- bottom CTA ---------- */
@@ -438,10 +503,19 @@
   padding: 22px 36px 22px 26px;
   border-radius: 24px;
   background:
-    radial-gradient(420px 200px at 100% 0%, rgba(125, 220, 90, 0.35), rgba(125, 220, 90, 0) 70%),
-    linear-gradient(135deg, #e9f9e4 0%, #f7fdf4 55%, #e3f6dd 100%);
-  border: 1.5px solid rgba(31, 138, 59, 0.2);
-  box-shadow: 0 20px 44px rgba(18, 70, 32, 0.14);
+    radial-gradient(
+      420px 200px at 100% 0%,
+      rgba(233, 168, 59, 0.25),
+      rgba(233, 168, 59, 0) 70%
+    ),
+    linear-gradient(
+      135deg,
+      #F8EBD5 0%,
+      #FFF9F0 55%,
+      #F2DFC0 100%
+    );
+  border: 1.5px solid rgba(198, 90, 39, 0.22);
+  box-shadow: 0 20px 44px rgba(101, 13, 24, 0.10);
 }
 
 .FaqMain-cta-art {
@@ -455,7 +529,7 @@
   flex: 1;
   min-width: 0;
   padding-right: 26px;
-  border-right: 2px solid rgba(31, 138, 59, 0.45);
+  border-right: 2px solid rgba(198, 90, 39, 0.40);
 }
 
 .FaqMain-cta-title {
@@ -464,6 +538,7 @@
   line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.02em;
+  color: var(--FaqMain-ink);
 }
 
 .FaqMain-cta-text {
@@ -508,7 +583,7 @@
   pointer-events: none;
 }
 
-/* ---------- entrance animation (once, when scrolled into view) ---------- */
+/* ---------- entrance animation ---------- */
 
 .FaqMain-badge,
 .FaqMain-title,
@@ -604,7 +679,7 @@
   .FaqMain-cta-content {
     padding: 0 0 16px;
     border-right: 0;
-    border-bottom: 2px solid rgba(31, 138, 59, 0.35);
+    border-bottom: 2px solid rgba(198, 90, 39, 0.35);
     width: 100%;
   }
 

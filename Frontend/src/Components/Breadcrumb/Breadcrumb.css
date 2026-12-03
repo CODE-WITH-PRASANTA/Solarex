@@ -13,20 +13,18 @@
 }
 
 /* Overlay */
-
 .solar-breadcrumb-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.25),
-    rgba(255, 255, 255, 0.02)
+    rgba(248, 235, 213, 0.42),
+    rgba(248, 235, 213, 0.08)
   );
   z-index: 1;
 }
 
 /* Container */
-
 .solar-breadcrumb-container {
   width: 100%;
   max-width: 1320px;
@@ -37,35 +35,31 @@
 }
 
 /* Content */
-
 .solar-breadcrumb-content {
   max-width: 550px;
 }
 
 /* Heading */
-
 .solar-breadcrumb-content h1 {
   font-size: 46px;
   font-weight: 800;
-  color: #101d35;
+  color: black;
   line-height: 1.2;
   margin: 0 0 12px;
   letter-spacing: -1px;
 }
 
 /* Description */
-
 .solar-breadcrumb-content p {
   font-size: 16px;
   line-height: 1.6;
-  color: #29364a;
+  color: black;
   font-weight: 500;
   max-width: 450px;
   margin-bottom: 22px;
 }
 
 /* Navigation */
-
 .breadcrumb-navigation {
   display: inline-flex;
   align-items: center;
@@ -73,18 +67,17 @@
   gap: 12px;
   padding: 11px 18px;
   border-radius: 50px;
-  background: rgba(255, 255, 255, 0.90);
-  border: 1px solid rgba(39, 170, 55, 0.15);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(198, 90, 39, 0.22);
+  box-shadow: 0 4px 15px rgba(101, 13, 24, 0.10);
 }
 
 /* Links */
-
 .breadcrumb-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #27364a;
+  color: rgb(72, 71, 71);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -92,31 +85,28 @@
 }
 
 .breadcrumb-link:hover {
-  color: #239b32;
+  color: #C65A27;
 }
 
 .breadcrumb-home {
-  color: #24a53b;
+  color: #A83B16;
   font-size: 15px;
 }
 
 /* Arrow */
-
 .breadcrumb-arrow {
   font-size: 11px;
-  color: #7c8b81;
+  color: #A98776;
 }
 
 /* Current Page */
-
 .breadcrumb-current {
-  color: #209c32;
+  color: #650D18;
   font-size: 14px;
   font-weight: 700;
 }
 
 /* Tablet */
-
 @media (max-width: 992px) {
   .solar-breadcrumb {
     min-height: 230px;
@@ -133,7 +123,6 @@
 }
 
 /* Mobile */
-
 @media (max-width: 576px) {
   .solar-breadcrumb {
     min-height: 200px;

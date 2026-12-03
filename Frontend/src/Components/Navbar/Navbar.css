@@ -1,27 +1,36 @@
+
 /* =========================================================
-   Navbar.css  —  Famous-Power
-   ========================================================= */
+   Navbar.css — Famous-Power
+   SOLAR ORANGE / DEEP RED-BROWN THEME
+========================================================= */
 
 .Navbar {
-  --Navbar-green: #39a900;
-  --Navbar-green-bright: #4acb0c;
-  --Navbar-dark-green: #167a0b;
-  --Navbar-deep-green: #0d5c18;
-  --Navbar-light-green: #eff9e9;
-  --Navbar-text: #171717;
-  --Navbar-muted: #6b7280;
-  --Navbar-border: #e6eee2;
+  --Navbar-green: #B34F05;
+  --Navbar-green-bright: #E08005;
+  --Navbar-dark-green: #7D1204;
+  --Navbar-deep-green: #5C1005;
+  --Navbar-light-green: #FFF8EF;
+  --Navbar-text: #321B16;
+  --Navbar-muted: #79685F;
+  --Navbar-border: #F0DFC9;
   --Navbar-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Solar theme aliases */
+  --Navbar-primary: var(--Navbar-green);
+  --Navbar-primary-bright: var(--Navbar-green-bright);
+  --Navbar-primary-dark: var(--Navbar-dark-green);
+  --Navbar-primary-deep: var(--Navbar-deep-green);
+  --Navbar-primary-light: var(--Navbar-light-green);
 
   position: sticky;
   top: 0;
   z-index: 1000;
   width: 100%;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   -webkit-backdrop-filter: saturate(160%) blur(10px);
   backdrop-filter: saturate(160%) blur(10px);
-  border-bottom: 1px solid rgba(25, 95, 15, 0.08);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  border-bottom: 1px solid rgba(179, 79, 5, 0.10);
+  box-shadow: 0 2px 10px rgba(50, 27, 22, 0.04);
   transition:
     box-shadow 0.3s ease,
     border-color 0.3s ease;
@@ -34,8 +43,8 @@
 }
 
 .Navbar.Navbar--scrolled {
-  box-shadow: 0 8px 28px rgba(20, 65, 12, 0.1);
-  border-bottom-color: rgba(57, 169, 0, 0.18);
+  box-shadow: 0 8px 28px rgba(92, 16, 5, 0.11);
+  border-bottom-color: rgba(179, 79, 5, 0.22);
 }
 
 /* ---------- Container ---------- */
@@ -60,7 +69,7 @@
 }
 
 /* =========================================
-   BRAND (logo image + name)
+   BRAND
 ========================================= */
 
 .Navbar .Navbar__brand,
@@ -103,7 +112,7 @@
 .Navbar .Navbar__brand-name {
   display: inline-flex;
   align-items: baseline;
-  color: #101810;
+  color: var(--Navbar-text);
   font-family: inherit;
   font-size: clamp(22px, 2vw, 28px);
   font-weight: 800;
@@ -119,7 +128,11 @@
 }
 
 .Navbar .Navbar__brand-accent {
-  background: linear-gradient(100deg, var(--Navbar-green-bright) 0%, var(--Navbar-dark-green) 100%);
+  background: linear-gradient(
+    100deg,
+    var(--Navbar-green-bright) 0%,
+    var(--Navbar-dark-green) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -181,7 +194,8 @@
   transition: color 0.25s ease;
 }
 
-/* animated underline */
+/* Animated underline */
+
 .Navbar .Navbar__link::after {
   content: "";
   position: absolute;
@@ -222,12 +236,12 @@
 .Navbar .Navbar__hamburger:focus-visible,
 .Navbar .Navbar__mobile-close:focus-visible,
 .Navbar .Navbar__service-item:focus-visible {
-  outline: 3px solid rgba(57, 169, 0, 0.45);
+  outline: 3px solid rgba(179, 79, 5, 0.35);
   outline-offset: 2px;
 }
 
 /* =========================================
-   RIGHT CORNER: GET A QUOTE BUTTON
+   RIGHT CORNER: GET A QUOTE
 ========================================= */
 
 .Navbar .Navbar__right {
@@ -246,11 +260,19 @@
 
   padding: 14px 28px;
 
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  background: linear-gradient(135deg, #4acb0c 0%, #1f8d0a 55%, #0d5c18 100%);
+
+  background: linear-gradient(
+    135deg,
+    #E08005 0%,
+    #B34F05 55%,
+    #7D1204 100%
+  );
+
   box-shadow:
-    0 10px 24px rgba(31, 141, 10, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 10px 24px rgba(179, 79, 5, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
 
   color: #ffffff;
   font-family: inherit;
@@ -269,7 +291,8 @@
     box-shadow 0.3s var(--Navbar-ease);
 }
 
-/* shine sweep */
+/* Shine sweep */
+
 .Navbar .Navbar__quote::before {
   content: "";
   position: absolute;
@@ -281,7 +304,7 @@
   background: linear-gradient(
     100deg,
     transparent,
-    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.42),
     transparent
   );
   transform: skewX(-20deg);
@@ -292,7 +315,7 @@
 .Navbar .Navbar__quote:focus-visible {
   transform: translateY(-3px);
   box-shadow:
-    0 16px 30px rgba(31, 141, 10, 0.48),
+    0 16px 30px rgba(125, 18, 4, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   animation-play-state: paused;
 }
@@ -319,14 +342,15 @@
 @keyframes NavbarQuotePulse {
   0% {
     box-shadow:
-      0 10px 24px rgba(31, 141, 10, 0.38),
-      0 0 0 0 rgba(74, 203, 12, 0.55);
+      0 10px 24px rgba(179, 79, 5, 0.30),
+      0 0 0 0 rgba(224, 128, 5, 0.40);
   }
+
   70%,
   100% {
     box-shadow:
-      0 10px 24px rgba(31, 141, 10, 0.38),
-      0 0 0 16px rgba(74, 203, 12, 0);
+      0 10px 24px rgba(179, 79, 5, 0.30),
+      0 0 0 16px rgba(224, 128, 5, 0);
   }
 }
 
@@ -335,13 +359,14 @@
   55% {
     left: -70%;
   }
+
   100% {
     left: 130%;
   }
 }
 
 /* =========================================
-   SERVICES DROPDOWN (simple list)
+   SERVICES DROPDOWN
 ========================================= */
 
 .Navbar .Navbar__dropdown {
@@ -360,7 +385,7 @@
   transform: rotate(180deg);
 }
 
-/* Panel */
+/* Dropdown panel */
 
 .Navbar .Navbar__dropdown-menu {
   position: absolute;
@@ -372,11 +397,12 @@
   padding: 10px;
 
   background: #ffffff;
-  border: 1px solid #ecefe8;
+  border: 1px solid var(--Navbar-border);
   border-radius: 18px;
+
   box-shadow:
-    0 22px 50px rgba(20, 55, 15, 0.14),
-    0 4px 12px rgba(20, 55, 15, 0.05);
+    0 22px 50px rgba(92, 16, 5, 0.12),
+    0 4px 12px rgba(92, 16, 5, 0.05);
 
   opacity: 0;
   visibility: hidden;
@@ -389,7 +415,8 @@
     transform 0.3s var(--Navbar-ease);
 }
 
-/* invisible bridge so hover isn't lost in the gap */
+/* Invisible hover bridge */
+
 .Navbar .Navbar__dropdown-menu::after {
   content: "";
   position: absolute;
@@ -399,7 +426,8 @@
   height: 16px;
 }
 
-/* thin gradient line on top of the panel */
+/* Gradient top line */
+
 .Navbar .Navbar__dropdown-menu::before {
   content: "";
   position: absolute;
@@ -438,7 +466,7 @@
   padding: 0;
 }
 
-/* Items */
+/* Dropdown items */
 
 .Navbar .Navbar__service-item {
   display: flex;
@@ -448,7 +476,7 @@
   padding: 14px 18px;
   border-radius: 12px;
 
-  color: #2a2a2a;
+  color: var(--Navbar-text);
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.4;
@@ -466,7 +494,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #a8dd84;
+  background: #E9B47F;
+
   transition:
     background 0.25s ease,
     transform 0.3s var(--Navbar-ease),
@@ -476,7 +505,7 @@
 .Navbar .Navbar__service-item:hover,
 .Navbar .Navbar__service-item:focus-visible {
   padding-left: 24px;
-  background: #f4fbef;
+  background: var(--Navbar-light-green);
   color: var(--Navbar-dark-green);
 }
 
@@ -484,7 +513,7 @@
 .Navbar .Navbar__service-item:focus-visible .Navbar__service-dot {
   background: var(--Navbar-green);
   transform: scale(1.35);
-  box-shadow: 0 0 0 4px rgba(57, 169, 0, 0.15);
+  box-shadow: 0 0 0 4px rgba(179, 79, 5, 0.13);
 }
 
 .Navbar .Navbar__service-item.Navbar__service-item--active {
@@ -496,7 +525,7 @@
   background: var(--Navbar-green);
 }
 
-/* ---------- Mobile-only elements (hidden on desktop) ---------- */
+/* ---------- Mobile-only elements ---------- */
 
 .Navbar .Navbar__hamburger,
 .Navbar .Navbar__mobile-header,
@@ -542,7 +571,7 @@
 }
 
 /* =========================================
-   TABLET + MOBILE (drawer)
+   TABLET + MOBILE DRAWER
 ========================================= */
 
 @media (max-width: 900px) {
@@ -572,9 +601,9 @@
     width: 46px;
     height: 46px;
 
-    border: 1px solid #dcebd5;
+    border: 1px solid #F0DFC9;
     border-radius: 12px;
-    background: #f3faef;
+    background: #FFF8EF;
     color: var(--Navbar-dark-green);
 
     font-size: 20px;
@@ -595,7 +624,7 @@
     transform: scale(0.95);
   }
 
-  /* Quote button stays in the header, slightly smaller */
+  /* Quote button */
 
   .Navbar .Navbar__quote {
     padding: 11px 18px;
@@ -611,7 +640,7 @@
     inset: 0;
     z-index: 1001;
 
-    background: rgba(10, 25, 8, 0.5);
+    background: rgba(50, 27, 22, 0.50);
     -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(3px);
 
@@ -654,7 +683,7 @@
     overscroll-behavior: contain;
 
     background: #ffffff;
-    box-shadow: -16px 0 45px rgba(0, 0, 0, 0.12);
+    box-shadow: -16px 0 45px rgba(50, 27, 22, 0.14);
 
     visibility: hidden;
     pointer-events: none;
@@ -704,8 +733,8 @@
 
     border: 1px solid var(--Navbar-border);
     border-radius: 10px;
-    background: #f7faf5;
-    color: #202820;
+    background: var(--Navbar-light-green);
+    color: var(--Navbar-text);
     font-size: 17px;
     cursor: pointer;
 
@@ -717,7 +746,7 @@
     color: #ffffff;
   }
 
-  /* Links */
+  /* Mobile links */
 
   .Navbar .Navbar__links {
     flex-direction: column;
@@ -735,6 +764,7 @@
     border-radius: 12px;
     font-size: 16px;
     text-align: left;
+
     transition:
       color 0.25s ease,
       background 0.25s ease;
@@ -750,7 +780,11 @@
   }
 
   .Navbar .Navbar__link.Navbar__link--active {
-    background: linear-gradient(135deg, #e6f7da 0%, #f3fbec 100%);
+    background: linear-gradient(
+      135deg,
+      #FBE8D4 0%,
+      #FFF8EF 100%
+    );
     box-shadow: inset 3px 0 0 var(--Navbar-green);
   }
 
@@ -809,7 +843,7 @@
   .Navbar .Navbar__dropdown-list {
     position: relative;
     padding-left: 6px;
-    border-left: 1px solid #dcebd5;
+    border-left: 1px solid #E9D4BD;
   }
 
   .Navbar .Navbar__service-item {
@@ -853,7 +887,8 @@
     gap: 8px;
   }
 
-  /* icon-only round quote button */
+  /* Icon-only quote button */
+
   .Navbar .Navbar__quote {
     width: 42px;
     height: 42px;
@@ -880,7 +915,8 @@
   }
 }
 
-/* Very small phones: keep only the logo image + buttons */
+/* Very small phones */
+
 @media (max-width: 360px) {
   .Navbar .Navbar__brand-text {
     display: none;

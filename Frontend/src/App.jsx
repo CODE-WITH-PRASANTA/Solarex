@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react'
 import {
   BrowserRouter,
@@ -7,6 +6,7 @@ import {
   useLocation
 } from 'react-router-dom'
 
+import Loader from './Components/Loader/Loader'
 import Navbar from './Components/Navbar/Navbar'
 import Home from './Pages/Home/Home'
 import Footer from './Components/Footer/Footer'
@@ -15,9 +15,18 @@ import FloatingIcons from './Components/FloatingIcons/FloatingIcons'
 import Breadcrumb from './Components/Breadcrumb/Breadcrumb'
 import About from './Pages/About/About'
 import Contact from './Pages/Contact/Contact'
-import Packages from './Pages/Packages/Packages'
 import Faq from './Pages/Faq/Faq'
-import PackagesOurProcess from './Components/PackagesOurProcess/PackagesOurProcess'
+
+import Solarinstallation from './Components/Solarinstallation/Solarinstallation'
+import Solarmaintainance from './Components/Solarmaintainance/Solarmaintainance'
+
+import Ourteam from './Pages/Ourteam/Ourteam'
+import TermandconditionMain from './Components/TermandconditionMain/TermandconditionMain'
+import Privicypolicy from './Components/Privicypolicy/Privicypolicy'
+import TeamDetails from './Pages/TeamDetails/TeamDetails'
+
+import Commercial from './Pages/Commercial/Commercial'
+import Residential from './Pages/Residential/Residential'
 
 // Scroll to top whenever route changes
 const ScrollToTop = () => {
@@ -37,6 +46,9 @@ const ScrollToTop = () => {
 const App = () => {
   return (
     <BrowserRouter>
+
+      {/* Loader: first open + every reload */}
+      <Loader />
 
       <ScrollToTop />
 
@@ -58,14 +70,22 @@ const App = () => {
         <main style={{ flex: 1 }}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/breadcrumb" element={<Breadcrumb/>} />
-            <Route path="/about" element={<About/>} />
-            <Route path="/contact" element={<Contact/>} />
-            <Route path="/packages" element={<Packages/>} />
-            <Route path="/faq" element={<Faq/>} />
-            <Route path="/packages" element={<PackagesOurProcess/>} />
+            <Route path="/breadcrumb" element={<Breadcrumb />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/packages/residential" element={<Residential />} />
+            <Route path="/packages/commercial" element={<Commercial />} />
+            <Route path="/faq" element={<Faq />} />
 
-          
+            <Route path="/services/solar-panel-installation" element={<Solarinstallation />} />
+            <Route path="/services/solar-maintenance" element={<Solarmaintainance />} />
+
+            <Route path="/our-team" element={<Ourteam />} />
+
+            <Route path="/terms" element={<TermandconditionMain />} />
+            <Route path="/privacy-policy" element={<Privicypolicy />} />
+
+            <Route path="/team-details" element={<TeamDetails />} />
           </Routes>
         </main>
 

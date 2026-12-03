@@ -1,0 +1,391 @@
+/* =========================================================
+   CommercialTwo.css  -  FAMOUS POWER
+   Same palette as HomeMain:
+   Burgundy | Burnt Orange | Copper | Golden Cream
+========================================================= */
+
+.CommercialTwo {
+  --ct-burgundy: #7D1204;
+  --ct-orange: #B34F05;
+  --ct-copper: #E08005;
+  --ct-gold: #E79E21;
+  --ct-ink: #321B16;
+  --ct-muted: #806D61;
+  --ct-border: #F0DFC9;
+  --ct-red: #C0392B;
+  --ct-green: #27865A;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin-top: 28px;
+  padding: 50px 28px 46px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #FFF8EF 0%, #FFF2E2 48%, #F5E3CE 100%);
+  border: 1px solid var(--ct-border);
+  box-shadow: 0 24px 55px rgba(125, 18, 4, 0.12);
+  font-family: "Plus Jakarta Sans", "Poppins", "Segoe UI", Arial, sans-serif;
+  color: var(--ct-ink);
+  overflow: hidden;
+}
+
+.CommercialTwo *,
+.CommercialTwo *::before,
+.CommercialTwo *::after {
+  box-sizing: border-box;
+}
+
+/* soft glow circles like HomeMain */
+.CommercialTwo-glow {
+  position: absolute;
+  z-index: -1;
+  top: -130px;
+  left: -120px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: rgba(224, 128, 5, 0.22);
+  filter: blur(75px);
+  pointer-events: none;
+}
+
+.CommercialTwo::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -140px;
+  bottom: -130px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: rgba(231, 158, 33, 0.25);
+  filter: blur(75px);
+  pointer-events: none;
+}
+
+.CommercialTwo-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ---------- HEADING ---------- */
+
+.CommercialTwo-title {
+  margin: 0 0 10px;
+  color: var(--ct-ink);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.6px;
+}
+
+.CommercialTwo-subtitle {
+  margin: 0 auto 26px;
+  max-width: 640px;
+  color: var(--ct-muted);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.CommercialTwo-subtitle strong {
+  display: inline-block;
+  color: var(--ct-burgundy);
+  font-weight: 800;
+  animation: CommercialTwoPop 0.45s ease both;
+}
+
+/* ---------- OPTIONAL kW CHIPS ---------- */
+
+.CommercialTwo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: -6px 0 26px;
+}
+
+.CommercialTwo-chip {
+  padding: 9px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--ct-border);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ct-burgundy);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(125, 18, 4, 0.07);
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.CommercialTwo-chip:hover {
+  transform: translateY(-3px);
+  border-color: var(--ct-orange);
+}
+
+.CommercialTwo-chip-active,
+.CommercialTwo-chip-active:hover {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(180deg, #B34F05, #7D1204);
+  box-shadow: 0 10px 22px rgba(125, 18, 4, 0.28);
+}
+
+/* ---------- FORM ---------- */
+
+.CommercialTwo-form {
+  width: 100%;
+  text-align: left;
+}
+
+.CommercialTwo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.CommercialTwo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.CommercialTwo-field input {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 20px;
+  border-radius: 16px;
+  border: 1px solid var(--ct-border);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ct-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  box-shadow: 0 6px 16px rgba(125, 18, 4, 0.06);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.CommercialTwo-field input::placeholder {
+  color: #a8978a;
+}
+
+.CommercialTwo-field input:hover {
+  border-color: rgba(179, 79, 5, 0.5);
+}
+
+.CommercialTwo-field input:focus {
+  border-color: var(--ct-orange);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(224, 128, 5, 0.18);
+}
+
+.CommercialTwo-field input.CommercialTwo-input-error {
+  border-color: var(--ct-red);
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.12);
+}
+
+/* stop iPhone zoom on focus */
+@supports (-webkit-touch-callout: none) {
+  .CommercialTwo-field input {
+    font-size: 16px;
+  }
+}
+
+.CommercialTwo-error {
+  padding-left: 6px;
+  color: var(--ct-red);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---------- SUBMIT ---------- */
+
+.CommercialTwo-submit {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #B34F05, #7D1204);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(125, 18, 4, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.CommercialTwo-submit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-20deg);
+  animation: CommercialTwoShine 4s ease-in-out infinite;
+}
+
+.CommercialTwo-submit:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 38px rgba(125, 18, 4, 0.4);
+}
+
+.CommercialTwo-submit:active {
+  transform: translateY(0);
+}
+
+.CommercialTwo-submit svg {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  font-size: 17px;
+}
+
+.CommercialTwo-submit span {
+  position: relative;
+  z-index: 1;
+}
+
+.CommercialTwo-submit:focus-visible,
+.CommercialTwo-chip:focus-visible {
+  outline: 3px solid #E79E21;
+  outline-offset: 4px;
+}
+
+/* ---------- SUCCESS ---------- */
+
+.CommercialTwo-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(39, 134, 90, 0.1);
+  border: 1px solid rgba(39, 134, 90, 0.3);
+  color: var(--ct-green);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.5;
+  animation: CommercialTwoPop 0.45s ease both;
+}
+
+.CommercialTwo-success svg {
+  flex-shrink: 0;
+  font-size: 17px;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes CommercialTwoShine {
+  0%, 60% { left: -120%; }
+  100% { left: 150%; }
+}
+
+@keyframes CommercialTwoPop {
+  0% { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+  .CommercialTwo {
+    padding: 40px 22px 36px;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .CommercialTwo {
+    margin-top: 22px;
+    padding: 30px 16px 26px;
+    border-radius: 20px;
+  }
+
+  .CommercialTwo-subtitle {
+    margin-bottom: 22px;
+    font-size: 13px;
+  }
+
+  .CommercialTwo-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .CommercialTwo-field input {
+    min-height: 54px;
+    padding: 0 16px;
+    border-radius: 14px;
+  }
+
+  .CommercialTwo-submit {
+    min-height: 56px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    font-size: 12.5px;
+    letter-spacing: 0.3px;
+  }
+
+  .CommercialTwo-chip {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .CommercialTwo {
+    padding: 26px 13px 22px;
+  }
+
+  .CommercialTwo-title {
+    font-size: 20px;
+  }
+
+  .CommercialTwo-submit {
+    gap: 8px;
+    font-size: 11.5px;
+  }
+}
+
+@media (hover: none) {
+  .CommercialTwo-submit:hover,
+  .CommercialTwo-chip:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .CommercialTwo *,
+  .CommercialTwo *::before,
+  .CommercialTwo *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

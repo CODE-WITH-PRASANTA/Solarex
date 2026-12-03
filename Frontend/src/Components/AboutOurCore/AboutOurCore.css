@@ -1,12 +1,28 @@
+
+/* =========================================================
+   AboutOurCore.css
+   SOLARX — BURGUNDY / ORANGE / GOLD THEME
+   ========================================================= */
+
 .AboutOurCore {
-  --AboutOurCore-green: #1f8a3b;
-  --AboutOurCore-green-dark: #0f5a28;
-  --AboutOurCore-green-soft: #e8f7e4;
-  --AboutOurCore-ink: #0e1a12;
-  --AboutOurCore-muted: #4b5a50;
-  --AboutOurCore-line: #d9e6da;
-  --AboutOurCore-amber: #ffc83d;
-  --AboutOurCore-navy: #1d3f8f;
+  --AboutOurCore-burgundy: #650D18;
+  --AboutOurCore-burgundy-dark: #420811;
+  --AboutOurCore-burgundy-soft: #F8E9E9;
+  --AboutOurCore-burgundy-panel: #F8EDE8;
+
+  --AboutOurCore-orange: #C65A27;
+  --AboutOurCore-orange-dark: #A83B16;
+  --AboutOurCore-orange-light: #FCEBDD;
+
+  --AboutOurCore-gold: #E9A83B;
+  --AboutOurCore-gold-light: #F2C75C;
+  --AboutOurCore-cream: #F8EBD5;
+
+  --AboutOurCore-ink: #32151A;
+  --AboutOurCore-muted: #766065;
+  --AboutOurCore-line: #E9D5CE;
+  --AboutOurCore-amber: #E9A83B;
+  --AboutOurCore-navy: #650D18;
 
   position: relative;
   overflow: hidden;
@@ -14,8 +30,8 @@
   font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   color: var(--AboutOurCore-ink);
   background:
-    radial-gradient(800px 320px at 50% -10%, #dbf5d2 0%, rgba(219, 245, 210, 0) 70%),
-    linear-gradient(180deg, #f3fcf0 0%, #ffffff 55%, #f4fcf1 100%);
+    radial-gradient(800px 320px at 50% -10%, #F3DCC5 0%, rgba(243, 220, 197, 0) 70%),
+    linear-gradient(180deg, #FCF3E8 0%, #ffffff 55%, #F8EDE8 100%);
   box-sizing: border-box;
 }
 
@@ -76,7 +92,7 @@
 .AboutOurCore-glow-one {
   width: 280px;
   height: 280px;
-  background: #c8f0bd;
+  background: #EBC7B1;
   top: 20%;
   left: -100px;
 }
@@ -84,7 +100,7 @@
 .AboutOurCore-glow-two {
   width: 240px;
   height: 240px;
-  background: #fff1b8;
+  background: #F8E3B5;
   bottom: 8%;
   right: -80px;
 }
@@ -105,12 +121,12 @@
   display: inline-block;
   padding: 6px 18px;
   border-radius: 999px;
-  background: #d8f5cf;
-  color: var(--AboutOurCore-green-dark);
+  background: #F3DFCC;
+  color: var(--AboutOurCore-burgundy);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
-  box-shadow: 0 6px 16px rgba(31, 138, 59, 0.16);
+  box-shadow: 0 6px 16px rgba(101, 13, 24, 0.12);
 }
 
 .AboutOurCore-title {
@@ -122,8 +138,13 @@
 }
 
 .AboutOurCore-title-accent {
-  color: var(--AboutOurCore-green);
-  background: linear-gradient(90deg, #1f8a3b, #4fbf4d 55%, #1f8a3b);
+  color: var(--AboutOurCore-orange);
+  background: linear-gradient(
+    90deg,
+    #650D18,
+    #C65A27 55%,
+    #E9A83B
+  );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -161,7 +182,7 @@
 }
 
 .AboutOurCore-value + .AboutOurCore-value {
-  border-left: 1px solid rgba(31, 138, 59, 0.25);
+  border-left: 1px solid rgba(198, 90, 39, 0.25);
 }
 
 .AboutOurCore-value-icon {
@@ -172,9 +193,9 @@
   height: 48px;
   margin-bottom: 10px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #eafbe4, #c3eab6);
-  color: var(--AboutOurCore-green);
-  box-shadow: 0 8px 18px rgba(31, 138, 59, 0.22);
+  background: linear-gradient(145deg, #FFF1E2, #F0D5B5);
+  color: var(--AboutOurCore-burgundy);
+  box-shadow: 0 8px 18px rgba(101, 13, 24, 0.16);
   transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
 }
 
@@ -183,7 +204,7 @@
   position: absolute;
   inset: -5px;
   border-radius: 50%;
-  border: 2px solid rgba(55, 177, 79, 0.45);
+  border: 2px solid rgba(198, 90, 39, 0.45);
   opacity: 0;
   transform: scale(0.85);
   transition: opacity 0.35s ease, transform 0.35s ease;
@@ -196,7 +217,7 @@
 
 .AboutOurCore-value:hover .AboutOurCore-value-icon {
   transform: translateY(-4px);
-  background: linear-gradient(145deg, #37b14f, #167a31);
+  background: linear-gradient(145deg, #C65A27, #650D18);
   color: #fff;
 }
 
@@ -230,8 +251,8 @@
   overflow: hidden;
   aspect-ratio: 4 / 3.3;
   border-radius: 22px;
-  background: #cfeec5;
-  box-shadow: 0 24px 50px rgba(18, 70, 32, 0.25);
+  background: #F0D5B5;
+  box-shadow: 0 24px 50px rgba(66, 8, 17, 0.20);
   border: 4px solid #fff;
 }
 
@@ -241,7 +262,7 @@
   inset: 14px -12px -12px 14px;
   z-index: -1;
   border-radius: 24px;
-  background: linear-gradient(135deg, #7ddc5a, #1f8a3b);
+  background: linear-gradient(135deg, #E9A83B, #650D18);
   opacity: 0.35;
 }
 
@@ -267,7 +288,7 @@
   padding: 8px 14px 8px 8px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 14px 28px rgba(18, 70, 32, 0.22);
+  box-shadow: 0 14px 28px rgba(66, 8, 17, 0.18);
   animation: AboutOurCore-float 4.5s ease-in-out infinite;
 }
 
@@ -277,7 +298,7 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(145deg, #37b14f, #167a31);
+  background: linear-gradient(145deg, #C65A27, #650D18);
   color: #fff;
 }
 
@@ -327,9 +348,9 @@
   min-height: 78px;
   padding: 10px 14px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--AboutOurCore-line);
-  box-shadow: 0 8px 20px rgba(18, 70, 32, 0.08);
+  box-shadow: 0 8px 20px rgba(101, 13, 24, 0.07);
   transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
@@ -340,15 +361,20 @@
   left: -70%;
   width: 40%;
   height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(125, 220, 90, 0.28), transparent);
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(233, 168, 59, 0.28),
+    transparent
+  );
   transform: skewX(-20deg);
   transition: left 0.8s ease;
 }
 
 .AboutOurCore-cert:hover {
   transform: translateY(-6px);
-  border-color: rgba(31, 138, 59, 0.5);
-  box-shadow: 0 18px 32px rgba(18, 70, 32, 0.18);
+  border-color: rgba(198, 90, 39, 0.5);
+  box-shadow: 0 18px 32px rgba(101, 13, 24, 0.14);
 }
 
 .AboutOurCore-cert:hover::after {
@@ -394,7 +420,7 @@
 .AboutOurCore-cert-name {
   font-size: 15px;
   font-weight: 900;
-  color: #26313a;
+  color: #32151A;
 }
 
 .AboutOurCore-cert-sub {
@@ -403,11 +429,11 @@
 }
 
 .AboutOurCore-cert-sub-green {
-  color: var(--AboutOurCore-green);
+  color: var(--AboutOurCore-orange);
 }
 
 .AboutOurCore-cert-sub-navy {
-  color: var(--AboutOurCore-navy);
+  color: var(--AboutOurCore-burgundy);
   letter-spacing: 0.02em;
 }
 
@@ -525,7 +551,7 @@
   }
 
   .AboutOurCore-value:nth-child(even) {
-    border-left: 1px solid rgba(31, 138, 59, 0.25);
+    border-left: 1px solid rgba(198, 90, 39, 0.25);
   }
 
   .AboutOurCore-cert-list {

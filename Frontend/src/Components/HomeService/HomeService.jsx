@@ -4,7 +4,7 @@ import './HomeService.css'
 // Adjust these paths if your assets folder is somewhere else
 import img1 from '../../assets/homeservice-1.png'
 import img2 from '../../assets/homeservice-2.png'
-import img3 from '../../assets/homeservice-3.png'
+import img3 from '../../assets/Home_solar-consultantIMG3.webp'
 import img4 from '../../assets/homeservice-4.png'
 
 const Icon = ({ name }) => {
@@ -131,11 +131,11 @@ const services = [
   },
   {
     id: 3,
-    icon: 'bolt',
-    title: 'EV Chargers',
-    text: 'Fast, reliable, and smart EV charging solutions.',
+    icon: 'sun',
+    title: 'Solar System Design',
+    text: 'Custom-designed solar solutions tailored to your energy needs.',
     image: img3,
-    link: '/services/ev-chargers',
+    link: '/services/solar-system-design',
   },
   {
     id: 4,
@@ -145,7 +145,7 @@ const services = [
     image: img4,
     link: '/services/solar-maintenance',
   },
-]
+];
 
 const perks = [
   { icon: 'survey', title: 'Free Site Survey', text: 'Expert visit and roof assessment at no cost.' },

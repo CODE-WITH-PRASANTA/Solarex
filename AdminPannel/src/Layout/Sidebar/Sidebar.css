@@ -1,0 +1,749 @@
+/* =========================================
+   SOLAREX ADMIN: SIDEBAR
+   Tokens come from MainLayout.css (.sxa-shell)
+========================================= */
+
+.sxa-sidebar-overlay {
+  display: none;
+}
+
+.sxa-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1100;
+
+  width: var(--sxa-sidebar-w);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: linear-gradient(185deg, #fff9ec 0%, #fbebcb 48%, #f7d9a2 100%);
+  border-right: 1px solid var(--sxa-line);
+  box-shadow: 4px 0 24px rgba(156, 66, 16, 0.08);
+
+  font-family: var(--sxa-font-ui);
+
+  transition:
+    width 0.38s var(--sxa-ease),
+    transform 0.38s var(--sxa-ease),
+    box-shadow 0.38s ease;
+}
+
+/* soft sun glow, top left */
+.sxa-sidebar::before {
+  content: "";
+  position: absolute;
+  top: -130px;
+  left: -110px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 210, 74, 0.6), transparent 66%);
+  pointer-events: none;
+}
+
+/* gold hairline on the right edge (continuous, no break beside the header) */
+.sxa-sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 181, 49, 0.55),
+    rgba(238, 141, 20, 0.95) 40%,
+    rgba(244, 181, 49, 0.55)
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.sxa-sidebar-header,
+.sxa-sidebar-content,
+.sxa-sidebar-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   HEADER / BRAND
+========================================= */
+
+.sxa-sidebar-header {
+  height: var(--sxa-topbar-h);
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 16px 0 20px;
+  border-bottom: 1px solid var(--sxa-line);
+}
+
+.sxa-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.sxa-brand-icon {
+  position: relative;
+  isolation: isolate;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7a3208 0%, #c0692b 55%, #ee8d14 100%);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(156, 66, 16, 0.38);
+}
+
+/* rotating golden rim */
+.sxa-brand-icon::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 210, 74, 0),
+    #ffd24a,
+    #ee8d14,
+    rgba(255, 210, 74, 0) 62%
+  );
+  animation: sxaSpin 5s linear infinite;
+}
+
+.sxa-sun {
+  animation: sxaSpin 22s linear infinite;
+}
+
+.sxa-brand-info {
+  display: flex;
+  flex-direction: column;
+
+  max-width: 180px;
+  margin-left: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+
+  transition:
+    opacity 0.25s ease,
+    max-width 0.38s var(--sxa-ease),
+    margin 0.38s var(--sxa-ease);
+}
+
+.sxa-brand-name {
+  background: linear-gradient(90deg, #7a3208, #c0692b 55%, #ee8d14);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+
+  font-family: var(--sxa-font-display);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.sxa-brand-sub {
+  margin-top: 5px;
+  color: var(--sxa-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.sxa-mobile-close {
+  display: none;
+
+  width: 40px;
+  height: 40px;
+
+  place-items: center;
+
+  border: 1px solid var(--sxa-line);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--sxa-burnt);
+  cursor: pointer;
+}
+
+/* =========================================
+   MENU
+========================================= */
+
+.sxa-sidebar-content {
+  flex: 1;
+  padding: 18px 14px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(192, 105, 43, 0.35) transparent;
+}
+
+.sxa-section + .sxa-section {
+  margin-top: 18px;
+}
+
+.sxa-section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0 10px 9px;
+
+  color: #a67b55;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+
+  transition: padding 0.38s var(--sxa-ease);
+}
+
+.sxa-section-label span {
+  max-width: 160px;
+  overflow: hidden;
+  transition:
+    opacity 0.2s ease,
+    max-width 0.38s var(--sxa-ease);
+}
+
+.sxa-section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(192, 105, 43, 0.35), transparent);
+}
+
+.sxa-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- link ---------- */
+
+.sxa-link {
+  position: relative;
+
+  width: 100%;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 10px;
+  overflow: hidden;
+
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: #6e4a2c;
+
+  font-family: var(--sxa-font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: left;
+  text-decoration: none;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+
+  animation: sxaItemIn 0.6s var(--sxa-ease) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms + 150ms);
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.3s var(--sxa-ease),
+    box-shadow 0.3s ease;
+}
+
+/* light sweep on hover */
+.sxa-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.sxa-link:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.8s ease;
+}
+
+.sxa-link-icon {
+  position: relative;
+  z-index: 1;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+  background: rgba(192, 105, 43, 0.1);
+  color: var(--sxa-copper);
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.35s var(--sxa-ease);
+}
+
+.sxa-link-text {
+  position: relative;
+  z-index: 1;
+
+  flex: 1;
+  min-width: 0;
+  margin-left: 13px;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  transition: opacity 0.22s ease;
+}
+
+.sxa-chevron {
+  position: relative;
+  z-index: 1;
+
+  flex-shrink: 0;
+  margin-right: 4px;
+  opacity: 0.7;
+
+  transition:
+    transform 0.35s var(--sxa-ease),
+    opacity 0.2s ease;
+}
+
+.sxa-link:hover {
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--sxa-burnt);
+  transform: translateX(3px);
+  box-shadow: 0 6px 16px rgba(156, 66, 16, 0.08);
+}
+
+.sxa-link:hover .sxa-link-icon {
+  background: var(--sxa-gold-grad);
+  color: #5a2406;
+  transform: scale(1.07) rotate(-4deg);
+}
+
+.sxa-link:focus-visible,
+.sxa-sublink:focus-visible,
+.sxa-mobile-close:focus-visible {
+  outline: 2px solid var(--sxa-saffron);
+  outline-offset: 2px;
+}
+
+/* active page */
+
+.sxa-link.is-active {
+  background: var(--sxa-copper-grad);
+  color: #fff;
+  box-shadow:
+    0 10px 24px rgba(156, 66, 16, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.sxa-link.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  bottom: 13px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--sxa-yellow);
+  box-shadow: 0 0 12px rgba(255, 210, 74, 0.9);
+}
+
+.sxa-link.is-active .sxa-link-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffe08a;
+}
+
+.sxa-link.is-active:hover {
+  transform: translateX(2px);
+}
+
+/* group that contains the active page */
+
+.sxa-group.has-active > .sxa-link:not(.is-active) {
+  background: rgba(244, 181, 49, 0.2);
+  color: var(--sxa-burnt-deep);
+}
+
+.sxa-group.has-active > .sxa-link .sxa-link-icon {
+  background: var(--sxa-gold-grad);
+  color: #5a2406;
+}
+
+.sxa-group.is-open > .sxa-link .sxa-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* ---------- submenu (smooth height, no max-height hack) ---------- */
+
+.sxa-submenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+
+  transition:
+    grid-template-rows 0.4s var(--sxa-ease),
+    opacity 0.3s ease;
+}
+
+.sxa-group.is-open .sxa-submenu {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sxa-submenu-inner {
+  min-height: 0;
+  margin-left: 27px;
+  padding-left: 14px;
+  overflow: hidden;
+  border-left: 1.5px solid rgba(192, 105, 43, 0.28);
+}
+
+.sxa-submenu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 0;
+}
+
+.sxa-sublink {
+  position: relative;
+
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0 12px;
+  border-radius: 11px;
+  color: #85603f;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.3s var(--sxa-ease);
+}
+
+.sxa-sublink svg {
+  flex-shrink: 0;
+  color: var(--sxa-copper);
+  transition: color 0.2s ease;
+}
+
+/* little connector from the tree line */
+.sxa-sublink::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 10px;
+  height: 1.5px;
+  background: rgba(192, 105, 43, 0.28);
+}
+
+.sxa-sublink:hover {
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--sxa-burnt);
+  transform: translateX(3px);
+}
+
+.sxa-sublink.is-active {
+  background: linear-gradient(90deg, rgba(244, 181, 49, 0.4), rgba(238, 141, 20, 0.12));
+  color: var(--sxa-burnt-deep);
+  font-weight: 800;
+}
+
+.sxa-sublink.is-active svg {
+  color: var(--sxa-orange);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.sxa-sidebar-footer {
+  flex-shrink: 0;
+  padding: 14px;
+  border-top: 1px solid var(--sxa-line);
+}
+
+.sxa-footer-card {
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 9px;
+  overflow: hidden;
+
+  border: 1px solid rgba(244, 181, 49, 0.5);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 236, 190, 0.7));
+}
+
+.sxa-footer-icon {
+  position: relative;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+  background: var(--sxa-gold-grad);
+  color: #5a2406;
+}
+
+.sxa-footer-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 0 0 rgba(244, 181, 49, 0.6);
+  animation: sxaPulse 2.4s ease-out infinite;
+}
+
+.sxa-footer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  margin-left: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+
+  transition: opacity 0.22s ease;
+}
+
+.sxa-footer-text strong {
+  color: var(--sxa-burnt-deep);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sxa-footer-text small {
+  color: var(--sxa-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* =========================================
+   COLLAPSED RAIL (desktop)
+   Icons keep the exact same x-position, so nothing jumps
+========================================= */
+
+.sxa-sidebar.is-collapsed .sxa-brand-info {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+
+.sxa-sidebar.is-collapsed .sxa-section-label {
+  gap: 0;
+  padding: 0 14px 9px;
+}
+
+.sxa-sidebar.is-collapsed .sxa-section-label span {
+  max-width: 0;
+  opacity: 0;
+}
+
+.sxa-sidebar.is-collapsed .sxa-link-text,
+.sxa-sidebar.is-collapsed .sxa-chevron,
+.sxa-sidebar.is-collapsed .sxa-footer-text {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sxa-sidebar.is-collapsed .sxa-link:hover {
+  transform: none;
+}
+
+.sxa-sidebar.is-collapsed .sxa-submenu {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+/* =========================================
+   TOOLTIP (collapsed rail)
+========================================= */
+
+.sxa-tip {
+  position: fixed;
+  left: calc(var(--sxa-rail-w) + 8px);
+  z-index: 1300;
+
+  padding: 9px 15px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #7a3208, #9c4210 50%, #c0692b);
+  color: #fff;
+
+  font-family: var(--sxa-font-ui, "Manrope", sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  box-shadow: 0 10px 26px rgba(122, 50, 8, 0.32);
+  transform: translateY(-50%);
+  pointer-events: none;
+  animation: sxaTipIn 0.18s ease backwards;
+}
+
+.sxa-tip::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  background: #7a3208;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes sxaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sxaItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes sxaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 181, 49, 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(244, 181, 49, 0);
+  }
+}
+
+@keyframes sxaTipIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-6px);
+  }
+}
+
+/* =========================================
+   MOBILE / TABLET: off-canvas drawer
+========================================= */
+
+@media (max-width: 900px) {
+  .sxa-sidebar {
+    width: min(300px, 86vw);
+    transform: translateX(-104%);
+    box-shadow: none;
+  }
+
+  .sxa-sidebar.is-mobile-open {
+    transform: translateX(0);
+    box-shadow: 14px 0 50px rgba(60, 25, 6, 0.35);
+  }
+
+  .sxa-mobile-close {
+    display: grid;
+  }
+
+  .sxa-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+
+    display: block;
+
+    background: rgba(60, 25, 6, 0.45);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .sxa-sidebar-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .sxa-sidebar,
+  .sxa-link,
+  .sxa-link-icon,
+  .sxa-submenu,
+  .sxa-chevron,
+  .sxa-sublink,
+  .sxa-sidebar-overlay {
+    transition: none;
+  }
+
+  .sxa-link,
+  .sxa-brand-icon::before,
+  .sxa-sun,
+  .sxa-footer-icon::after,
+  .sxa-tip {
+    animation: none;
+  }
+}

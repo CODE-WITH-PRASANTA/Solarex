@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap");
+
+.ourteam-two {
+  --stroke-color: #ff7a00;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  padding: 24px 0;
+}
+
+.ourteam-two__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.ourteam-two__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: clamp(20px, 3vw, 40px);
+  padding-right: clamp(20px, 3vw, 40px);
+}
+
+.ourteam-two__text,
+.ourteam-two__slash {
+  font-family: "Rajdhani", "Saira Condensed", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(48px, 8vw, 110px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--stroke-color);
+}

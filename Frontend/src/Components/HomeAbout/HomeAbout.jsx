@@ -4,8 +4,8 @@ import "./HomeAbout.css";
 // Adjust these paths if your assets folder is somewhere else
 import homeAbout1 from "../../assets/homeabout-1.png";
 import homeAbout2 from "../../assets/homeabout-2.png";
-import homeAbout3 from "../../assets/homeabout-3.png";
-import homeAbout4 from "../../assets/homeabout-4.png";
+import homeAbout3 from "../../assets/Home_About_img1.webp";
+import homeAbout4 from "../../assets/Home_About_img2.webp";
 
 const features = [
   {

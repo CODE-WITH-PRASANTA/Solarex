@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import Packageimg5 from "../../assets/Package_Resources_img1.webp";
 import {
   FaClipboardList,
   FaDraftingCompass,
@@ -17,7 +18,7 @@ const BRAND = "Famous Power";
 
 /* Swap with your own image: import panel from "../assets/solar-panel.png" */
 const PANEL_IMAGE =
-  "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80";
+ Packageimg5;
 
 const STEPS = [
   {

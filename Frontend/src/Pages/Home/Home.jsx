@@ -11,11 +11,12 @@ const Home = () => {
   return (
     <div>
         <HomeMain/>
+        <HomeAbout/>
         <HomeMainTwo/>
         <HomeService/>
         <HomeGallery/>
         <HomeCalculator/>
-        <HomeAbout/>
+        
         <HomeTestimonial/>
     </div>
   )

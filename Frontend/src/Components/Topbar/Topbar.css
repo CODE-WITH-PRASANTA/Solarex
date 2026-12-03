@@ -1,15 +1,19 @@
+
 /* =========================================================
-   Topbar.css  —  Elite Solar Solutions
+   Topbar.css — Elite Solar Solutions
    All class names start with "Topbar"
-   ========================================================= */
+   SOLAR ORANGE / DEEP RED-BROWN THEME
+========================================================= */
 
 .Topbar {
-  --Topbar-green: #39a900;
-  --Topbar-green-bright: #6fe03a;
-  --Topbar-green-dark: #0d5c18;
-  --Topbar-green-deep: #08430f;
+  --Topbar-green: #B34F05;
+  --Topbar-green-bright: hsl(34, 96%, 45%);
+  --Topbar-green-dark: #7D1204;
+  --Topbar-green-deep: #5C1005;
+  --Topbar-green-light: #FFF8EF;
   --Topbar-text: #ffffff;
   --Topbar-muted: rgba(255, 255, 255, 0.78);
+  --Topbar-border: #F0DFC9;
   --Topbar-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   position: relative;
@@ -25,8 +29,9 @@
     100deg,
     var(--Topbar-green-deep) 0%,
     var(--Topbar-green-dark) 45%,
-    #167a0b 100%
+    var(--Topbar-green) 100%
   );
+
   color: var(--Topbar-text);
   font-family: inherit;
 
@@ -42,7 +47,8 @@
   box-sizing: border-box;
 }
 
-/* Subtle highlight line along the bottom edge */
+/* ---------- Bottom highlight ---------- */
+
 .Topbar::after {
   content: "";
   position: absolute;
@@ -50,22 +56,26 @@
   right: 0;
   bottom: 0;
   height: 1px;
+
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(111, 224, 58, 0.7) 30%,
-    rgba(111, 224, 58, 0.7) 70%,
+    rgba(224, 128, 5, 0.85) 30%,
+    rgba(224, 128, 5, 0.85) 70%,
     transparent
   );
+
   pointer-events: none;
 }
 
-/* Hidden state (after scrolling) */
+/* ---------- Hidden state ---------- */
+
 .Topbar.Topbar--hidden {
   grid-template-rows: 0fr;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+
   transition:
     grid-template-rows 0.45s var(--Topbar-ease),
     opacity 0.3s ease,
@@ -76,6 +86,8 @@
   min-height: 0;
   overflow: hidden;
 }
+
+/* ---------- Container ---------- */
 
 .Topbar .Topbar__container {
   width: 100%;
@@ -90,7 +102,9 @@
   gap: 12px 24px;
 }
 
-/* ---------- Left: contacts ---------- */
+/* =========================================
+   LEFT: CONTACTS
+========================================= */
 
 .Topbar .Topbar__contacts {
   display: flex;
@@ -149,7 +163,7 @@
 
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.12);
-  color: var(--Topbar-green-bright);
+  color: #FFB45E;
   font-size: 11px;
 
   transition:
@@ -165,7 +179,7 @@
 
 .Topbar .Topbar__contact-link:hover,
 .Topbar .Topbar__contact-link:focus-visible {
-  color: var(--Topbar-green-bright);
+  color: #FFCB8A;
 }
 
 .Topbar .Topbar__contact-link:hover .Topbar__contact-icon,
@@ -175,7 +189,9 @@
   transform: scale(1.1) rotate(-6deg);
 }
 
-/* ---------- Right: socials ---------- */
+/* =========================================
+   RIGHT: SOCIALS
+========================================= */
 
 .Topbar .Topbar__actions {
   display: flex;
@@ -231,11 +247,12 @@
   border-radius: 6px;
 }
 
-/* =========================================================
-   Responsive
-   ========================================================= */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 /* Small laptops */
+
 @media (max-width: 1024px) {
   .Topbar .Topbar__contacts {
     gap: 4px 22px;
@@ -247,6 +264,7 @@
 }
 
 /* Tablets */
+
 @media (max-width: 768px) {
   .Topbar .Topbar__container {
     gap: 8px 16px;
@@ -254,6 +272,7 @@
 }
 
 /* Phones: centre contacts, hide socials */
+
 @media (max-width: 640px) {
   .Topbar .Topbar__container {
     justify-content: center;
@@ -286,7 +305,8 @@
   }
 }
 
-/* Small phones: stack and tighten */
+/* Small phones */
+
 @media (max-width: 420px) {
   .Topbar .Topbar__contacts {
     flex-direction: row;
@@ -310,7 +330,8 @@
   }
 }
 
-/* Very small phones (≤340px): icons stay, stack vertically */
+/* Very small phones (≤340px) */
+
 @media (max-width: 340px) {
   .Topbar .Topbar__contacts {
     flex-direction: column;
@@ -320,6 +341,7 @@
 }
 
 /* Large screens */
+
 @media (min-width: 1600px) {
   .Topbar .Topbar__container {
     max-width: 1680px;
@@ -327,6 +349,7 @@
 }
 
 /* ---------- Reduced motion ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   .Topbar,
   .Topbar *,

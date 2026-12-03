@@ -1,22 +1,37 @@
+
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
+/* =========================================================
+   HOME MAIN — FAMOUS POWER
+   Burgundy | Burnt Orange | Copper | Golden Cream
+   Complete Responsive CSS
+========================================================= */
+
 .HomeMain {
-  --HomeMain-green: #2f9e1f;
-  --HomeMain-green-dark: #1f7a14;
-  --HomeMain-green-soft: #e3f6dc;
-  --HomeMain-ink: #0f1a12;
-  --HomeMain-muted: #44514a;
+  --HomeMain-green: #B34F05;
+  --HomeMain-green-dark: #7D1204;
+  --HomeMain-green-soft: #FFF2E2;
+  --HomeMain-ink: #321B16;
+  --HomeMain-muted: #806D61;
+  --HomeMain-gold: #E79E21;
+  --HomeMain-copper: #E08005;
+  --HomeMain-cream: #FFF8EF;
+  --HomeMain-border: #F0DFC9;
 
   position: relative;
+  isolation: isolate;
   width: 100%;
-  min-height: auto;
-  padding: 44px 24px 48px;
-  display: flex;
-  align-items: center;
+  min-height: 650px;
+  padding: 75px 5%;
   overflow: hidden;
   font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
   color: var(--HomeMain-ink);
-  background: linear-gradient(135deg, #f4fbf1 0%, #e6f7df 45%, #d5f0cb 100%);
+  background: linear-gradient(
+    135deg,
+    #FFF8EF 0%,
+    #FFF2E2 48%,
+    #F5E3CE 100%
+  );
   box-sizing: border-box;
 }
 
@@ -26,133 +41,156 @@
   box-sizing: border-box;
 }
 
-/* ---------- Background decoration ---------- */
+/* =========================================================
+   BACKGROUND DECORATIONS
+========================================================= */
+
 .HomeMain-blob {
   position: absolute;
+  z-index: -1;
+  display: block;
   border-radius: 50%;
-  filter: blur(70px);
+  filter: blur(75px);
   pointer-events: none;
-  z-index: 0;
 }
 
 .HomeMain-blob-one {
   width: 380px;
   height: 380px;
-  top: -140px;
-  left: -120px;
-  background: rgba(120, 214, 90, 0.35);
-  animation: HomeMain-blob-drift 14s ease-in-out infinite alternate;
+  top: -120px;
+  left: -130px;
+  background: rgba(224, 128, 5, 0.22);
+  animation: HomeMain-blobMove 13s ease-in-out infinite alternate;
 }
 
 .HomeMain-blob-two {
   width: 420px;
   height: 420px;
-  bottom: -180px;
-  right: -140px;
-  background: rgba(255, 224, 110, 0.35);
-  animation: HomeMain-blob-drift 17s ease-in-out infinite alternate-reverse;
+  right: -150px;
+  bottom: -130px;
+  background: rgba(231, 158, 33, 0.25);
+  animation: HomeMain-blobMove 16s ease-in-out infinite alternate-reverse;
 }
 
 .HomeMain-leaf {
   position: absolute;
-  color: #4cbb2e;
+  z-index: -1;
+  color: #B34F05;
+  opacity: 0.13;
   pointer-events: none;
-  z-index: 1;
-  transform-origin: bottom center;
-  animation: HomeMain-leaf-sway 5s ease-in-out infinite;
 }
 
 .HomeMain-leaf-top-left {
-  top: 14px;
-  left: 6px;
-  font-size: 38px;
-  transform: rotate(-30deg);
+  top: 12%;
+  left: 3%;
+  font-size: 46px;
+  transform: rotate(-35deg);
+  animation: HomeMain-leafFloat 7s ease-in-out infinite;
 }
 
 .HomeMain-leaf-top-right {
-  top: 12px;
-  right: 14px;
-  font-size: 34px;
-  transform: rotate(50deg);
-  animation-delay: 1s;
+  top: 9%;
+  right: 5%;
+  font-size: 54px;
+  transform: rotate(35deg);
+  animation: HomeMain-leafFloat 8s ease-in-out infinite reverse;
 }
 
 .HomeMain-leaf-bottom-left {
-  bottom: 6px;
-  left: 8px;
-  font-size: 54px;
-  transform: rotate(-10deg);
-  animation-delay: 0.6s;
+  bottom: 10%;
+  left: 7%;
+  font-size: 42px;
+  transform: rotate(25deg);
+  animation: HomeMain-leafFloat 9s ease-in-out infinite;
 }
 
 .HomeMain-leaf-bottom-right {
-  bottom: 4px;
-  right: 10px;
-  font-size: 60px;
-  transform: rotate(20deg);
-  animation-delay: 1.4s;
+  bottom: 12%;
+  right: 4%;
+  font-size: 50px;
+  transform: rotate(-35deg);
+  animation: HomeMain-leafFloat 7.5s ease-in-out infinite reverse;
 }
 
-/* ---------- Layout (tighter gap) ---------- */
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
 .HomeMain-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(35px, 5vw, 75px);
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
+
+.HomeMain-content {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 28px;
+  min-width: 0;
 }
 
-/* ---------- Left content ---------- */
-.HomeMain-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  animation: HomeMain-slide-left 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+/* ---------- Badge ---------- */
 
 .HomeMain-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(47, 158, 31, 0.25);
-  color: var(--HomeMain-green-dark);
-  font-size: 13px;
-  font-weight: 600;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 6px 18px rgba(47, 158, 31, 0.12);
+  justify-content: center;
+  gap: 9px;
+  max-width: 100%;
+  padding: 10px 19px;
+  border: 1px solid rgba(179, 79, 5, 0.22);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #7D1204;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  box-shadow: 0 6px 18px rgba(125, 18, 4, 0.09);
 }
 
 .HomeMain-badge-icon {
+  flex-shrink: 0;
   font-size: 15px;
+  color: #B34F05;
 }
+
+/* ---------- Heading ---------- */
 
 .HomeMain-title {
-  margin: 16px 0 12px;
-  font-size: clamp(2rem, 3.7vw, 3.35rem);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 24px 0 20px;
+  font-size: clamp(36px, 4.2vw, 59px);
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.HomeMain-title-dark,
-.HomeMain-title-green {
-  display: block;
-  white-space: nowrap;
+  line-height: 1.13;
+  letter-spacing: -2px;
+  overflow-wrap: break-word;
 }
 
 .HomeMain-title-dark {
-  color: var(--HomeMain-ink);
+  color: #321B16;
 }
 
 .HomeMain-title-green {
-  background: linear-gradient(90deg, #2f9e1f 0%, #5cc82f 50%, #2f9e1f 100%);
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #7D1204 0%,
+    #B34F05 45%,
+    #E08005 75%,
+    #7D1204 100%
+  );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -161,136 +199,176 @@
   animation: HomeMain-shine 5s linear infinite;
 }
 
+/* ---------- Description ---------- */
+
 .HomeMain-text {
-  max-width: 500px;
-  margin: 0 0 20px;
-  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
-  line-height: 1.6;
-  color: var(--HomeMain-muted);
+  max-width: 590px;
+  margin: 0 0 27px;
+  color: #806D61;
+  font-size: clamp(14px, 1.15vw, 16px);
+  font-weight: 500;
+  line-height: 1.85;
 }
 
 .HomeMain-text strong {
-  color: var(--HomeMain-green-dark);
-  font-weight: 700;
+  color: #7D1204;
+  font-weight: 800;
 }
 
-/* ---------- Stats ---------- */
+/* =========================================================
+   STATS
+========================================================= */
+
 .HomeMain-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 15px;
   width: 100%;
-  max-width: 500px;
-  margin-bottom: 20px;
+  max-width: 520px;
+  margin: 28px 0 29px;
 }
 
 .HomeMain-stat {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 10px 24px rgba(31, 122, 20, 0.1);
+  gap: 13px;
+  min-width: 0;
+  padding: 15px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 10px 24px rgba(125, 18, 4, 0.09);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .HomeMain-stat:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 30px rgba(31, 122, 20, 0.18);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 30px rgba(125, 18, 4, 0.16);
 }
 
 .HomeMain-stat-icon {
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
   display: grid;
   place-items: center;
-  border-radius: 13px;
-  font-size: 20px;
+  flex-shrink: 0;
+  width: 47px;
+  height: 47px;
+  border-radius: 14px;
   color: #fff;
-  background: linear-gradient(145deg, #62cf3a, #2f9e1f);
-  box-shadow: 0 8px 16px rgba(47, 158, 31, 0.35);
+  font-size: 20px;
+  background: linear-gradient(145deg, #E08005, #7D1204);
+  box-shadow: 0 8px 16px rgba(179, 79, 5, 0.25);
+}
+
+.HomeMain-stat-info {
+  min-width: 0;
 }
 
 .HomeMain-stat-number {
-  margin: 0;
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  margin: 0 0 5px;
+  color: #7D1204;
+  font-size: clamp(19px, 1.7vw, 24px);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
 
 .HomeMain-stat-label {
-  margin: 3px 0 0;
-  font-size: 12.5px;
-  line-height: 1.3;
-  font-weight: 500;
-  color: var(--HomeMain-muted);
+  margin: 0;
+  color: #806D61;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
-/* ---------- Buttons ---------- */
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
 .HomeMain-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 20px;
+  align-items: center;
+  gap: 13px;
+  margin-top: 5px;
 }
 
 .HomeMain-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 26px;
+  gap: 11px;
+  min-height: 51px;
+  padding: 14px 23px;
+  border: 1px solid transparent;
   border-radius: 12px;
   font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
   text-decoration: none;
+  overflow: hidden;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease,
-    background 0.3s ease, color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
 }
 
 .HomeMain-btn:focus-visible {
-  outline: 3px solid #ffb703;
-  outline-offset: 3px;
+  outline: 3px solid #E79E21;
+  outline-offset: 4px;
 }
 
 .HomeMain-btn-primary {
-  position: relative;
-  overflow: hidden;
   color: #fff;
-  background: linear-gradient(180deg, #2f9e1f, #1f7a14);
-  border: 2px solid transparent;
-  box-shadow: 0 12px 24px rgba(31, 122, 20, 0.35);
+  background: linear-gradient(180deg, #B34F05, #7D1204);
+  box-shadow: 0 12px 24px rgba(125, 18, 4, 0.25);
 }
 
 .HomeMain-btn-primary::after {
   content: "";
   position: absolute;
   top: 0;
-  left: -80%;
-  width: 50%;
+  left: -120%;
+  width: 65%;
   height: 100%;
   background: linear-gradient(
     100deg,
     transparent,
-    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.35),
     transparent
   );
   transform: skewX(-20deg);
-  animation: HomeMain-btn-shine 3.6s ease-in-out infinite;
+  animation: HomeMain-btnShine 4s ease-in-out infinite;
 }
 
 .HomeMain-btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 30px rgba(31, 122, 20, 0.45);
+  transform: translateY(-4px);
+  color: #fff;
+  box-shadow: 0 18px 30px rgba(125, 18, 4, 0.34);
+}
+
+.HomeMain-btn-outline {
+  color: #7D1204;
+  background: rgba(255, 255, 255, 0.7);
+  border-color: #B34F05;
+  box-shadow: 0 7px 16px rgba(125, 18, 4, 0.06);
+}
+
+.HomeMain-btn-outline:hover {
+  transform: translateY(-4px);
+  color: #fff;
+  background: #7D1204;
+  border-color: #7D1204;
+  box-shadow: 0 14px 26px rgba(125, 18, 4, 0.23);
 }
 
 .HomeMain-btn-arrow {
+  flex-shrink: 0;
   font-size: 13px;
   transition: transform 0.3s ease;
 }
@@ -299,107 +377,118 @@
   transform: translateX(5px);
 }
 
-.HomeMain-btn-outline {
-  color: var(--HomeMain-green-dark);
-  background: rgba(255, 255, 255, 0.75);
-  border: 2px solid var(--HomeMain-green);
+/* =========================================================
+   CERTIFICATIONS
+========================================================= */
+
+.HomeMain-certified {
+  margin-top: 32px;
 }
 
-.HomeMain-btn-outline:hover {
-  transform: translateY(-3px);
-  color: #fff;
-  background: var(--HomeMain-green);
-  box-shadow: 0 14px 26px rgba(47, 158, 31, 0.3);
-}
-
-/* ---------- Certified ---------- */
 .HomeMain-certified-title {
-  margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #66736b;
+  margin: 0 0 13px;
+  color: #806D61;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
 }
 
 .HomeMain-certs {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
 }
 
 .HomeMain-cert {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 8px 15px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.9);
-  font-size: 13px;
-  font-weight: 700;
-  color: #1c2a21;
-  box-shadow: 0 6px 16px rgba(31, 122, 20, 0.1);
-  transition: transform 0.3s ease;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid rgba(240, 223, 201, 0.9);
+  border-radius: 9px;
+  color: #321B16;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(125, 18, 4, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .HomeMain-cert:hover {
   transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(125, 18, 4, 0.13);
 }
 
 .HomeMain-cert-icon {
-  color: var(--HomeMain-green);
-  font-size: 15px;
+  color: #B34F05;
+  font-size: 14px;
 }
 
-/* ---------- Right visual ---------- */
+/* =========================================================
+   RIGHT VISUAL
+========================================================= */
+
 .HomeMain-visual {
   position: relative;
   display: flex;
-  justify-content: flex-start;
   align-items: center;
+  justify-content: center;
   width: 100%;
-  max-width: 560px;
-  padding: 8px 0 34px 22px;
-  animation: HomeMain-slide-right 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  min-width: 0;
+  min-height: 490px;
+  padding: 20px 10px 40px;
 }
 
 .HomeMain-glow {
   position: absolute;
-  inset: 4% 0;
+  z-index: 0;
+  width: 115%;
+  height: 115%;
+  top: 50%;
+  left: 50%;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 221, 87, 0.55) 0%,
-    rgba(120, 214, 90, 0.3) 45%,
+    rgba(231, 158, 33, 0.40) 0%,
+    rgba(224, 128, 5, 0.23) 45%,
     transparent 72%
   );
-  filter: blur(30px);
-  animation: HomeMain-glow-pulse 4.5s ease-in-out infinite;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
-/* Hanging / floating image */
+/* ---------- Main Image ---------- */
+
 .HomeMain-image-float {
   position: relative;
+  z-index: 1;
   width: 100%;
-  animation: HomeMain-float 6s ease-in-out infinite;
-  will-change: transform;
+  max-width: 590px;
+  animation: HomeMain-imageFloat 6s ease-in-out infinite;
 }
 
 .HomeMain-image-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 0.8;
-  border-radius: 26px;
+  aspect-ratio: 1 / 1;
+  max-height: 530px;
   overflow: hidden;
-  background: #cdeec3;
-  border: 5px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 26px 50px rgba(31, 122, 20, 0.28),
-    0 8px 18px rgba(31, 122, 20, 0.15);
+  border: 7px solid rgba(255, 255, 255, 0.95);
+  border-radius: 30px;
+  background: #F0DFC9;
+  box-shadow:
+    0 26px 50px rgba(125, 18, 4, 0.20),
+    0 8px 18px rgba(179, 79, 5, 0.12);
 }
 
 .HomeMain-image-wrap::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(
     120deg,
     transparent 35%,
@@ -407,7 +496,7 @@
     transparent 65%
   );
   transform: translateX(-120%);
-  animation: HomeMain-image-shine 6s ease-in-out 1.5s infinite;
+  animation: HomeMain-imageShine 6s ease-in-out 1.5s infinite;
   pointer-events: none;
 }
 
@@ -416,105 +505,68 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  animation: HomeMain-imageZoom 14s ease-in-out infinite alternate;
 }
 
-/* Floating stat card */
+/* =========================================================
+   FLOATING ENERGY CARD
+========================================================= */
+
 .HomeMain-float-card {
   position: absolute;
-  left: -6px;
-  bottom: 2px;
   z-index: 3;
-  animation: HomeMain-float-small 5s ease-in-out 0.8s infinite;
+  right: -12px;
+  bottom: 5px;
+  width: auto;
+  max-width: 260px;
+  animation: HomeMain-cardFloat 5s ease-in-out infinite;
 }
 
 .HomeMain-float-card-inner {
-  padding: 12px 20px;
+  min-width: 205px;
+  padding: 18px 22px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
   border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 18px 36px rgba(31, 122, 20, 0.25);
-  animation: HomeMain-pop-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1s both;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 36px rgba(125, 18, 4, 0.20);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .HomeMain-float-card-top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 15px;
 }
 
 .HomeMain-float-number {
   margin: 0;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  color: #7D1204;
+  font-size: 32px;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
 .HomeMain-float-leaf {
-  color: var(--HomeMain-green);
-  font-size: 20px;
-  animation: HomeMain-leaf-sway 3.5s ease-in-out infinite;
+  flex-shrink: 0;
+  color: #B34F05;
+  font-size: 25px;
+  animation: HomeMain-leafFloat 4s ease-in-out infinite;
 }
 
 .HomeMain-float-label {
-  margin: 5px 0 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--HomeMain-muted);
+  margin: 7px 0 0;
+  color: #806D61;
+  font-size: 12px;
+  font-weight: 700;
 }
 
-/* ---------- Keyframes ---------- */
-@keyframes HomeMain-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(0.5deg);
-  }
-}
-
-@keyframes HomeMain-float-small {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes HomeMain-slide-left {
-  from {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes HomeMain-slide-right {
-  from {
-    opacity: 0;
-    transform: translateX(60px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes HomeMain-pop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
+/* =========================================================
+   KEYFRAME ANIMATIONS
+========================================================= */
 
 @keyframes HomeMain-shine {
   to {
@@ -522,19 +574,17 @@
   }
 }
 
-@keyframes HomeMain-btn-shine {
-  0%,
-  60% {
-    left: -80%;
+@keyframes HomeMain-btnShine {
+  0%, 60% {
+    left: -120%;
   }
   100% {
-    left: 160%;
+    left: 150%;
   }
 }
 
-@keyframes HomeMain-image-shine {
-  0%,
-  55% {
+@keyframes HomeMain-imageShine {
+  0%, 55% {
     transform: translateX(-120%);
   }
   100% {
@@ -542,177 +592,395 @@
   }
 }
 
-@keyframes HomeMain-glow-pulse {
-  0%,
-  100% {
-    opacity: 0.7;
+@keyframes HomeMain-imageFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes HomeMain-cardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes HomeMain-imageZoom {
+  from {
     transform: scale(1);
   }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
+  to {
+    transform: scale(1.07);
   }
 }
 
-@keyframes HomeMain-leaf-sway {
-  0%,
-  100% {
-    rotate: -6deg;
-  }
-  50% {
-    rotate: 8deg;
-  }
-}
-
-@keyframes HomeMain-blob-drift {
+@keyframes HomeMain-blobMove {
   from {
     transform: translate(0, 0);
   }
   to {
-    transform: translate(40px, 30px);
+    transform: translate(40px, 35px);
   }
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 1100px) {
+@keyframes HomeMain-leafFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* =========================================================
+   LARGE LAPTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+  .HomeMain {
+    padding: 65px 4%;
+  }
+
   .HomeMain-container {
-    gap: 20px;
+    gap: 35px;
+  }
+
+  .HomeMain-title {
+    font-size: clamp(36px, 4.1vw, 50px);
   }
 
   .HomeMain-visual {
-    padding-left: 14px;
+    min-height: 430px;
+  }
+
+  .HomeMain-float-card {
+    right: -5px;
   }
 }
 
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+
 @media (max-width: 991px) {
   .HomeMain {
-    padding: 40px 22px 44px;
+    min-height: auto;
+    padding: 65px 5%;
   }
 
   .HomeMain-container {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 45px;
+    max-width: 760px;
   }
 
   .HomeMain-content {
-    align-items: center;
     text-align: center;
   }
 
+  .HomeMain-badge {
+    margin: 0 auto;
+  }
+
+  .HomeMain-title {
+    max-width: 700px;
+    margin: 23px auto 18px;
+    font-size: clamp(38px, 6vw, 55px);
+  }
+
   .HomeMain-text {
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto 25px;
+    max-width: 650px;
   }
 
   .HomeMain-stats {
-    margin-left: auto;
-    margin-right: auto;
+    margin: 25px auto;
+    max-width: 540px;
   }
 
-  .HomeMain-actions,
+  .HomeMain-actions {
+    justify-content: center;
+  }
+
+  .HomeMain-certified {
+    margin-top: 28px;
+  }
+
   .HomeMain-certs {
     justify-content: center;
   }
 
-  .HomeMain-title {
-    font-size: clamp(2rem, 6.5vw, 3.2rem);
+  .HomeMain-visual {
+    min-height: 450px;
+    max-width: 600px;
+    margin: 0 auto;
   }
 
-  .HomeMain-visual {
-    max-width: 580px;
-    margin: 0 auto;
-    padding: 8px 0 34px;
-    justify-content: center;
+  .HomeMain-image-float {
+    max-width: 520px;
   }
 
   .HomeMain-float-card {
-    left: 10px;
+    right: -5px;
+    bottom: 5px;
+  }
+
+  .HomeMain-leaf {
+    opacity: 0.10;
   }
 }
 
+/* =========================================================
+   MOBILE
+========================================================= */
+
 @media (max-width: 575px) {
   .HomeMain {
-    padding: 32px 16px 40px;
+    min-height: auto;
+    padding: 48px 18px 55px;
+    background: linear-gradient(
+      145deg,
+      #FFF8EF 0%,
+      #FFF2E2 55%,
+      #F5E3CE 100%
+    );
+  }
+
+  .HomeMain-container {
+    gap: 35px;
   }
 
   .HomeMain-badge {
-    font-size: 12px;
-    padding: 7px 13px;
+    gap: 7px;
+    padding: 9px 13px;
+    font-size: 10px;
   }
 
-  .HomeMain-title-dark,
-  .HomeMain-title-green {
-    white-space: normal;
+  .HomeMain-badge-icon {
+    font-size: 13px;
+  }
+
+  .HomeMain-title {
+    gap: 5px;
+    margin: 21px 0 15px;
+    font-size: clamp(30px, 8.3vw, 42px);
+    line-height: 1.17;
+    letter-spacing: -1.2px;
+  }
+
+  .HomeMain-text {
+    font-size: 13.5px;
+    line-height: 1.8;
+    margin-bottom: 22px;
   }
 
   .HomeMain-stats {
-    grid-template-columns: 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 22px 0;
   }
 
   .HomeMain-stat {
-    justify-content: flex-start;
+    gap: 9px;
+    padding: 12px 9px;
+    border-radius: 13px;
     text-align: left;
   }
 
+  .HomeMain-stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+
+  .HomeMain-stat-number {
+    font-size: clamp(16px, 4.5vw, 20px);
+  }
+
+  .HomeMain-stat-label {
+    font-size: 9.5px;
+  }
+
   .HomeMain-actions {
-    width: 100%;
     flex-direction: column;
-    gap: 10px;
+    align-items: stretch;
+    gap: 11px;
+    width: 100%;
   }
 
   .HomeMain-btn {
     width: 100%;
-    padding: 13px 20px;
+    min-height: 49px;
+    padding: 13px 17px;
+    font-size: 12px;
   }
 
-  .HomeMain-image-wrap {
-    border-width: 4px;
-    border-radius: 20px;
+  .HomeMain-certified {
+    margin-top: 27px;
   }
 
-  .HomeMain-float-card {
-    left: 6px;
-    bottom: 0;
+  .HomeMain-certified-title {
+    font-size: 9px;
   }
 
-  .HomeMain-float-card-inner {
-    padding: 10px 14px;
-    border-radius: 14px;
-  }
-
-  .HomeMain-float-label {
-    font-size: 11.5px;
-  }
-
-  .HomeMain-leaf-top-left,
-  .HomeMain-leaf-top-right {
-    font-size: 28px;
-  }
-
-  .HomeMain-leaf-bottom-left,
-  .HomeMain-leaf-bottom-right {
-    font-size: 40px;
-  }
-}
-
-@media (max-width: 360px) {
-  .HomeMain-title {
-    font-size: 1.85rem;
+  .HomeMain-certs {
+    justify-content: center;
+    gap: 8px;
   }
 
   .HomeMain-cert {
-    padding: 7px 11px;
+    min-height: 33px;
+    padding: 7px 9px;
+    gap: 6px;
+    font-size: 9.5px;
+  }
+
+  .HomeMain-cert-icon {
     font-size: 12px;
+  }
+
+  .HomeMain-visual {
+    min-height: auto;
+    padding: 10px 4px 40px;
+  }
+
+  .HomeMain-image-float {
+    width: 100%;
+  }
+
+  .HomeMain-image-wrap {
+    aspect-ratio: 1 / 1;
+    border-width: 5px;
+    border-radius: 21px;
+  }
+
+  .HomeMain-float-card {
+    right: -2px;
+    bottom: 0;
+    max-width: 205px;
+  }
+
+  .HomeMain-float-card-inner {
+    min-width: 175px;
+    padding: 12px 15px;
+    border-radius: 14px;
+  }
+
+  .HomeMain-float-number {
+    font-size: 25px;
+  }
+
+  .HomeMain-float-leaf {
+    font-size: 20px;
+  }
+
+  .HomeMain-float-label {
+    margin-top: 5px;
+    font-size: 10px;
+  }
+
+  .HomeMain-leaf-top-left {
+    font-size: 30px;
+  }
+
+  .HomeMain-leaf-top-right {
+    font-size: 35px;
+  }
+
+  .HomeMain-leaf-bottom-left {
+    font-size: 28px;
+  }
+
+  .HomeMain-leaf-bottom-right {
+    font-size: 32px;
+  }
+
+  .HomeMain-blob-one {
+    width: 240px;
+    height: 240px;
+    filter: blur(60px);
+  }
+
+  .HomeMain-blob-two {
+    width: 250px;
+    height: 250px;
+    filter: blur(60px);
   }
 }
 
-/* Respect reduced-motion setting */
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+  .HomeMain {
+    padding: 40px 13px 45px;
+  }
+
+  .HomeMain-title {
+    font-size: 29px;
+    letter-spacing: -0.9px;
+  }
+
+  .HomeMain-badge {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+
+  .HomeMain-stat {
+    gap: 7px;
+    padding: 10px 7px;
+  }
+
+  .HomeMain-stat-icon {
+    width: 33px;
+    height: 33px;
+    font-size: 14px;
+  }
+
+  .HomeMain-stat-number {
+    font-size: 15px;
+  }
+
+  .HomeMain-stat-label {
+    font-size: 9px;
+  }
+
+  .HomeMain-float-card {
+    right: 0;
+  }
+
+  .HomeMain-float-card-inner {
+    min-width: 155px;
+    padding: 10px 12px;
+  }
+
+  .HomeMain-float-number {
+    font-size: 22px;
+  }
+
+  .HomeMain-cert {
+    font-size: 9px;
+    padding: 6px 7px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .HomeMain *,
   .HomeMain *::before,
   .HomeMain *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

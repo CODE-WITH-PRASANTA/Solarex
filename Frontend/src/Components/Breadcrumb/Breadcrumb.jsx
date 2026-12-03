@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { FaHome, FaChevronRight } from "react-icons/fa";
 
 import "./Breadcrumb.css";
-import breadcrumbImage from "../../assets/breadcrumbimage.png";
+import breadcrumbImage from "../../assets/Breadcrumbimagefor_solarx.webp";
 
 const Breadcrumb = ({ title, items }) => {
   const location = useLocation();

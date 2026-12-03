@@ -1,0 +1,181 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* =========================================
+   SOLAREX ADMIN: SHELL + DESIGN TOKENS
+   Every admin colour lives here
+========================================= */
+
+.sxa-shell {
+  /* palette */
+  --sxa-copper: #c0692b; /* copper orange */
+  --sxa-burnt: #9c4210; /* dark burnt orange */
+  --sxa-burnt-deep: #7a3208;
+  --sxa-orange: #ee8d14; /* golden orange */
+  --sxa-saffron: #f4b531; /* saffron gold */
+  --sxa-yellow: #ffd24a; /* golden yellow */
+  --sxa-champagne: #f7e7ce; /* champagne */
+  --sxa-cream: #fff8ea; /* champagne cream */
+
+  --sxa-ink: #3b1c08;
+  --sxa-muted: #8a6446;
+  --sxa-line: rgba(192, 105, 43, 0.2);
+
+  --sxa-copper-grad: linear-gradient(135deg, #7a3208 0%, #9c4210 40%, #c0692b 100%);
+  --sxa-gold-grad: linear-gradient(135deg, #ffd24a 0%, #f4b531 45%, #ee8d14 100%);
+
+  /* layout */
+  --sxa-sidebar-full: 288px;
+  --sxa-rail-w: 84px;
+  --sxa-sidebar-w: var(--sxa-sidebar-full);
+  --sxa-topbar-h: 68px;
+
+  --sxa-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sxa-font-ui: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --sxa-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  position: relative;
+  min-height: 100vh;
+  color: var(--sxa-ink);
+  font-family: var(--sxa-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sxa-shell.is-collapsed {
+  --sxa-sidebar-w: var(--sxa-rail-w);
+}
+
+.sxa-shell *,
+.sxa-shell *::before,
+.sxa-shell *::after {
+  box-sizing: border-box;
+}
+
+.sxa-shell ::selection {
+  background: rgba(244, 181, 49, 0.5);
+  color: var(--sxa-burnt-deep);
+}
+
+/* champagne cream + golden orange background */
+
+.sxa-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 100% -5%, rgba(238, 141, 20, 0.24), transparent 62%),
+    radial-gradient(760px 520px at 0% 108%, rgba(244, 181, 49, 0.26), transparent 62%),
+    linear-gradient(180deg, #fff8ea 0%, #fbeed5 55%, #f7e7ce 100%);
+}
+
+/* =========================================
+   MAIN AREA
+========================================= */
+
+.sxa-main {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: var(--sxa-sidebar-w);
+  transition: margin-left 0.38s var(--sxa-ease);
+}
+
+.sxa-content {
+  min-width: 0;
+  padding: 30px 32px 56px;
+}
+
+/* page entrance: one soft reveal per route change */
+
+.sxa-page {
+  animation: sxaPageIn 0.6s var(--sxa-ease) both;
+}
+
+@keyframes sxaPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sxa-page-title {
+  position: relative;
+  margin: 0 0 28px;
+  padding-bottom: 14px;
+  color: var(--sxa-burnt-deep);
+  font-family: var(--sxa-font-display);
+  font-size: clamp(30px, 3.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+}
+
+.sxa-page-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--sxa-gold-grad);
+  animation: sxaTitleBar 0.9s var(--sxa-ease) 0.2s both;
+}
+
+@keyframes sxaTitleBar {
+  from {
+    width: 0;
+  }
+  to {
+    width: 64px;
+  }
+}
+
+/* handy surface for your admin pages: <div className="sxa-card"> */
+
+.sxa-card {
+  padding: 24px;
+  border: 1px solid rgba(244, 181, 49, 0.4);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 246, 226, 0.86));
+  box-shadow:
+    0 18px 44px rgba(156, 66, 16, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* =========================================
+   MOBILE / TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .sxa-main {
+    margin-left: 0;
+  }
+
+  .sxa-content {
+    padding: 22px 16px 44px;
+  }
+
+  .sxa-page-title {
+    margin-bottom: 22px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .sxa-main,
+  .sxa-page,
+  .sxa-page-title::after {
+    animation: none;
+    transition: none;
+  }
+}
