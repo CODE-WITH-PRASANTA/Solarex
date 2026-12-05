@@ -1,0 +1,749 @@
+/* =========================================
+   SOLAREX ADMIN: SHARED PAGE STYLES
+   (used by Settings.jsx and Profile.jsx)
+========================================= */
+
+.sxa-page {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 110px;
+  font-family: var(--sxa-font-ui);
+  color: #6e4a2c;
+  animation: sxaPageIn 0.5s var(--sxa-ease) both;
+}
+
+.sxa-page * {
+  box-sizing: border-box;
+}
+
+@keyframes sxaPageIn {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+.sxa-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.sxa-page-title {
+  margin: 0;
+  font-family: var(--sxa-font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #7a3208, #c0692b 55%, #ee8d14);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sxa-page-sub {
+  margin: 6px 0 0;
+  color: var(--sxa-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.sxa-head-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- buttons ---------- */
+
+.sxa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  height: 44px;
+  padding: 0 18px;
+
+  border: 1px solid transparent;
+  border-radius: 13px;
+
+  font-family: var(--sxa-font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: transform 0.25s var(--sxa-ease), box-shadow 0.25s ease,
+    background 0.2s ease, opacity 0.2s ease;
+}
+
+.sxa-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.sxa-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.sxa-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sxa-btn:focus-visible,
+.sxa-tab:focus-visible,
+.sxa-switch:focus-visible,
+.sxa-theme:focus-visible,
+.sxa-input:focus-visible {
+  outline: 2px solid var(--sxa-saffron);
+  outline-offset: 2px;
+}
+
+.sxa-btn-sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  border-radius: 11px;
+}
+
+.sxa-btn-primary {
+  background: var(--sxa-copper-grad);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(156, 66, 16, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.sxa-btn-ghost {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: var(--sxa-line);
+  color: var(--sxa-burnt);
+}
+
+.sxa-btn-ghost:hover:not(:disabled) {
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(156, 66, 16, 0.1);
+}
+
+.sxa-btn-danger {
+  background: linear-gradient(135deg, #b3261e, #d9483b);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(179, 38, 30, 0.28);
+}
+
+.sxa-btn-danger-ghost {
+  background: rgba(217, 72, 59, 0.08);
+  border-color: rgba(217, 72, 59, 0.35);
+  color: #b3261e;
+}
+
+/* ---------- tabs ---------- */
+
+.sxa-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--sxa-line);
+  border-radius: 18px;
+
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sxa-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sxa-tab {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  height: 42px;
+  padding: 0 16px;
+
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: #6e4a2c;
+
+  font-family: var(--sxa-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sxa-tab:hover {
+  background: rgba(244, 181, 49, 0.2);
+}
+
+.sxa-tab.is-active {
+  background: var(--sxa-copper-grad);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(156, 66, 16, 0.28);
+}
+
+.sxa-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: sxaPageIn 0.4s var(--sxa-ease) both;
+}
+
+/* ---------- card ---------- */
+
+.sxa-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 244, 217, 0.8));
+  border: 1px solid var(--sxa-line);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(156, 66, 16, 0.07);
+  overflow: hidden;
+}
+
+.sxa-card-head {
+  padding: 18px 22px 0;
+}
+
+.sxa-card-head h3 {
+  margin: 0;
+  color: var(--sxa-burnt-deep);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sxa-card-head p {
+  margin: 5px 0 0;
+  color: var(--sxa-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.sxa-card-body {
+  padding: 16px 22px 20px;
+}
+
+/* ---------- form ---------- */
+
+.sxa-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sxa-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sxa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 4px;
+  min-width: 0;
+}
+
+.sxa-field-label {
+  color: #85603f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.sxa-field-hint {
+  color: var(--sxa-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.sxa-field-error {
+  color: #b3261e;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sxa-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+
+  border: 1.5px solid rgba(192, 105, 43, 0.25);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #4a2c14;
+
+  font-family: var(--sxa-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sxa-input:focus {
+  outline: none;
+  border-color: var(--sxa-orange);
+  box-shadow: 0 0 0 4px rgba(244, 181, 49, 0.25);
+}
+
+.sxa-input.has-error {
+  border-color: #d9483b;
+}
+
+.sxa-input:disabled {
+  background: rgba(192, 105, 43, 0.08);
+  cursor: not-allowed;
+}
+
+.sxa-input-sm {
+  height: 40px;
+  width: auto;
+  min-width: 150px;
+}
+
+.sxa-textarea {
+  height: auto;
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* ---------- toggle rows ---------- */
+
+.sxa-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(192, 105, 43, 0.22);
+}
+
+.sxa-row:last-child {
+  border-bottom: 0;
+}
+
+.sxa-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sxa-row-title {
+  color: var(--sxa-burnt-deep);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sxa-row-desc {
+  color: var(--sxa-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sxa-switch {
+  position: relative;
+  flex-shrink: 0;
+
+  width: 50px;
+  height: 28px;
+
+  border: 0;
+  border-radius: 999px;
+  background: rgba(110, 74, 44, 0.25);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: background 0.3s ease;
+}
+
+.sxa-switch-dot {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(60, 25, 6, 0.3);
+
+  transition: transform 0.35s var(--sxa-ease);
+}
+
+.sxa-switch.is-on {
+  background: var(--sxa-copper-grad);
+}
+
+.sxa-switch.is-on .sxa-switch-dot {
+  transform: translateX(22px);
+}
+
+/* ---------- misc ---------- */
+
+.sxa-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--sxa-gold-grad);
+  color: #5a2406;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.sxa-session {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(192, 105, 43, 0.22);
+}
+
+.sxa-session:last-child {
+  border-bottom: 0;
+}
+
+.sxa-session-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(192, 105, 43, 0.12);
+  color: var(--sxa-copper);
+}
+
+.sxa-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sxa-theme {
+  position: relative;
+  padding: 10px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.3s var(--sxa-ease), border-color 0.2s ease, box-shadow 0.3s ease;
+}
+
+.sxa-theme:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(156, 66, 16, 0.12);
+}
+
+.sxa-theme.is-active {
+  border-color: var(--sxa-orange);
+}
+
+.sxa-theme-preview {
+  display: block;
+  height: 64px;
+  border-radius: 11px;
+  border: 1px solid var(--sxa-line);
+}
+
+.sxa-theme-name {
+  display: block;
+  margin-top: 9px;
+  color: var(--sxa-burnt-deep);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.sxa-theme-check {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sxa-copper-grad);
+  color: #fff;
+}
+
+.sxa-danger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(217, 72, 59, 0.3);
+}
+
+.sxa-danger:last-child {
+  border-bottom: 0;
+}
+
+/* ---------- unsaved bar ---------- */
+
+.sxa-savebar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 1200;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  padding: 10px 12px 10px 20px;
+
+  border-radius: 18px;
+  background: linear-gradient(135deg, #7a3208, #9c4210 50%, #c0692b);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 16px 40px rgba(60, 25, 6, 0.4);
+
+  transform: translateX(-50%);
+  animation: sxaBarIn 0.4s var(--sxa-ease) both;
+}
+
+.sxa-savebar > div {
+  display: flex;
+  gap: 8px;
+}
+
+@keyframes sxaBarIn {
+  from { opacity: 0; transform: translate(-50%, 24px); }
+}
+
+/* ---------- toast ---------- */
+
+.sxa-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1400;
+
+  max-width: calc(100vw - 40px);
+  padding: 13px 20px;
+
+  border-radius: 14px;
+  background: #fff;
+  border-left: 5px solid #2e9e5b;
+  color: #3b2410;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 14px 34px rgba(60, 25, 6, 0.22);
+
+  animation: sxaToastIn 0.4s var(--sxa-ease) both;
+}
+
+.sxa-toast.is-error { border-left-color: #d9483b; }
+.sxa-toast.is-info { border-left-color: var(--sxa-orange); }
+
+@keyframes sxaToastIn {
+  from { opacity: 0; transform: translateX(30px); }
+}
+
+/* ---------- modal ---------- */
+
+.sxa-modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+
+  display: grid;
+  place-items: center;
+  padding: 18px;
+
+  background: rgba(60, 25, 6, 0.5);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: sxaFade 0.25s ease both;
+}
+
+@keyframes sxaFade {
+  from { opacity: 0; }
+}
+
+.sxa-modal {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 26px 24px;
+  text-align: center;
+
+  border-radius: 22px;
+  background: linear-gradient(185deg, #fff9ec, #fbebcb);
+  box-shadow: 0 30px 70px rgba(60, 25, 6, 0.4);
+  animation: sxaPop 0.35s var(--sxa-ease) both;
+}
+
+@keyframes sxaPop {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+}
+
+.sxa-modal h3 {
+  margin: 14px 0 8px;
+  color: var(--sxa-burnt-deep);
+  font-size: 18px;
+}
+
+.sxa-modal p {
+  margin: 0 0 22px;
+  color: #85603f;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.sxa-modal-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(217, 72, 59, 0.12);
+  color: #d9483b;
+}
+
+.sxa-modal-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--sxa-burnt);
+  cursor: pointer;
+}
+
+.sxa-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.sxa-modal-actions .sxa-btn {
+  flex: 1;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .sxa-page {
+    padding: 18px 14px 120px;
+  }
+
+  .sxa-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sxa-page-title {
+    font-size: 26px;
+  }
+
+  /* header buttons: the sticky save bar handles saving on phones */
+  .sxa-head-actions {
+    display: none;
+  }
+
+  .sxa-grid-2,
+  .sxa-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .sxa-card-head {
+    padding: 16px 16px 0;
+  }
+
+  .sxa-card-body {
+    padding: 14px 16px 16px;
+  }
+
+  .sxa-row-select,
+  .sxa-danger {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sxa-input-sm {
+    width: 100%;
+  }
+
+  .sxa-theme-grid {
+    gap: 8px;
+  }
+
+  .sxa-theme-preview {
+    height: 48px;
+  }
+
+  .sxa-savebar {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    width: auto;
+    justify-content: space-between;
+    transform: none;
+    animation: sxaBarInMobile 0.4s var(--sxa-ease) both;
+  }
+
+  @keyframes sxaBarInMobile {
+    from { opacity: 0; transform: translateY(24px); }
+  }
+
+  .sxa-toast {
+    top: 14px;
+    right: 14px;
+    left: 14px;
+    max-width: none;
+  }
+}
+
+/* reduced motion / animation toggle from Settings */
+
+html[data-sxa-motion="off"] .sxa-page *,
+html[data-sxa-motion="off"] .sxa-page {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sxa-page,
+  .sxa-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* compact density */
+
+html[data-sxa-density="compact"] .sxa-row {
+  padding: 9px 0;
+}
+
+html[data-sxa-density="compact"] .sxa-card-body {
+  padding-top: 10px;
+  padding-bottom: 12px;
+}

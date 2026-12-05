@@ -1,0 +1,490 @@
+
+/* =====================================================
+   SOLAREX ADMIN — GLOBAL DYNAMIC THEME SYSTEM
+   Sunrise | Clean Light | Copper Dusk
+===================================================== */
+
+/* ---------- DEFAULT: SUNRISE ---------- */
+
+.sxa-shell {
+  --sxa-bg: #fff8ea;
+  --sxa-surface: #fffdf7;
+  --sxa-surface-soft: #fff3dc;
+  --sxa-text: #3b1c08;
+  --sxa-text-secondary: #6e4a2c;
+  --sxa-muted: #8a6446;
+  --sxa-line: rgba(192, 105, 43, 0.2);
+
+  --sxa-sidebar-bg: linear-gradient(
+    185deg,
+    #fff9ec 0%,
+    #fbebcb 48%,
+    #f7d9a2 100%
+  );
+
+  --sxa-topbar-bg: rgba(255, 248, 234, 0.9);
+
+  --sxa-card-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 246, 226, 0.9)
+  );
+
+  --sxa-input-bg: #ffffff;
+  --sxa-input-text: #4a2c14;
+
+  --sxa-hover-bg: rgba(255, 255, 255, 0.7);
+  --sxa-popup-bg: #fffaf0;
+
+  --sxa-primary: #c0692b;
+  --sxa-heading: #7a3208;
+}
+
+/* ---------- CLEAN LIGHT ---------- */
+
+html[data-sxa-theme="light"] .sxa-shell {
+  --sxa-bg: #f3f5f8;
+  --sxa-surface: #ffffff;
+  --sxa-surface-soft: #f8fafc;
+  --sxa-text: #202b3c;
+  --sxa-text-secondary: #475569;
+  --sxa-muted: #718096;
+  --sxa-line: rgba(71, 85, 105, 0.16);
+
+  --sxa-sidebar-bg: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f7f9fc 100%
+  );
+
+  --sxa-topbar-bg: rgba(255, 255, 255, 0.94);
+
+  --sxa-card-bg: linear-gradient(
+    160deg,
+    #ffffff,
+    #f8fafc
+  );
+
+  --sxa-input-bg: #ffffff;
+  --sxa-input-text: #263445;
+
+  --sxa-hover-bg: #edf2f7;
+  --sxa-popup-bg: #ffffff;
+
+  --sxa-primary: #d97706;
+  --sxa-heading: #25364b;
+}
+
+/* ---------- COPPER DUSK ---------- */
+
+html[data-sxa-theme="dusk"] .sxa-shell {
+  --sxa-bg: #211710;
+  --sxa-surface: #302219;
+  --sxa-surface-soft: #39291e;
+  --sxa-text: #fff2df;
+  --sxa-text-secondary: #e4c7a7;
+  --sxa-muted: #b99a7c;
+  --sxa-line: rgba(220, 160, 105, 0.2);
+
+  --sxa-sidebar-bg: linear-gradient(
+    180deg,
+    #302117 0%,
+    #25180f 100%
+  );
+
+  --sxa-topbar-bg: rgba(39, 27, 19, 0.94);
+
+  --sxa-card-bg: linear-gradient(
+    160deg,
+    #39291e,
+    #2c1e16
+  );
+
+  --sxa-input-bg: #241911;
+  --sxa-input-text: #fff2df;
+
+  --sxa-hover-bg: rgba(255, 255, 255, 0.07);
+  --sxa-popup-bg: #35251b;
+
+  --sxa-primary: #df9855;
+  --sxa-heading: #f3c18d;
+}
+
+/* =====================================================
+   GLOBAL SHELL
+===================================================== */
+
+.sxa-shell {
+  background: var(--sxa-bg);
+  color: var(--sxa-text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.sxa-shell::before {
+  background:
+    radial-gradient(
+      900px 520px at 100% -5%,
+      rgba(238, 141, 20, 0.12),
+      transparent 62%
+    ),
+    linear-gradient(
+      180deg,
+      var(--sxa-bg),
+      var(--sxa-surface-soft)
+    );
+  transition: background 0.3s ease;
+}
+
+html[data-sxa-theme="light"] .sxa-shell::before {
+  background:
+    radial-gradient(
+      900px 520px at 100% -5%,
+      rgba(59, 130, 246, 0.06),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #f3f5f8, #e9eef5);
+}
+
+html[data-sxa-theme="dusk"] .sxa-shell::before {
+  background:
+    radial-gradient(
+      900px 520px at 100% -5%,
+      rgba(192, 105, 43, 0.16),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #211710, #302117);
+}
+
+.sxa-main,
+.sxa-content {
+  color: var(--sxa-text);
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sxa-sidebar {
+  background: var(--sxa-sidebar-bg);
+  border-color: var(--sxa-line);
+  color: var(--sxa-text);
+}
+
+.sxa-sidebar-header,
+.sxa-sidebar-footer {
+  border-color: var(--sxa-line);
+}
+
+.sxa-section-label {
+  color: var(--sxa-muted);
+}
+
+.sxa-link {
+  color: var(--sxa-text-secondary);
+}
+
+.sxa-link:hover {
+  background: var(--sxa-hover-bg);
+  color: var(--sxa-primary);
+}
+
+.sxa-sublink {
+  color: var(--sxa-text-secondary);
+}
+
+.sxa-sublink:hover {
+  background: var(--sxa-hover-bg);
+  color: var(--sxa-primary);
+}
+
+.sxa-footer-card {
+  background: var(--sxa-card-bg);
+  border-color: var(--sxa-line);
+}
+
+.sxa-footer-text strong {
+  color: var(--sxa-heading);
+}
+
+.sxa-mobile-close {
+  background: var(--sxa-surface);
+  color: var(--sxa-text);
+  border-color: var(--sxa-line);
+}
+
+/* Dusk sidebar details */
+
+html[data-sxa-theme="dusk"] .sxa-brand-name {
+  background: linear-gradient(90deg, #f3c18d, #df9855);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+html[data-sxa-theme="dusk"] .sxa-link-icon,
+html[data-sxa-theme="dusk"] .sxa-session-icon {
+  background: rgba(223, 152, 85, 0.13);
+  color: #e9ad73;
+}
+
+html[data-sxa-theme="dusk"] .sxa-link.is-active {
+  background: linear-gradient(135deg, #9c542b, #c07843);
+  color: #ffffff;
+}
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.sxa-topbar {
+  background: var(--sxa-topbar-bg);
+  border-color: var(--sxa-line);
+  color: var(--sxa-text);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.sxa-crumb-link,
+.sxa-crumb-parent,
+.sxa-crumbs {
+  color: var(--sxa-muted);
+}
+
+.sxa-crumb-current {
+  background: var(--sxa-surface-soft);
+  border-color: var(--sxa-line);
+  color: var(--sxa-heading);
+}
+
+.sxa-toggle,
+.sxa-icon-btn {
+  background: var(--sxa-surface);
+  border-color: var(--sxa-line);
+  color: var(--sxa-primary);
+}
+
+.sxa-search-box {
+  background: var(--sxa-surface);
+  border-color: var(--sxa-line);
+}
+
+.sxa-search-input {
+  color: var(--sxa-text);
+}
+
+.sxa-search-input::placeholder {
+  color: var(--sxa-muted);
+}
+
+.sxa-pop {
+  background: var(--sxa-popup-bg);
+  border-color: var(--sxa-line);
+}
+
+.sxa-pop-heading,
+.sxa-result-hint {
+  color: var(--sxa-muted);
+}
+
+.sxa-result,
+.sxa-menu-item {
+  color: var(--sxa-text-secondary);
+}
+
+.sxa-result:hover,
+.sxa-menu-item:hover {
+  background: var(--sxa-hover-bg);
+  color: var(--sxa-primary);
+}
+
+.sxa-profile-name,
+.sxa-profile-info strong,
+.sxa-notif-body strong,
+.sxa-notif-head h3 {
+  color: var(--sxa-heading);
+}
+
+.sxa-profile-role,
+.sxa-profile-info small,
+.sxa-notif-head span,
+.sxa-notif-body > span {
+  color: var(--sxa-muted);
+}
+
+.sxa-profile-btn:hover,
+.sxa-profile-btn.is-active {
+  background: var(--sxa-hover-bg);
+  border-color: var(--sxa-line);
+}
+
+/* =====================================================
+   SHARED PAGE STYLES
+===================================================== */
+
+.sxa-page {
+  color: var(--sxa-text-secondary);
+}
+
+.sxa-page-title {
+  color: var(--sxa-heading);
+}
+
+.sxa-page-sub,
+.sxa-field-hint,
+.sxa-row-desc {
+  color: var(--sxa-muted);
+}
+
+.sxa-card {
+  background: var(--sxa-card-bg);
+  border-color: var(--sxa-line);
+  color: var(--sxa-text);
+}
+
+.sxa-card-head h3,
+.sxa-row-title,
+.sxa-theme-name {
+  color: var(--sxa-heading);
+}
+
+.sxa-card-head p {
+  color: var(--sxa-muted);
+}
+
+/* =====================================================
+   FORMS AND INPUTS
+===================================================== */
+
+.sxa-field-label {
+  color: var(--sxa-text-secondary);
+}
+
+.sxa-input {
+  background: var(--sxa-input-bg);
+  color: var(--sxa-input-text);
+  border-color: var(--sxa-line);
+}
+
+.sxa-input::placeholder {
+  color: var(--sxa-muted);
+}
+
+.sxa-input:disabled {
+  background: var(--sxa-surface-soft);
+  color: var(--sxa-muted);
+}
+
+.sxa-row,
+.sxa-session {
+  border-color: var(--sxa-line);
+}
+
+/* =====================================================
+   TABS AND THEME SELECTORS
+===================================================== */
+
+.sxa-tabs {
+  background: var(--sxa-surface-soft);
+  border-color: var(--sxa-line);
+}
+
+.sxa-tab {
+  color: var(--sxa-text-secondary);
+}
+
+.sxa-tab:hover {
+  background: var(--sxa-hover-bg);
+}
+
+.sxa-theme {
+  background: var(--sxa-surface);
+  border-color: var(--sxa-line);
+}
+
+.sxa-theme-name {
+  color: var(--sxa-heading);
+}
+
+/* =====================================================
+   MODALS AND DROPDOWNS
+===================================================== */
+
+.sxa-modal {
+  background: var(--sxa-card-bg);
+  color: var(--sxa-text);
+}
+
+.sxa-modal h3 {
+  color: var(--sxa-heading);
+}
+
+.sxa-modal p {
+  color: var(--sxa-muted);
+}
+
+.sxa-modal-x {
+  background: var(--sxa-hover-bg);
+  color: var(--sxa-text);
+}
+
+.sxa-notif-item {
+  border-color: var(--sxa-line);
+}
+
+.sxa-notif-item:hover,
+.sxa-notif-item.is-unread {
+  background: var(--sxa-hover-bg);
+}
+
+.sxa-divider {
+  background: var(--sxa-line);
+}
+
+/* =====================================================
+   DUSK-SPECIFIC OVERRIDES
+===================================================== */
+
+html[data-sxa-theme="dusk"] .sxa-field-label,
+html[data-sxa-theme="dusk"] .sxa-tab,
+html[data-sxa-theme="dusk"] .sxa-menu-item,
+html[data-sxa-theme="dusk"] .sxa-result,
+html[data-sxa-theme="dusk"] .sxa-sublink {
+  color: var(--sxa-text-secondary);
+}
+
+html[data-sxa-theme="dusk"] .sxa-btn-ghost {
+  background: var(--sxa-surface-soft);
+  border-color: var(--sxa-line);
+  color: var(--sxa-text);
+}
+
+html[data-sxa-theme="dusk"] .sxa-theme-preview {
+  border-color: var(--sxa-line);
+}
+
+html[data-sxa-theme="dusk"] .sxa-search:focus-within .sxa-search-box {
+  background: var(--sxa-surface);
+}
+
+html[data-sxa-theme="dusk"] .sxa-modal-wrap {
+  background: rgba(0, 0, 0, 0.68);
+}
+
+/* =====================================================
+   SMOOTH THEME TRANSITIONS
+===================================================== */
+
+.sxa-sidebar,
+.sxa-topbar,
+.sxa-card,
+.sxa-pop,
+.sxa-modal,
+.sxa-input,
+.sxa-tabs,
+.sxa-theme,
+.sxa-footer-card {
+  transition:
+    background-color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
