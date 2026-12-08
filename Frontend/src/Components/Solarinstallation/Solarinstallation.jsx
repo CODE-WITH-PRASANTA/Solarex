@@ -1,5 +1,5 @@
-
 import React from "react";
+import { Link } from "react-router-dom";
 import VideoPoster from "../../assets/solar-installation-video-poster2.webp";
 import "./Solarinstallation.css";
 
@@ -67,7 +67,6 @@ const Solarinstallation = () => {
 
             <div className="solar-installation__badge">
               <span></span>
-             
             </div>
 
             <h1 className="solar-installation__heading">
@@ -104,11 +103,14 @@ const Solarinstallation = () => {
 
             <div className="solar-installation__actions">
 
-              <a href="#solar-contact" className="solar-installation__primary-btn">
+              <Link
+                to="/contact"
+                className="solar-installation__primary-btn"
+              >
                 <span className="solar-installation__calendar">▦</span>
                 <span>Book a Free Consultation</span>
                 <span className="solar-installation__arrow">→</span>
-              </a>
+              </Link>
 
               <a
                 href="#solar-benefits"

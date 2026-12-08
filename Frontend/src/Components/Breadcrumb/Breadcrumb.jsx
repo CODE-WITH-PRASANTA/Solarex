@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { FaHome, FaChevronRight } from "react-icons/fa";
 
 import "./Breadcrumb.css";
-import breadcrumbImage from "../../assets/Breadcrumbimagefor_solarx.webp";
+import breadcrumbImage from "../../assets/Breadcrumb_Originial.webp";
 
 const Breadcrumb = ({ title, items }) => {
   const location = useLocation();
@@ -18,6 +18,7 @@ const Breadcrumb = ({ title, items }) => {
     "/faq": "FAQ",
     "/contact": "Contact Us",
     "/blog": "Our Blog",
+    "/blog-details": "Blog Details",
     "/products": "Products",
   };
 
@@ -25,64 +26,54 @@ const Breadcrumb = ({ title, items }) => {
     title || pageNames[location.pathname] || "Page";
 
   const breadcrumbItems = items || [
-    {
-      label: "Home",
-      path: "/",
-    },
-    {
-      label: currentTitle,
-      path: null,
-    },
+    { label: "Home", path: "/" },
+    { label: currentTitle, path: null },
   ];
 
   return (
     <section
       className="solar-breadcrumb"
-      style={{
-        backgroundImage: `url(${breadcrumbImage})`,
-      }}
+      style={{ backgroundImage: `url(${breadcrumbImage})` }}
     >
       <div className="solar-breadcrumb-overlay"></div>
 
       <div className="solar-breadcrumb-container">
         <div className="solar-breadcrumb-content">
 
+          <span className="breadcrumb-eyebrow">
+            <span className="breadcrumb-eyebrow-dot"></span>
+            POWERING A GREENER TOMORROW
+          </span>
+
           <h1>{currentTitle}</h1>
 
           <p>
-            Empowering homes and businesses with
-            clean, reliable, and affordable solar energy.
+            Empowering homes and businesses with clean,
+            reliable, and affordable solar energy.
           </p>
 
-          <nav className="breadcrumb-navigation">
-
+          <nav className="breadcrumb-navigation" aria-label="Breadcrumb">
             {breadcrumbItems.map((item, index) => (
-              <React.Fragment key={index}>
-
+              <React.Fragment key={`${item.label}-${index}`}>
                 {index !== 0 && (
                   <FaChevronRight className="breadcrumb-arrow" />
                 )}
 
                 {item.path ? (
-                  <Link
-                    to={item.path}
-                    className="breadcrumb-link"
-                  >
-                    {index === 0 && (
-                      <FaHome className="breadcrumb-home" />
-                    )}
-
+                  <Link to={item.path} className="breadcrumb-link">
+                    {index === 0 && <FaHome className="breadcrumb-home" />}
                     {item.label}
                   </Link>
                 ) : (
-                  <span className="breadcrumb-current">
+                  <span
+                    className="breadcrumb-current"
+                    aria-current="page"
+                  >
                     {item.label}
                   </span>
                 )}
-
               </React.Fragment>
             ))}
-
           </nav>
 
         </div>

@@ -1,11 +1,216 @@
+
 import React, { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { ChevronDown, X, Sun, Sparkles } from "lucide-react";
 
-import { menuSections, findRoute } from "../adminMenu";
+import {
+  ChevronDown,
+  X,
+  Sun,
+  Sparkles,
+  Package,
+  Users,
+  FileText,
+  Images,
+  LayoutDashboard,
+  Settings as SettingsIcon,
+} from "lucide-react";
+
+import { menuSections } from "../adminMenu";
 import "./Sidebar.css";
 
-const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+/* HELPERS */
+
+const slugify = (text) =>
+  text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/* ENSURE EVERY PATH STARTS WITH /admin */
+
+const withAdminPrefix = (path = "") => {
+  if (!path) return "/admin";
+
+  if (path === "/admin" || path.startsWith("/admin/")) {
+    return path;
+  }
+
+  return `/admin${path.startsWith("/") ? path : `/${path}`}`;
+};
+
+/* REMOVE UNWANTED MENU OPTIONS */
+
+const excludedItems = [
+  "residential",
+  "commercial",
+  "packages",
+  "package",
+  "enquiries",
+  "enquiry",
+  "users",
+  "user management",
+  "settings",
+  "report",
+  "reports",
+];
+
+/* NEW MANAGEMENT MENU */
+
+const newManagementItems = [
+  {
+    
+  title: "Dashboard",
+  path: "/admin/dashboard",
+  icon: LayoutDashboard,
+},{
+    title: "Package Management",
+    icon: Package,
+    children: [
+      {
+        title: "Add Package",
+        path: "/admin/package/add",
+        icon: Package,
+      },
+      {
+        title: "Manage Package",
+        path: "/admin/package/manage",
+        icon: Package,
+      },
+    ],
+  },
+  {
+    title: "Team Management",
+    path: "/admin/team-management",
+    icon: Users,
+  },
+  {
+    title: "Blog Management",
+    icon: FileText,
+    children: [
+      {
+        title: "Add Blog",
+        path: "/admin/blog/add",
+        icon: FileText,
+      },
+      {
+        title: "Manage Blog",
+        path: "/admin/blog/manage",
+        icon: FileText,
+      },
+    ],
+  },
+  {
+    title: "Galaxy Management",
+    path: "/admin/galaxy-management",
+    icon: Images,
+  },
+];
+
+/* SETTINGS MENU ITEM */
+
+const settingsItem = {
+  title: "Settings",
+  path: "/admin/settings",
+  icon: SettingsIcon,
+};
+
+/* FILTER OLD ITEMS */
+
+const isExcluded = (item) => {
+  const title = item.title?.toLowerCase().trim();
+
+  return (
+    excludedItems.includes(title) ||
+    (item.children &&
+      item.children.length > 0 &&
+      item.children.every((child) =>
+        excludedItems.includes(child.title?.toLowerCase().trim())
+      ))
+  );
+};
+
+/* ADD /admin TO IMPORTED MENU PATHS */
+
+const normalizeMenuItem = (item) => ({
+  ...item,
+  ...(item.path ? { path: withAdminPrefix(item.path) } : {}),
+  ...(item.children
+    ? {
+        children: item.children.map((child) => ({
+          ...child,
+          path: withAdminPrefix(child.path),
+        })),
+      }
+    : {}),
+});
+
+/* ORGANIZE SIDEBAR SECTIONS */
+
+const mainMenuItems = menuSections
+  .filter(
+    (section) =>
+      section.label?.toLowerCase().trim() === "main menu"
+  )
+  .flatMap((section) =>
+    section.items
+      .filter((item) => !isExcluded(item))
+      .map(normalizeMenuItem)
+  );
+
+const generalItems = [
+  ...menuSections
+    .filter(
+      (section) =>
+        section.label?.toLowerCase().trim() === "general"
+    )
+    .flatMap((section) =>
+      section.items
+        .filter((item) => !isExcluded(item))
+        .map(normalizeMenuItem)
+    ),
+  settingsItem,
+];
+
+/* FINAL SIDEBAR ORDER */
+
+const sidebarSections = [
+ 
+  {
+    label: "MANAGEMENT",
+    items: newManagementItems,
+  },
+  {
+    label: "GENERAL",
+    items: generalItems,
+  },
+].filter((section) => section.items.length > 0);
+
+/* ACTIVE ROUTE DETECTION */
+
+const getActiveRoute = (pathname) => {
+  for (const section of sidebarSections) {
+    for (const item of section.items) {
+      if (item.children) {
+        const child = item.children.find(
+          (child) => child.path === pathname
+        );
+
+        if (child) {
+          return {
+            path: child.path,
+            parent: item.title,
+          };
+        }
+      } else if (item.path === pathname) {
+        return {
+          path: item.path,
+          parent: null,
+        };
+      }
+    }
+  }
+
+  return null;
+};
+
+/* SIDEBAR COMPONENT */
 
 const Sidebar = ({
   isCollapsed = false,
@@ -14,41 +219,61 @@ const Sidebar = ({
   onExpand = () => {},
 }) => {
   const location = useLocation();
-  const activeRoute = findRoute(location.pathname);
 
-  const [openGroup, setOpenGroup] = useState(activeRoute?.parent || null);
+  const activeRoute = getActiveRoute(location.pathname);
+
+  const [openGroup, setOpenGroup] = useState(
+    activeRoute?.parent || null
+  );
+
   const [tip, setTip] = useState(null);
 
-  /* Keep the group of the current page open */
+  /* KEEP ACTIVE DROPDOWN OPEN */
+
   useEffect(() => {
-    if (activeRoute?.parent) setOpenGroup(activeRoute.parent);
+    if (activeRoute?.parent) {
+      setOpenGroup(activeRoute.parent);
+    }
   }, [activeRoute?.parent]);
 
-  /* Tooltip only exists in the collapsed rail */
+  /* CLEAR TOOLTIP ON COLLAPSE */
+
   useEffect(() => {
     setTip(null);
   }, [isCollapsed]);
 
+  /* TOOLTIP */
+
   const showTip = (event, label) => {
     if (!isCollapsed) return;
+
     const box = event.currentTarget.getBoundingClientRect();
-    setTip({ label, top: box.top + box.height / 2 });
+
+    setTip({
+      label,
+      top: box.top + box.height / 2,
+    });
   };
 
   const hideTip = () => setTip(null);
 
+  /* GROUP CLICK */
+
   const handleGroup = (item) => {
     hideTip();
 
-    // In the icon rail a group icon expands the sidebar and opens that group
     if (isCollapsed) {
       onExpand();
       setOpenGroup(item.title);
       return;
     }
 
-    setOpenGroup((current) => (current === item.title ? null : item.title));
+    setOpenGroup((current) =>
+      current === item.title ? null : item.title
+    );
   };
+
+  /* NAVIGATION */
 
   const handleNavigate = () => {
     hideTip();
@@ -62,32 +287,50 @@ const Sidebar = ({
     onBlur: hideTip,
   });
 
-  let order = 0; // stagger index for the entrance animation
+  let order = 0;
 
   return (
     <>
+      {/* MOBILE OVERLAY */}
+
       <div
-        className={`sxa-sidebar-overlay ${isMobileOpen ? "is-open" : ""}`}
+        className={`sxa-sidebar-overlay ${
+          isMobileOpen ? "is-open" : ""
+        }`}
         onClick={onCloseMobile}
         aria-hidden="true"
       />
 
+      {/* SIDEBAR */}
+
       <aside
-        className={`sxa-sidebar ${isCollapsed ? "is-collapsed" : ""} ${
+        className={`sxa-sidebar ${
+          isCollapsed ? "is-collapsed" : ""
+        } ${
           isMobileOpen ? "is-mobile-open" : ""
         }`}
         aria-label="Admin navigation"
       >
-        {/* ---------- Header / brand ---------- */}
+        {/* HEADER */}
+
         <div className="sxa-sidebar-header">
           <div className="sxa-brand">
             <span className="sxa-brand-icon">
-              <Sun size={22} strokeWidth={2.2} className="sxa-sun" />
+              <Sun
+                size={22}
+                strokeWidth={2.2}
+                className="sxa-sun"
+              />
             </span>
 
             <span className="sxa-brand-info">
-              <span className="sxa-brand-name">Solarex</span>
-              <span className="sxa-brand-sub">Golden Sparx Admin</span>
+              <span className="sxa-brand-name">
+                Solarex
+              </span>
+
+              <span className="sxa-brand-sub">
+                Golden Sparx Admin
+              </span>
             </span>
           </div>
 
@@ -101,11 +344,20 @@ const Sidebar = ({
           </button>
         </div>
 
-        {/* ---------- Menu ---------- */}
-        <div className="sxa-sidebar-content" onScroll={hideTip}>
+        {/* MENU CONTENT */}
+
+        <div
+          className="sxa-sidebar-content"
+          onScroll={hideTip}
+        >
           <nav className="sxa-nav" aria-label="Main">
-            {menuSections.map((section) => (
-              <div className="sxa-section" key={section.label}>
+            {sidebarSections.map((section) => (
+              <div
+                className="sxa-section"
+                key={section.label}
+              >
+                {/* SECTION LABEL */}
+
                 <div className="sxa-section-label">
                   <span>{section.label}</span>
                 </div>
@@ -114,16 +366,25 @@ const Sidebar = ({
                   const Icon = item.icon;
                   const index = order++;
 
-                  /* ----- dropdown group ----- */
+                  /* DROPDOWN MENU */
+
                   if (item.children) {
-                    const isOpen = openGroup === item.title;
-                    const hasActive = activeRoute?.parent === item.title;
-                    const subId = `sxa-sub-${slugify(item.title)}`;
+                    const isOpen =
+                      openGroup === item.title;
+
+                    const hasActive =
+                      activeRoute?.parent === item.title;
+
+                    const subId = `sxa-sub-${slugify(
+                      item.title
+                    )}`;
 
                     return (
                       <div
                         key={item.title}
-                        className={`sxa-group ${isOpen ? "is-open" : ""} ${
+                        className={`sxa-group ${
+                          isOpen ? "is-open" : ""
+                        } ${
                           hasActive ? "has-active" : ""
                         }`}
                       >
@@ -132,21 +393,35 @@ const Sidebar = ({
                           className="sxa-link sxa-group-trigger"
                           style={{ "--i": index }}
                           onClick={() => handleGroup(item)}
-                          aria-expanded={isOpen && !isCollapsed}
+                          aria-expanded={
+                            isOpen && !isCollapsed
+                          }
                           aria-controls={subId}
                           {...tipProps(item.title)}
                         >
                           <span className="sxa-link-icon">
                             <Icon size={19} />
                           </span>
-                          <span className="sxa-link-text">{item.title}</span>
-                          <ChevronDown size={16} className="sxa-chevron" />
+
+                          <span className="sxa-link-text">
+                            {item.title}
+                          </span>
+
+                          <ChevronDown
+                            size={16}
+                            className="sxa-chevron"
+                          />
                         </button>
+
+                        {/* SUBMENU */}
 
                         <div
                           className="sxa-submenu"
                           id={subId}
-                          aria-hidden={!isOpen || isCollapsed}
+                          aria-hidden={
+                            !isOpen || isCollapsed
+                          }
+                          inert={!isOpen || isCollapsed}
                         >
                           <div className="sxa-submenu-inner">
                             <div className="sxa-submenu-list">
@@ -159,15 +434,24 @@ const Sidebar = ({
                                     to={child.path}
                                     end
                                     onClick={handleNavigate}
-                                    tabIndex={isOpen && !isCollapsed ? 0 : -1}
-                                    className={`sxa-sublink ${
-                                      activeRoute?.path === child.path
-                                        ? "is-active"
-                                        : ""
-                                    }`}
+                                    tabIndex={
+                                      isOpen && !isCollapsed
+                                        ? 0
+                                        : -1
+                                    }
+                                    className={({ isActive }) =>
+                                      `sxa-sublink ${
+                                        isActive
+                                          ? "is-active"
+                                          : ""
+                                      }`
+                                    }
                                   >
                                     <ChildIcon size={16} />
-                                    <span>{child.title}</span>
+
+                                    <span>
+                                      {child.title}
+                                    </span>
                                   </NavLink>
                                 );
                               })}
@@ -178,23 +462,29 @@ const Sidebar = ({
                     );
                   }
 
-                  /* ----- single link ----- */
+                  /* SINGLE MENU LINK */
+
                   return (
                     <NavLink
                       key={item.path}
                       to={item.path}
                       end
                       onClick={handleNavigate}
-                      className={`sxa-link ${
-                        activeRoute?.path === item.path ? "is-active" : ""
-                      }`}
+                      className={({ isActive }) =>
+                        `sxa-link ${
+                          isActive ? "is-active" : ""
+                        }`
+                      }
                       style={{ "--i": index }}
                       {...tipProps(item.title)}
                     >
                       <span className="sxa-link-icon">
                         <Icon size={19} />
                       </span>
-                      <span className="sxa-link-text">{item.title}</span>
+
+                      <span className="sxa-link-text">
+                        {item.title}
+                      </span>
                     </NavLink>
                   );
                 })}
@@ -203,7 +493,8 @@ const Sidebar = ({
           </nav>
         </div>
 
-        {/* ---------- Footer ---------- */}
+        {/* FOOTER */}
+
         <div className="sxa-sidebar-footer">
           <div className="sxa-footer-card">
             <span className="sxa-footer-icon">
@@ -218,9 +509,14 @@ const Sidebar = ({
         </div>
       </aside>
 
-      {/* Tooltip for the collapsed rail (fixed, so it is never clipped) */}
+      {/* COLLAPSED TOOLTIP */}
+
       {isCollapsed && tip && (
-        <div className="sxa-tip" style={{ top: tip.top }} role="tooltip">
+        <div
+          className="sxa-tip"
+          style={{ top: tip.top }}
+          role="tooltip"
+        >
           {tip.label}
         </div>
       )}

@@ -6,6 +6,7 @@ import HomeCalculator from '../../Components/HomeCalculator/HomeCalculator'
 import HomeAbout from '../../Components/HomeAbout/HomeAbout'
 import HomeTestimonial from '../../Components/HomeTestimonial/HomeTestimonial'
 import HomeGallery from '../../Components/HomeGallery/HomeGallery'
+import Homelatestblog from '../../Components/Homelatestblog/Homelatestblog'
 
 const Home = () => {
   return (
@@ -16,7 +17,7 @@ const Home = () => {
         <HomeService/>
         <HomeGallery/>
         <HomeCalculator/>
-        
+        <Homelatestblog/>
         <HomeTestimonial/>
     </div>
   )

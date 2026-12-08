@@ -1,5 +1,13 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+} from "react";
+
 import { NavLink, useLocation } from "react-router-dom";
+
 import {
   FaBars,
   FaTimes,
@@ -12,30 +20,60 @@ import "./Navbar.css";
 
 const NAVBAR_MOBILE_BREAKPOINT = 900;
 
-const NAVBAR_BRAND_FIRST = "Solarx";
-const NAVBAR_BRAND_SECOND = "Power";
+const NAVBAR_BRAND_FIRST = "";
+const NAVBAR_BRAND_SECOND = "";
 
-const NAVBAR_QUOTE_PATH = "/contact";
+// WHATSAPP CONFIGURATION
+const NAVBAR_WHATSAPP_NUMBER = "919876543210";
 
-const NavbarServices = [
+const NAVBAR_WHATSAPP_MESSAGE =
+  "Hello Solarx Team, I am interested in getting a free solar quote. Please share more details.";
+
+const NavbarDropdowns = [
   {
-    title: "Solar Panel Installation",
-    path: "/services/solar-panel-installation",
+    id: "services",
+    title: "Services",
+    activePath: "/services",
+    items: [
+      {
+        title: "Solar Panel Installation",
+        path: "/services/solar-panel-installation",
+      },
+      {
+        title: "Solar Maintenance",
+        path: "/services/solar-maintenance",
+      },
+    ],
   },
   {
-    title: "Solar Maintenance",
-    path: "/services/solar-maintenance",
+    id: "packages",
+    title: "Packages",
+    activePath: "/packages",
+    items: [
+      {
+        title: "Residential",
+        path: "/packages/residential",
+      },
+      {
+        title: "Commercial",
+        path: "/packages/commercial",
+      },
+    ],
   },
-];
-
-const NavbarPackages = [
   {
-    title: "Residential",
-    path: "/packages/residential",
-  },
-  {
-    title: "Commercial",
-    path: "/packages/commercial",
+    id: "blog",
+    title: "Blog",
+    activePath: "/blog",
+    items: [
+      {
+        title: "Blog",
+        path: "/blog",
+      },
+      {
+        title: "Blog Details",
+        path: "/blog-details",
+      },
+    ],
   },
 ];
 
@@ -45,6 +83,7 @@ const NavbarLinksBefore = [
 ];
 
 const NavbarLinksAfter = [
+  { title: "Gallery", path: "/gallery" },
   { title: "Our Team", path: "/our-team" },
   { title: "FAQ", path: "/faq" },
   { title: "Contact", path: "/contact" },
@@ -52,12 +91,10 @@ const NavbarLinksAfter = [
 
 const Navbar = () => {
   const [NavbarMenuOpen, setNavbarMenuOpen] = useState(false);
-  const [NavbarServicesOpen, setNavbarServicesOpen] = useState(false);
-  const [NavbarPackagesOpen, setNavbarPackagesOpen] = useState(false);
+  const [NavbarActiveDropdown, setNavbarActiveDropdown] = useState(null);
   const [NavbarScrolled, setNavbarScrolled] = useState(false);
 
-  const NavbarDropdownRef = useRef(null);
-  const NavbarPackagesRef = useRef(null);
+  const NavbarRootRef = useRef(null);
 
   const NavbarLocation = useLocation();
 
@@ -65,21 +102,33 @@ const Navbar = () => {
     typeof window !== "undefined" &&
     window.innerWidth > NAVBAR_MOBILE_BREAKPOINT;
 
+  // WHATSAPP QUOTE HANDLER
+  const handleWhatsAppQuote = () => {
+    const whatsappURL = `https://wa.me/${NAVBAR_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      NAVBAR_WHATSAPP_MESSAGE
+    )}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+    NavbarCloseMenu();
+  };
+
+  // Close everything
   const NavbarCloseMenu = useCallback(() => {
     setNavbarMenuOpen(false);
-    setNavbarServicesOpen(false);
-    setNavbarPackagesOpen(false);
+    setNavbarActiveDropdown(null);
   }, []);
 
-  // Close menus after route change
+  // Route change
   useEffect(() => {
     NavbarCloseMenu();
   }, [NavbarLocation.pathname, NavbarCloseMenu]);
 
-  // Sticky shadow on scroll
+  // Sticky navbar
   useEffect(() => {
-    const handleNavbarScroll = () =>
+    const handleNavbarScroll = () => {
       setNavbarScrolled(window.scrollY > 20);
+    };
 
     handleNavbarScroll();
 
@@ -87,32 +136,24 @@ const Navbar = () => {
       passive: true,
     });
 
-    return () =>
+    return () => {
       window.removeEventListener("scroll", handleNavbarScroll);
+    };
   }, []);
 
-  // Close dropdowns on outside click
+  // Outside click
   useEffect(() => {
     const handleNavbarOutsideClick = (event) => {
       if (
-        NavbarDropdownRef.current &&
-        !NavbarDropdownRef.current.contains(event.target)
+        NavbarRootRef.current &&
+        !NavbarRootRef.current.contains(event.target)
       ) {
-        setNavbarServicesOpen(false);
-      }
-
-      if (
-        NavbarPackagesRef.current &&
-        !NavbarPackagesRef.current.contains(event.target)
-      ) {
-        setNavbarPackagesOpen(false);
+        setNavbarActiveDropdown(null);
       }
     };
 
     document.addEventListener("mousedown", handleNavbarOutsideClick);
-    document.addEventListener("touchstart", handleNavbarOutsideClick, {
-      passive: true,
-    });
+    document.addEventListener("touchstart", handleNavbarOutsideClick);
 
     return () => {
       document.removeEventListener(
@@ -130,80 +171,161 @@ const Navbar = () => {
   // Escape key
   useEffect(() => {
     const handleNavbarEscape = (event) => {
-      if (event.key === "Escape") NavbarCloseMenu();
+      if (event.key === "Escape") {
+        NavbarCloseMenu();
+      }
     };
 
     document.addEventListener("keydown", handleNavbarEscape);
 
-    return () =>
-      document.removeEventListener("keydown", handleNavbarEscape);
+    return () => {
+      document.removeEventListener(
+        "keydown",
+        handleNavbarEscape
+      );
+    };
   }, [NavbarCloseMenu]);
 
-  // Lock body scroll on mobile
+  // Mobile body scroll lock
   useEffect(() => {
-    document.body.style.overflow = NavbarMenuOpen ? "hidden" : "";
+    if (NavbarMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
 
     return () => {
       document.body.style.overflow = "";
     };
   }, [NavbarMenuOpen]);
 
-  // Reset drawer on desktop resize
+  // Resize handling
   useEffect(() => {
     const handleNavbarResize = () => {
-      if (NavbarIsDesktop()) NavbarCloseMenu();
+      if (NavbarIsDesktop()) {
+        NavbarCloseMenu();
+      }
     };
 
     window.addEventListener("resize", handleNavbarResize);
 
-    return () =>
+    return () => {
       window.removeEventListener("resize", handleNavbarResize);
+    };
   }, [NavbarCloseMenu]);
 
-  // Services dropdown
-  const handleNavbarDropdownEnter = () => {
+  // Dropdown click
+  const handleNavbarDropdownClick = (id) => {
+    setNavbarActiveDropdown((previous) =>
+      previous === id ? null : id
+    );
+  };
+
+  // Desktop hover
+  const handleNavbarMouseEnter = (id) => {
     if (NavbarIsDesktop()) {
-      setNavbarServicesOpen(true);
+      setNavbarActiveDropdown(id);
     }
   };
 
-  const handleNavbarDropdownLeave = () => {
+  const handleNavbarMouseLeave = () => {
     if (NavbarIsDesktop()) {
-      setNavbarServicesOpen(false);
+      setNavbarActiveDropdown(null);
     }
   };
 
-  // Packages dropdown
-  const handleNavbarPackagesEnter = () => {
-    if (NavbarIsDesktop()) {
-      setNavbarPackagesOpen(true);
-    }
-  };
-
-  const handleNavbarPackagesLeave = () => {
-    if (NavbarIsDesktop()) {
-      setNavbarPackagesOpen(false);
-    }
-  };
-
+  // Active navigation class
   const NavbarLinkClass = ({ isActive }) =>
     `Navbar__link ${isActive ? "Navbar__link--active" : ""}`;
 
-  const NavbarServicesActive =
-    NavbarLocation.pathname.startsWith("/services");
+  const NavbarIsDropdownActive = (dropdown) => {
+    return NavbarLocation.pathname.startsWith(
+      dropdown.activePath
+    );
+  };
 
-  const NavbarPackagesActive =
-    NavbarLocation.pathname.startsWith("/packages");
+  // Dropdown component
+  const NavbarRenderDropdown = (dropdown) => {
+    const isOpen = NavbarActiveDropdown === dropdown.id;
+    const isActive = NavbarIsDropdownActive(dropdown);
+
+    return (
+      <div
+        key={dropdown.id}
+        className={`Navbar__dropdown ${
+          isOpen ? "Navbar__dropdown--open" : ""
+        }`}
+        onMouseEnter={() =>
+          handleNavbarMouseEnter(dropdown.id)
+        }
+        onMouseLeave={handleNavbarMouseLeave}
+      >
+        <button
+          type="button"
+          className={`Navbar__link Navbar__dropdown-toggle ${
+            isActive ? "Navbar__link--active" : ""
+          }`}
+          onClick={() =>
+            handleNavbarDropdownClick(dropdown.id)
+          }
+          aria-expanded={isOpen}
+          aria-haspopup="true"
+          aria-controls={`Navbar-${dropdown.id}-menu`}
+        >
+          <span>{dropdown.title}</span>
+
+          <FaChevronDown className="Navbar__dropdown-icon" />
+        </button>
+
+        <div
+          id={`Navbar-${dropdown.id}-menu`}
+          className="Navbar__dropdown-menu"
+          aria-hidden={!isOpen}
+        >
+          <ul className="Navbar__dropdown-list">
+            {dropdown.items.map((item) => (
+              <li
+                key={item.path}
+                className="Navbar__dropdown-item"
+              >
+                <NavLink
+                  to={item.path}
+                  className={({ isActive }) =>
+                    `Navbar__service-item ${
+                      isActive
+                        ? "Navbar__service-item--active"
+                        : ""
+                    }`
+                  }
+                  onClick={NavbarCloseMenu}
+                >
+                  <span className="Navbar__service-dot" />
+
+                  <span className="Navbar__service-title">
+                    {item.title}
+                  </span>
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <header
+      ref={NavbarRootRef}
       className={`Navbar ${
         NavbarScrolled ? "Navbar--scrolled" : ""
       }`}
     >
-      <nav className="Navbar__container" aria-label="Main navigation">
+      <nav
+        className="Navbar__container"
+        aria-label="Main navigation"
+      >
+        {/* BRAND */}
 
-        {/* Brand */}
         <NavLink
           to="/"
           className="Navbar__brand"
@@ -221,7 +343,7 @@ const Navbar = () => {
           <span className="Navbar__brand-text">
             <span className="Navbar__brand-name">
               {NAVBAR_BRAND_FIRST}
-              <span className="Navbar__brand-dash">-</span>
+
               <span className="Navbar__brand-accent">
                 {NAVBAR_BRAND_SECOND}
               </span>
@@ -229,7 +351,8 @@ const Navbar = () => {
           </span>
         </NavLink>
 
-        {/* Mobile Overlay */}
+        {/* MOBILE OVERLAY */}
+
         <div
           className={`Navbar__overlay ${
             NavbarMenuOpen ? "Navbar__overlay--visible" : ""
@@ -238,15 +361,16 @@ const Navbar = () => {
           aria-hidden="true"
         />
 
-        {/* Navigation Menu */}
+        {/* NAVIGATION MENU */}
+
         <div
           id="Navbar-menu"
           className={`Navbar__menu ${
             NavbarMenuOpen ? "Navbar__menu--open" : ""
           }`}
         >
+          {/* MOBILE HEADER */}
 
-          {/* Mobile Header */}
           <div className="Navbar__mobile-header">
             <span className="Navbar__mobile-brand">
               <img
@@ -257,7 +381,9 @@ const Navbar = () => {
 
               <span className="Navbar__brand-name">
                 {NAVBAR_BRAND_FIRST}
+
                 <span className="Navbar__brand-dash">-</span>
+
                 <span className="Navbar__brand-accent">
                   {NAVBAR_BRAND_SECOND}
                 </span>
@@ -275,8 +401,8 @@ const Navbar = () => {
           </div>
 
           <div className="Navbar__links">
+            {/* BEFORE DROPDOWNS */}
 
-            {/* Before Links */}
             {NavbarLinksBefore.map((link) => (
               <NavLink
                 key={link.path}
@@ -289,121 +415,14 @@ const Navbar = () => {
               </NavLink>
             ))}
 
-            {/* Services Dropdown */}
-            <div
-              className={`Navbar__dropdown ${
-                NavbarServicesOpen ? "Navbar__dropdown--open" : ""
-              }`}
-              ref={NavbarDropdownRef}
-              onMouseEnter={handleNavbarDropdownEnter}
-              onMouseLeave={handleNavbarDropdownLeave}
-            >
-              <button
-                type="button"
-                className={`Navbar__link Navbar__dropdown-toggle ${
-                  NavbarServicesActive ? "Navbar__link--active" : ""
-                }`}
-                onClick={() =>
-                  setNavbarServicesOpen((previous) => !previous)
-                }
-                aria-expanded={NavbarServicesOpen}
-                aria-haspopup="true"
-                aria-controls="Navbar-services-menu"
-              >
-                <span>Services</span>
-                <FaChevronDown className="Navbar__dropdown-icon" />
-              </button>
+            {/* SERVICES, PACKAGES AND BLOG */}
 
-              <div
-                id="Navbar-services-menu"
-                className="Navbar__dropdown-menu"
-              >
-                <ul className="Navbar__dropdown-list">
-                  {NavbarServices.map((service) => (
-                    <li
-                      key={service.path}
-                      className="Navbar__dropdown-item"
-                    >
-                      <NavLink
-                        to={service.path}
-                        className={({ isActive }) =>
-                          `Navbar__service-item ${
-                            isActive
-                              ? "Navbar__service-item--active"
-                              : ""
-                          }`
-                        }
-                        onClick={NavbarCloseMenu}
-                      >
-                        <span className="Navbar__service-dot" />
-                        <span className="Navbar__service-title">
-                          {service.title}
-                        </span>
-                      </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            {NavbarDropdowns.map((dropdown) =>
+              NavbarRenderDropdown(dropdown)
+            )}
 
-            {/* Packages Dropdown */}
-            <div
-              className={`Navbar__dropdown Navbar__packages-dropdown ${
-                NavbarPackagesOpen ? "Navbar__dropdown--open" : ""
-              }`}
-              ref={NavbarPackagesRef}
-              onMouseEnter={handleNavbarPackagesEnter}
-              onMouseLeave={handleNavbarPackagesLeave}
-            >
-              <button
-                type="button"
-                className={`Navbar__link Navbar__dropdown-toggle ${
-                  NavbarPackagesActive ? "Navbar__link--active" : ""
-                }`}
-                onClick={() =>
-                  setNavbarPackagesOpen((previous) => !previous)
-                }
-                aria-expanded={NavbarPackagesOpen}
-                aria-haspopup="true"
-                aria-controls="Navbar-packages-menu"
-              >
-                <span>Packages</span>
-                <FaChevronDown className="Navbar__dropdown-icon" />
-              </button>
+            {/* GALLERY, TEAM, FAQ, CONTACT */}
 
-              <div
-                id="Navbar-packages-menu"
-                className="Navbar__dropdown-menu"
-              >
-                <ul className="Navbar__dropdown-list">
-                  {NavbarPackages.map((packageItem) => (
-                    <li
-                      key={packageItem.path}
-                      className="Navbar__dropdown-item"
-                    >
-                      <NavLink
-                        to={packageItem.path}
-                        className={({ isActive }) =>
-                          `Navbar__service-item ${
-                            isActive
-                              ? "Navbar__service-item--active"
-                              : ""
-                          }`
-                        }
-                        onClick={NavbarCloseMenu}
-                      >
-                        <span className="Navbar__service-dot" />
-                        <span className="Navbar__service-title">
-                          {packageItem.title}
-                        </span>
-                      </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* After Links */}
             {NavbarLinksAfter.map((link) => (
               <NavLink
                 key={link.path}
@@ -414,18 +433,17 @@ const Navbar = () => {
                 {link.title}
               </NavLink>
             ))}
-
           </div>
         </div>
 
-        {/* Right Side */}
-        <div className="Navbar__right">
+        {/* RIGHT SIDE */}
 
-          <NavLink
-            to={NAVBAR_QUOTE_PATH}
+        <div className="Navbar__right">
+          <button
+            type="button"
             className="Navbar__quote"
-            aria-label="Get a free quote"
-            onClick={NavbarCloseMenu}
+            aria-label="Get a free quote on WhatsApp"
+            onClick={handleWhatsAppQuote}
           >
             <span className="Navbar__quote-icon">
               <FaPaperPlane />
@@ -434,7 +452,7 @@ const Navbar = () => {
             <span className="Navbar__quote-text">
               Get a Quote
             </span>
-          </NavLink>
+          </button>
 
           <button
             type="button"
@@ -452,7 +470,6 @@ const Navbar = () => {
           >
             {NavbarMenuOpen ? <FaTimes /> : <FaBars />}
           </button>
-
         </div>
       </nav>
     </header>

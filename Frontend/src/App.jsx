@@ -27,6 +27,9 @@ import TeamDetails from './Pages/TeamDetails/TeamDetails'
 
 import Commercial from './Pages/Commercial/Commercial'
 import Residential from './Pages/Residential/Residential'
+import Blog from './Pages/Blog/Blog'
+import Blogdetails from './Components/Blogdetails/Blogdetails'
+import Gallary from './Pages/Gallary/Gallary'
 
 // Scroll to top whenever route changes
 const ScrollToTop = () => {
@@ -86,6 +89,11 @@ const App = () => {
             <Route path="/privacy-policy" element={<Privicypolicy />} />
 
             <Route path="/team-details" element={<TeamDetails />} />
+             <Route path="/blog" element={<Blog/>} />
+             <Route path="/blog-details" element={<Blogdetails/>} />
+
+
+             <Route path="/gallery" element={<Gallary/>} />
           </Routes>
         </main>
 

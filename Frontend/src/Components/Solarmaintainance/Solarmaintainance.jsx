@@ -1,5 +1,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Sun,
   Wrench,
@@ -13,7 +14,6 @@ import {
   ArrowRight,
   Phone,
   Menu,
-  X,
   ClipboardCheck,
   Settings,
   Leaf,
@@ -261,9 +261,9 @@ export default function Solarmaintainance() {
             Keep Your Solar System Performing at Its Best
           </span>
 
-          <a href="tel:+910000000000">
+          <Link to="/contact">
             Talk to Our Team <ArrowRight size={15} />
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -358,9 +358,9 @@ export default function Solarmaintainance() {
                 Let our team help maintain your solar system.
               </p>
 
-              <a href="tel:+910000000000">
+              <Link to="/contact">
                 <Phone size={14} /> Contact Us
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -625,10 +625,10 @@ export default function Solarmaintainance() {
               </p>
             </div>
 
-            <a href="tel:+910000000000">
+            <Link to="/contact">
               <Phone size={17} />
               Talk to Our Team
-            </a>
+            </Link>
           </section>
 
           <footer className="sm-footer">
