@@ -1,3 +1,4 @@
+
 /* =========================================
    SOLAREX ADMIN: SHARED PAGE STYLES
    (used by Settings.jsx and Profile.jsx)
@@ -5,7 +6,9 @@
 
 .sxa-page {
   width: 100%;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 120px;
   font-family: var(--sxa-font-ui);
   color: #6e4a2c;
   animation: sxaPageIn 0.5s var(--sxa-ease) both;
@@ -58,20 +61,16 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   height: 44px;
   padding: 0 18px;
-
   border: 1px solid transparent;
   border-radius: 13px;
-
   font-family: var(--sxa-font-ui);
   font-size: 13.5px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-
   transition: transform 0.25s var(--sxa-ease), box-shadow 0.25s ease,
     background 0.2s ease, opacity 0.2s ease;
 }
@@ -142,11 +141,9 @@
   padding: 6px;
   margin-bottom: 20px;
   overflow-x: auto;
-
   background: rgba(255, 255, 255, 0.6);
   border: 1px solid var(--sxa-line);
   border-radius: 18px;
-
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -160,20 +157,16 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-
   height: 42px;
   padding: 0 16px;
-
   border: 0;
   border-radius: 13px;
   background: transparent;
   color: #6e4a2c;
-
   font-family: var(--sxa-font-ui);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-
   transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -271,16 +264,13 @@
   width: 100%;
   height: 46px;
   padding: 0 14px;
-
   border: 1.5px solid rgba(192, 105, 43, 0.25);
   border-radius: 13px;
   background: rgba(255, 255, 255, 0.9);
   color: #4a2c14;
-
   font-family: var(--sxa-font-ui);
   font-size: 14px;
   font-weight: 600;
-
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -351,16 +341,13 @@
 .sxa-switch {
   position: relative;
   flex-shrink: 0;
-
   width: 50px;
   height: 28px;
-
   border: 0;
   border-radius: 999px;
   background: rgba(110, 74, 44, 0.25);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-
   transition: background 0.3s ease;
 }
 
@@ -368,13 +355,11 @@
   position: absolute;
   top: 3px;
   left: 3px;
-
   width: 22px;
   height: 22px;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 2px 6px rgba(60, 25, 6, 0.3);
-
   transition: transform 0.35s var(--sxa-ease);
 }
 
@@ -497,22 +482,18 @@
   left: 50%;
   bottom: 20px;
   z-index: 1200;
-
   display: flex;
   align-items: center;
   gap: 18px;
-
   width: max-content;
   max-width: calc(100vw - 28px);
   padding: 10px 12px 10px 20px;
-
   border-radius: 18px;
   background: linear-gradient(135deg, #7a3208, #9c4210 50%, #c0692b);
   color: #fff;
   font-size: 13px;
   font-weight: 700;
   box-shadow: 0 16px 40px rgba(60, 25, 6, 0.4);
-
   transform: translateX(-50%);
   animation: sxaBarIn 0.4s var(--sxa-ease) both;
 }
@@ -533,10 +514,8 @@
   top: 20px;
   right: 20px;
   z-index: 1400;
-
   max-width: calc(100vw - 40px);
   padding: 13px 20px;
-
   border-radius: 14px;
   background: #fff;
   border-left: 5px solid #2e9e5b;
@@ -544,7 +523,6 @@
   font-size: 13.5px;
   font-weight: 700;
   box-shadow: 0 14px 34px rgba(60, 25, 6, 0.22);
-
   animation: sxaToastIn 0.4s var(--sxa-ease) both;
 }
 
@@ -561,11 +539,9 @@
   position: fixed;
   inset: 0;
   z-index: 1500;
-
   display: grid;
   place-items: center;
   padding: 18px;
-
   background: rgba(60, 25, 6, 0.5);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
@@ -582,7 +558,6 @@
   max-width: 400px;
   padding: 30px 26px 24px;
   text-align: center;
-
   border-radius: 22px;
   background: linear-gradient(185deg, #fff9ec, #fbebcb);
   box-shadow: 0 30px 70px rgba(60, 25, 6, 0.4);
@@ -648,7 +623,10 @@
 
 @media (max-width: 900px) {
   .sxa-page {
-    padding: 18px 14px 120px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 120px;
   }
 
   .sxa-grid-3 {
@@ -657,6 +635,13 @@
 }
 
 @media (max-width: 640px) {
+  .sxa-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 120px;
+  }
+
   .sxa-page-title {
     font-size: 26px;
   }

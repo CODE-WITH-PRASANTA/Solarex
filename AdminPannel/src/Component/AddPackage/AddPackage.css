@@ -1,13 +1,14 @@
-
 /* ==========================================
-   SOLARX - ADD PACKAGE
-   Premium Orange / Champagne / Gold Theme
+   SOLAREX - ADD PACKAGE
+   FULL WIDTH RESPONSIVE DESIGN
 ========================================== */
 
 .sxa-addpkg {
   width: 100%;
+  max-width: none;
   min-height: 100vh;
-  padding: 30px;
+  margin: 0;
+  padding: 24px;
   background: #fffaf1;
   color: #593019;
   font-family: var(--sxa-font-ui, "Manrope", sans-serif);
@@ -21,14 +22,13 @@
   box-sizing: border-box;
 }
 
-/* ==========================================
-   PAGE HEADING
-========================================== */
+/* PAGE HEADING */
 
 .sxa-addpkg__heading {
   display: flex;
   align-items: center;
   gap: 19px;
+  width: 100%;
   margin-bottom: 27px;
   padding: 24px 27px;
   border: 1px solid #f3dfc1;
@@ -81,23 +81,22 @@
   line-height: 1.6;
 }
 
-/* ==========================================
-   MAIN FORM
-========================================== */
+/* MAIN FORM */
 
 .sxa-addpkg__form {
   width: 100%;
+  max-width: none;
   display: flex;
   flex-direction: column;
   gap: 22px;
 }
 
-/* ==========================================
-   FORM SECTIONS
-========================================== */
+/* FORM SECTIONS */
 
 .sxa-addpkg__section {
   position: relative;
+  width: 100%;
+  min-width: 0;
   padding: 25px 27px 29px;
   border: 1px solid #f0e2cf;
   border-radius: 19px;
@@ -169,12 +168,11 @@
   line-height: 1.5;
 }
 
-/* ==========================================
-   GRID CONFIGURATION CARDS
-========================================== */
+/* GRID CONFIGURATION CARDS */
 
 .sxa-addpkg__grid-options {
   display: grid;
+  width: 100%;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 17px;
 }
@@ -267,9 +265,7 @@
   line-height: 1.6;
 }
 
-/* ==========================================
-   INPUT GRID
-========================================== */
+/* INPUT GRID */
 
 .sxa-addpkg__fields {
   display: grid;
@@ -351,9 +347,7 @@
   line-height: 1.5;
 }
 
-/* ==========================================
-   INPUT WITH UNITS / CURRENCY
-========================================== */
+/* INPUT WITH UNITS / CURRENCY */
 
 .sxa-addpkg__input-unit {
   display: flex;
@@ -376,6 +370,7 @@
 .sxa-addpkg__input-unit input {
   flex: 1;
   width: 0;
+  min-width: 0;
   height: 100%;
   border: none;
   border-radius: 0;
@@ -414,9 +409,7 @@
   color: #b65a1e;
 }
 
-/* ==========================================
-   IMAGE UPLOAD
-========================================== */
+/* IMAGE UPLOAD */
 
 .sxa-addpkg__upload-area {
   width: 100%;
@@ -551,9 +544,7 @@
   transform: rotate(90deg);
 }
 
-/* ==========================================
-   PRICING SECTION
-========================================== */
+/* PRICING SECTION */
 
 .sxa-addpkg__pricing-section {
   background:
@@ -565,9 +556,7 @@
   background: linear-gradient(135deg, #fff0d1, #ffe2ae);
 }
 
-/* ==========================================
-   FORM FOOTER
-========================================== */
+/* FORM FOOTER */
 
 .sxa-addpkg__form-footer {
   display: flex;
@@ -650,9 +639,7 @@
   animation: sxaPkgFadeUp 0.3s ease both;
 }
 
-/* ==========================================
-   ANIMATIONS
-========================================== */
+/* ANIMATIONS */
 
 @keyframes sxaPkgFadeUp {
   from {
@@ -666,13 +653,13 @@
   }
 }
 
-/* ==========================================
-   TABLET
-========================================== */
+/* TABLET */
 
 @media (max-width: 900px) {
   .sxa-addpkg {
-    padding: 23px 19px;
+    width: 100%;
+    max-width: none;
+    padding: 18px;
   }
 
   .sxa-addpkg__section {
@@ -688,13 +675,15 @@
   }
 }
 
-/* ==========================================
-   MOBILE
-========================================== */
+/* MOBILE */
 
 @media (max-width: 600px) {
   .sxa-addpkg {
-    padding: 16px 12px 25px;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 10px;
   }
 
   .sxa-addpkg__heading {
@@ -719,12 +708,14 @@
   }
 
   .sxa-addpkg__form {
+    width: 100%;
     gap: 15px;
   }
 
   .sxa-addpkg__section {
-    padding: 19px 15px 22px;
-    border-radius: 15px;
+    width: 100%;
+    padding: 16px 13px 19px;
+    border-radius: 13px;
   }
 
   .sxa-addpkg__section-header {
@@ -748,13 +739,13 @@
   }
 
   .sxa-addpkg__grid-options {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 
   .sxa-addpkg__grid-card {
     display: grid;
-    grid-template-columns: 42px 1fr 22px;
+    grid-template-columns: 42px minmax(0, 1fr) 22px;
     align-items: center;
     column-gap: 12px;
     padding: 12px;
@@ -791,8 +782,12 @@
   }
 
   .sxa-addpkg__fields {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 17px;
+  }
+
+  .sxa-addpkg__field {
+    width: 100%;
   }
 
   .sxa-addpkg__field--full {
@@ -840,11 +835,13 @@
   }
 }
 
-/* ==========================================
-   SMALL MOBILE
-========================================== */
+/* SMALL MOBILE */
 
 @media (max-width: 360px) {
+  .sxa-addpkg {
+    padding: 7px;
+  }
+
   .sxa-addpkg__heading h1 {
     font-size: 20px;
   }
@@ -862,9 +859,21 @@
   }
 }
 
-/* ==========================================
-   ACCESSIBILITY
-========================================== */
+/* FULL WIDTH SAFETY */
+
+.sxa-addpkg,
+.sxa-addpkg__form,
+.sxa-addpkg__section,
+.sxa-addpkg__heading {
+  max-width: none;
+}
+
+.sxa-addpkg__fields,
+.sxa-addpkg__grid-options {
+  min-width: 0;
+}
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   .sxa-addpkg *,

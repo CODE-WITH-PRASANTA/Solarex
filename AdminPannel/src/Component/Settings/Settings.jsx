@@ -23,10 +23,10 @@ const STORAGE_KEY = "solarex_admin_settings";
 
 const defaults = {
   general: {
-    siteName: "Solarex",
-    tagline: "Powering homes with the sun",
-    email: "support@solarex.in",
-    phone: "+91 98765 43210",
+    siteName: "",
+    tagline: "",
+    email: "",
+    phone: "",
     currency: "INR",
     timezone: "Asia/Kolkata",
     language: "en",
@@ -64,6 +64,16 @@ const defaults = {
   },
 };
 
+/* old demo values that may already be saved in localStorage */
+const oldDemoValues = {
+  siteName: "Solarex",
+  tagline: "Powering homes with the sun",
+  email: "support@solarex.in",
+  phone: "+91 98765 43210",
+};
+
+const businessKeys = Object.keys(oldDemoValues);
+
 const tabs = [
   { id: "general", label: "General", icon: SettingsIcon },
   { id: "notifications", label: "Notifications", icon: Bell },
@@ -77,10 +87,14 @@ const loadSettings = () => {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (!saved) return defaults;
-    return Object.keys(defaults).reduce((acc, key) => {
+    const merged = Object.keys(defaults).reduce((acc, key) => {
       acc[key] = { ...defaults[key], ...(saved[key] || {}) };
       return acc;
     }, {});
+    businessKeys.forEach((key) => {
+      if (merged.general[key] === oldDemoValues[key]) merged.general[key] = "";
+    });
+    return merged;
   } catch {
     return defaults;
   }
@@ -179,11 +193,13 @@ const Settings = () => {
 
   const handleSave = () => {
     const g = data.general;
-    if (!g.siteName.trim()) {
+    /* check business details only when they are edited */
+    const businessChanged = businessKeys.some((k) => g[k] !== saved.general[k]);
+    if (businessChanged && !g.siteName.trim()) {
       setActive("general");
       return showToast("Site name is required", "error");
     }
-    if (!/^\S+@\S+\.\S+$/.test(g.email)) {
+    if (businessChanged && !/^\S+@\S+\.\S+$/.test(g.email)) {
       setActive("general");
       return showToast("Enter a valid support email", "error");
     }
@@ -288,6 +304,7 @@ const Settings = () => {
                 <Field label="Site name">
                   <input
                     className="sxa-input"
+                    placeholder="Enter site name"
                     value={data.general.siteName}
                     onChange={(e) => set("general", "siteName", e.target.value)}
                   />
@@ -295,6 +312,7 @@ const Settings = () => {
                 <Field label="Tagline">
                   <input
                     className="sxa-input"
+                    placeholder="Enter your tagline"
                     value={data.general.tagline}
                     onChange={(e) => set("general", "tagline", e.target.value)}
                   />
@@ -303,6 +321,7 @@ const Settings = () => {
                   <input
                     type="email"
                     className="sxa-input"
+                    placeholder="Enter support email"
                     value={data.general.email}
                     onChange={(e) => set("general", "email", e.target.value)}
                   />
@@ -311,6 +330,7 @@ const Settings = () => {
                   <input
                     type="tel"
                     className="sxa-input"
+                    placeholder="Enter support phone number"
                     value={data.general.phone}
                     onChange={(e) => set("general", "phone", e.target.value)}
                   />
