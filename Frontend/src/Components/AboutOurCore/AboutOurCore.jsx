@@ -223,7 +223,7 @@ const AboutOurCore = () => {
                 What <span className="AboutOurCore-title-accent">Drives Us</span>
               </h2>
               <p className="AboutOurCore-subtitle">
-                Our values guide everything we do at Famous Power, from how we work to how we
+                Our values guide everything we do at Solarex, from how we work to how we
                 serve our customers.
               </p>
             </header>
@@ -250,7 +250,7 @@ const AboutOurCore = () => {
               <img
                 className="AboutOurCore-media-image"
                 src={coreImage}
-                alt="Famous Power solar technician with solar panels"
+                alt="Solarex solar technician with solar panels"
                 loading="lazy"
               />
             </div>
@@ -259,7 +259,7 @@ const AboutOurCore = () => {
                 <ValueIcon name="shield" />
               </span>
               <span className="AboutOurCore-media-chip-text">
-                <strong>Famous Power</strong>
+                <strong>Solarex</strong>
                 <span>Certified &amp; trained installers</span>
               </span>
             </figcaption>
@@ -274,7 +274,7 @@ const AboutOurCore = () => {
               Trusted &amp; <span className="AboutOurCore-title-accent">Certified</span>
             </h2>
             <p className="AboutOurCore-subtitle">
-              Famous Power works with globally recognized brands and holds industry-standard
+              Solarex works with globally recognized brands and holds industry-standard
               certifications to ensure the highest quality and safety.
             </p>
           </header>

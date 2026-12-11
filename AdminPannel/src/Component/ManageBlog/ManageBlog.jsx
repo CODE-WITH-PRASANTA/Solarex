@@ -27,7 +27,7 @@ const initialBlogs = [
     id: 1,
     title: "Benefits of Installing Solar Panels at Home",
     category: "Solar Energy",
-    author: "SolarX Team",
+    author: "Solarex Team",
     date: "2026-11-28",
     status: "Published",
     image:
@@ -41,7 +41,7 @@ const initialBlogs = [
     id: 2,
     title: "Understanding On-Grid and Off-Grid Solar Systems",
     category: "Solar Guide",
-    author: "SolarX Team",
+    author: "Solarex Team",
     date: "2026-11-22",
     status: "Published",
     image:
@@ -55,7 +55,7 @@ const initialBlogs = [
     id: 3,
     title: "How Solar Subsidies Make Clean Energy Affordable",
     category: "Government Schemes",
-    author: "SolarX Team",
+    author: "Solarex Team",
     date: "2026-12-01",
     status: "Draft",
     image:
@@ -69,7 +69,7 @@ const initialBlogs = [
     id: 4,
     title: "Solar Panel Maintenance: Tips for Better Performance",
     category: "Maintenance",
-    author: "SolarX Team",
+    author: "Solarex Team",
     date: "2026-10-18",
     status: "Published",
     image:
@@ -84,7 +84,7 @@ const initialBlogs = [
 const emptyForm = {
   title: "",
   category: "Solar Energy",
-  author: "SolarX Team",
+  author: "Solarex Team",
   date: new Date().toISOString().slice(0, 10),
   status: "Draft",
   image: "",

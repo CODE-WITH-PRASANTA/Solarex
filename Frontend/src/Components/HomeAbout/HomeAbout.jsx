@@ -52,10 +52,10 @@ const features = [
 ];
 
 const images = [
-  { src: homeAbout1, alt: "Famous Power rooftop solar home" },
-  { src: homeAbout2, alt: "Famous Power solar panel installation" },
-  { src: homeAbout3, alt: "Famous Power solar inverter and battery" },
-  { src: homeAbout4, alt: "Famous Power EV charging station" },
+  { src: homeAbout1, alt: "Solarex rooftop solar home" },
+  { src: homeAbout2, alt: "Solarex solar panel installation" },
+  { src: homeAbout3, alt: "Solarex solar inverter and battery" },
+  { src: homeAbout4, alt: "Solarex EV charging station" },
 ];
 
 const HomeAbout = () => {
@@ -66,7 +66,7 @@ const HomeAbout = () => {
   const whatsappNumber = "919876543210"; // Replace with your actual WhatsApp number
 
   const whatsappMessage = encodeURIComponent(
-    "Hello Famous Power! I am interested in getting a free solar installation quote. Please share more details."
+    "Hello Solarex! I am interested in getting a free solar installation quote. Please share more details."
   );
 
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
@@ -147,12 +147,12 @@ const HomeAbout = () => {
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
             </svg>
-            About Famous Power
+            About Solarex
           </span>
 
           <h2 className="HomeAbout-title HomeAbout-anim HomeAbout-delay-2">
             <span className="HomeAbout-title-dark">
-              Famous Power
+              Solarex
             </span>
 
             <span className="HomeAbout-title-green">
@@ -179,7 +179,7 @@ const HomeAbout = () => {
           </h3>
 
           <p className="HomeAbout-text HomeAbout-anim HomeAbout-delay-4">
-            Famous Power is a trusted solar energy company dedicated to
+            Solarex is a trusted solar energy company dedicated to
             delivering end-to-end solar solutions for homes, businesses, and
             industries. We help you reduce electricity costs, achieve energy
             independence, and contribute to a cleaner, greener planet with

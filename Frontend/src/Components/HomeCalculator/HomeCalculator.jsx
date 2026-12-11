@@ -411,7 +411,7 @@ const HomeCalculator = () => {
 
           <p className="HomeCalculator-text">
             Find out the right solar system size, estimated cost, and how much you can save on
-            your electricity bills with Famous Power.
+            your electricity bills with Solarex.
           </p>
 
           <ul className="HomeCalculator-features">
@@ -566,7 +566,7 @@ const HomeCalculator = () => {
           </div>
 
           <p className="HomeCalculator-note">
-            Estimates by Famous Power are approximate. Final pricing and subsidy eligibility are
+            Estimates by Solarex are approximate. Final pricing and subsidy eligibility are
             confirmed after a free site survey.{' '}
             <a className="HomeCalculator-note-link" href="/contact">
               Book a free survey

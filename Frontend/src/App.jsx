@@ -30,6 +30,8 @@ import Residential from './Pages/Residential/Residential'
 import Blog from './Pages/Blog/Blog'
 import Blogdetails from './Components/Blogdetails/Blogdetails'
 import Gallary from './Pages/Gallary/Gallary'
+import Product from './Pages/Product/Product'
+import EVcharger from './Pages/EVcharger/EVcharger'
 
 // Scroll to top whenever route changes
 const ScrollToTop = () => {
@@ -94,6 +96,8 @@ const App = () => {
 
 
              <Route path="/gallery" element={<Gallary/>} />
+             <Route path="/product" element={<Product/>} />
+             <Route path="/services/ev-charging" element={<EVcharger/>} />
           </Routes>
         </main>
 

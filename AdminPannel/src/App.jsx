@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 
 import MainLayout from "./Layout/MainLayout/MainLayout";
+
 import AddPackage from "./Component/AddPackage/AddPackage";
 import ManagePackage from "./Component/ManagePackage/ManagePackage";
 import Teammanagement from "./Component/Teammanagement/Teammanagement";
@@ -15,7 +16,6 @@ import Addblog from "./Component/Addblog/Addblog";
 import Gallarymanagement from "./Component/Gallarymanagement/Gallarymanagement";
 import ManageBlog from "./Component/ManageBlog/ManageBlog";
 import Settings from "./Component/Settings/Settings";
-
 import Profile from "./Component/Profile/Profile";
 import Dashboard from "./Component/Dashboard/Dashboard";
 
@@ -23,6 +23,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+
         {/* Redirect homepage */}
         <Route
           path="/"
@@ -35,46 +36,63 @@ function App() {
           {/* Default route */}
           <Route
             index
-            element={<Navigate to="package/add" replace />}
+            element={<Navigate to="dashboard" replace />}
           />
 
-           <Route
-            path="/admin/dashboard"
-            element={<Dashboard/>}
+          {/* Dashboard */}
+          <Route
+            path="dashboard"
+            element={<Dashboard />}
           />
 
-          {/* Add Package */}
+          {/* Package Management */}
           <Route
             path="package/add"
-            element={<AddPackage/>}
+            element={<AddPackage />}
           />
+
           <Route
             path="package/manage"
-            element={<ManagePackage/>}
-          />
-            <Route
-            path="/admin/team-management"
-            element={<Teammanagement/>}
+            element={<ManagePackage />}
           />
 
+          {/* Product Management */}
+         
 
-          <Route path="/admin/blog/add"
-            element={<Addblog/>}
+          {/* Team Management */}
+          <Route
+            path="team-management"
+            element={<Teammanagement />}
           />
 
-             <Route path="/admin/blog/manage"
-            element={<ManageBlog/>}
+          {/* Blog Management */}
+          <Route
+            path="blog/add"
+            element={<Addblog />}
           />
 
-           <Route path="/admin/galaxy-management"
-            element={<Gallarymanagement/>}
-
+          <Route
+            path="blog/manage"
+            element={<ManageBlog />}
           />
 
-            <Route path="/admin/profile"
-            element={<Profile/>}
+          {/* Gallery Management */}
+          <Route
+            path="galaxy-management"
+            element={<Gallarymanagement />}
           />
-          <Route path="/admin/settings" element={<Settings/>} />
+
+          {/* Profile */}
+          <Route
+            path="profile"
+            element={<Profile />}
+          />
+
+          {/* Settings */}
+          <Route
+            path="settings"
+            element={<Settings />}
+          />
 
         </Route>
 
@@ -84,7 +102,6 @@ function App() {
           element={<Navigate to="/admin/package/add" replace />}
         />
 
-        
       </Routes>
     </BrowserRouter>
   );

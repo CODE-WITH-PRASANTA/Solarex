@@ -17,7 +17,7 @@ import {
 
 import "./ComercialMain.css";
 
-const BRAND = "Famous Power";
+const BRAND = "Solarex";
 const WHATSAPP_NUMBER = "917205303511";
 
 const CAPACITIES = [10, 25, 50, 100, 250, 500];

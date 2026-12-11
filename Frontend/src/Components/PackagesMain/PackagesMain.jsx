@@ -6,15 +6,15 @@ import {
   FaFileInvoiceDollar, FaIndustry, FaHospital, FaHotel, FaSeedling,
 } from "react-icons/fa";
 
-import Packageimg1 from "../../assets/Solarx_pacakge_img1.webp";
-import Packageimg2 from "../../assets/Solarx_pacakge_img2.webp";
-import Packageimg3 from "../../assets/Solarx_pacakge_img3.webp";
-import Packageimg4 from "../../assets/Solarx_pacakge_img4.webp";
+import Packageimg1 from "../../assets/Solarex_pacakge_img1.webp";
+import Packageimg2 from "../../assets/Solarex_pacakge_img2.webp";
+import Packageimg3 from "../../assets/Solarex_pacakge_img3.webp";
+import Packageimg4 from "../../assets/Solarex_pacakge_img4.webp";
 
 import "./PackagesMain.css";
 
 const WHATSAPP_NUMBER = "917205303511";
-const BRAND = "Famous Power";
+const BRAND = "Solarex";
 const IMAGES = [Packageimg1, Packageimg2, Packageimg3, Packageimg4];
 
 /* ================= RESIDENTIAL DATA ================= */

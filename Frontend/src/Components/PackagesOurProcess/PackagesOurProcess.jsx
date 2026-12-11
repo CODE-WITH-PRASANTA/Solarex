@@ -14,7 +14,7 @@ import "./PackagesOurProcess.css";
 
 /* ---------- CONFIG ---------- */
 const WHATSAPP_NUMBER = "917205303511"; // 91 + 10 digit number
-const BRAND = "Famous Power";
+const BRAND = "Solarex";
 
 /* Swap with your own image: import panel from "../assets/solar-panel.png" */
 const PANEL_IMAGE =
@@ -165,7 +165,7 @@ const PackagesOurProcess = () => {
           <div className="PackagesOurProcess-cta-image">
             <img
               src={PANEL_IMAGE}
-              alt="Solar panels by Famous Power"
+              alt="Solar panels by Solarex"
               loading="lazy"
               onError={handleImgError}
             />

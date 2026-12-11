@@ -198,7 +198,7 @@ const Addblog = () => {
       createdAt: new Date().toISOString(),
     };
 
-    console.log("SolarX Blog Data:", blogData);
+    console.log("Solarex Blog Data:", blogData);
 
     const statusText =
       mode === "draft"
@@ -304,7 +304,7 @@ const Addblog = () => {
                 URL Slug <span>*</span>
               </label>
               <div className="sxa-addblog__slug">
-                <span>solarx.com/blog/</span>
+                <span>Solarex.com/blog/</span>
                 <input
                   type="text"
                   placeholder="your-blog-url"

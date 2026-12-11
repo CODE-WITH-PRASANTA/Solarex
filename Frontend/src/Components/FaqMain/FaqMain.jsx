@@ -22,13 +22,13 @@ const faqs = [
     id: 2,
     question: 'How much can I save on my electricity bill with solar?',
     answer:
-      'Most homes and businesses cut a large share of their monthly bill once solar is installed. Your exact savings depend on your system size, daily usage and location. Try our Solar Calculator for a quick estimate, or ask Famous Power for a detailed quote.',
+      'Most homes and businesses cut a large share of their monthly bill once solar is installed. Your exact savings depend on your system size, daily usage and location. Try our Solar Calculator for a quick estimate, or ask Solarex for a detailed quote.',
   },
   {
     id: 3,
     question: 'What is the lifespan of a solar panel?',
     answer:
-      'Quality solar panels typically last 25 years or more, with only a small drop in output over time. Inverters usually need replacing after around 8 to 12 years. Famous Power uses trusted, certified components for long-term performance.',
+      'Quality solar panels typically last 25 years or more, with only a small drop in output over time. Inverters usually need replacing after around 8 to 12 years. Solarex uses trusted, certified components for long-term performance.',
   },
   {
     id: 4,
@@ -52,7 +52,7 @@ const faqs = [
     id: 7,
     question: 'Do you provide maintenance and after-sales support?',
     answer:
-      'Yes. Famous Power offers regular cleaning, performance checks, repairs and responsive after-sales support, so your system keeps running at its best long after installation.',
+      'Yes. Solarex offers regular cleaning, performance checks, repairs and responsive after-sales support, so your system keeps running at its best long after installation.',
   },
 ]
 
@@ -209,7 +209,7 @@ const FaqMain = () => {
               <img
                 className="FaqMain-side-image"
                 src={faqImage}
-                alt="Famous Power solar expert ready to answer your questions"
+                alt="Solarex solar expert ready to answer your questions"
                 loading="lazy"
               />
             </div>
@@ -220,7 +220,7 @@ const FaqMain = () => {
               </span>
               <h3 className="FaqMain-help-title">Still Have Questions?</h3>
               <p className="FaqMain-help-text">
-                Can&rsquo;t find what you&rsquo;re looking for? The Famous Power team is here to
+                Can&rsquo;t find what you&rsquo;re looking for? The Solarex team is here to
                 help you.
               </p>
               <a className="FaqMain-button FaqMain-button-small" href="/contact">
@@ -299,7 +299,7 @@ const FaqMain = () => {
             </h3>
             <p className="FaqMain-cta-text">
               Get a free consultation and customized solar solution for your home or business
-              today with Famous Power.
+              today with Solarex.
             </p>
           </div>
 

@@ -9,13 +9,13 @@ const termsSections = [
     content: (
       <>
         <p>
-          Welcome to SolarX. These Terms and Conditions govern your access
+          Welcome to Solarex. These Terms and Conditions govern your access
           to and use of our website, solar products, installation services,
           maintenance solutions and related services.
         </p>
         <p>
           By accessing our website, requesting a quotation, booking a
-          service or purchasing any SolarX product, you agree to these
+          service or purchasing any Solarex product, you agree to these
           Terms and Conditions.
         </p>
         <p>
@@ -29,7 +29,7 @@ const termsSections = [
     title: "Definitions",
     content: (
       <ul>
-        <li><strong>"SolarX", "We", "Us"</strong> refers to the business providing solar energy products and services.</li>
+        <li><strong>"Solarex", "We", "Us"</strong> refers to the business providing solar energy products and services.</li>
         <li><strong>"Customer", "You"</strong> refers to any individual or organization using our services.</li>
         <li><strong>"Services"</strong> includes solar panel installation, inspection, maintenance, cleaning and repair.</li>
         <li><strong>"Products"</strong> refers to solar panels, inverters, batteries, mounting structures and related equipment.</li>
@@ -45,16 +45,16 @@ const termsSections = [
         <li>Customers must provide accurate contact, property and installation information.</li>
         <li>You must have the necessary authority or permission to request installation work at the selected property.</li>
         <li>Customers are responsible for providing correct site measurements and relevant property information where required.</li>
-        <li>SolarX reserves the right to decline service requests containing misleading or incomplete information.</li>
+        <li>Solarex reserves the right to decline service requests containing misleading or incomplete information.</li>
       </ul>
     ),
   },
   {
     id: "services",
-    title: "SolarX Services",
+    title: "Solarex Services",
     content: (
       <>
-        <p>SolarX provides solar energy solutions designed to improve energy efficiency and support sustainable power generation.</p>
+        <p>Solarex provides solar energy solutions designed to improve energy efficiency and support sustainable power generation.</p>
         <ul>
           <li>Residential and commercial solar panel installation.</li>
           <li>Solar system inspection and performance assessment.</li>
@@ -102,7 +102,7 @@ const termsSections = [
         <li>All service and product prices will be communicated through the applicable quotation or invoice.</li>
         <li>Applicable taxes, transportation and additional installation charges may apply.</li>
         <li>Payment schedules and advance payment requirements will be communicated before project confirmation.</li>
-        <li>Payments must be made through the payment methods officially accepted by SolarX.</li>
+        <li>Payments must be made through the payment methods officially accepted by Solarex.</li>
         <li>Customers should retain payment receipts and transaction confirmations.</li>
         <li>Any billing discrepancies should be reported to our support team.</li>
       </ul>
@@ -119,7 +119,7 @@ const termsSections = [
           <li>Customers should provide access to the solar installation during the scheduled visit.</li>
           <li>Inspection frequency depends on system specifications, environmental conditions and maintenance requirements.</li>
           <li>Additional repairs or replacement components may involve separate charges.</li>
-          <li>SolarX may recommend corrective maintenance if an inspection identifies performance or safety concerns.</li>
+          <li>Solarex may recommend corrective maintenance if an inspection identifies performance or safety concerns.</li>
         </ul>
       </>
     ),
@@ -133,7 +133,7 @@ const termsSections = [
         <li>Warranty duration and coverage may differ depending on the equipment and manufacturer.</li>
         <li>Customers should retain invoices, warranty certificates and installation documentation.</li>
         <li>Damage caused by unauthorized modifications, misuse or improper handling may not qualify for warranty coverage.</li>
-        <li>SolarX will assist customers with applicable warranty-related service requests.</li>
+        <li>Solarex will assist customers with applicable warranty-related service requests.</li>
         <li>Service guarantees, where offered, will be subject to their individual written terms.</li>
       </ul>
     ),
@@ -147,7 +147,7 @@ const termsSections = [
         <li>Solar equipment should only be inspected or serviced by appropriately qualified personnel.</li>
         <li>Customers must inform technicians about known site hazards before work begins.</li>
         <li>Children and unauthorized individuals should remain away from installation and maintenance areas.</li>
-        <li>SolarX may suspend work if site conditions create an unsafe working environment.</li>
+        <li>Solarex may suspend work if site conditions create an unsafe working environment.</li>
       </ul>
     ),
   },
@@ -160,7 +160,7 @@ const termsSections = [
         <li>Customers should provide accurate addresses and contact details when booking.</li>
         <li>Any request to reschedule should be communicated as early as reasonably possible.</li>
         <li>Delays may occur due to weather, transportation, equipment availability or unforeseen circumstances.</li>
-        <li>SolarX will communicate relevant scheduling updates through the available contact channels.</li>
+        <li>Solarex will communicate relevant scheduling updates through the available contact channels.</li>
       </ul>
     ),
   },
@@ -169,11 +169,11 @@ const termsSections = [
     title: "Cancellation & Rescheduling Policy",
     content: (
       <ul>
-        <li>Customers may request cancellation or rescheduling through official SolarX support channels.</li>
+        <li>Customers may request cancellation or rescheduling through official Solarex support channels.</li>
         <li>Cancellation requests are subject to the stage of the project or service.</li>
         <li>Special-order equipment, completed work and non-refundable expenses may affect cancellation eligibility.</li>
         <li>Any applicable cancellation charges will be communicated according to the agreed project terms.</li>
-        <li>SolarX may reschedule or cancel services when circumstances make the scheduled work impractical or unsafe.</li>
+        <li>Solarex may reschedule or cancel services when circumstances make the scheduled work impractical or unsafe.</li>
       </ul>
     ),
   },
@@ -195,7 +195,7 @@ const termsSections = [
     title: "Privacy & Data Protection",
     content: (
       <ul>
-        <li>SolarX may collect customer information required to provide quotations, installations and maintenance services.</li>
+        <li>Solarex may collect customer information required to provide quotations, installations and maintenance services.</li>
         <li>Information may include contact details, property information and service history.</li>
         <li>Customer information will be handled according to our Privacy Policy and applicable laws.</li>
         <li>We take reasonable measures to protect customer information against unauthorized access and misuse.</li>
@@ -208,7 +208,7 @@ const termsSections = [
     title: "Limitation of Liability",
     content: (
       <p>
-        To the extent permitted by applicable law, SolarX shall not be
+        To the extent permitted by applicable law, Solarex shall not be
         responsible for indirect or consequential losses resulting from
         circumstances beyond its reasonable control, third-party equipment
         failures, improper use, unauthorized modifications or interruptions
@@ -222,7 +222,7 @@ const termsSections = [
     title: "Unforeseen Circumstances",
     content: (
       <p>
-        SolarX shall not be held responsible for delays or interruptions
+        Solarex shall not be held responsible for delays or interruptions
         caused by circumstances beyond reasonable control, including
         severe weather, natural disasters, transportation disruptions,
         government restrictions, supply shortages or other unforeseen
@@ -236,7 +236,7 @@ const termsSections = [
     title: "Changes to These Terms",
     content: (
       <p>
-        SolarX reserves the right to revise these Terms and Conditions
+        Solarex reserves the right to revise these Terms and Conditions
         when necessary. Updated terms will be published on this page
         with the revised effective date. Continued use of our services
         after publication of changes constitutes acceptance of the
@@ -251,7 +251,7 @@ const termsSections = [
       <p>
         If you have questions about our products, installations,
         maintenance services or these Terms and Conditions, please
-        contact the SolarX support team through the official contact
+        contact the Solarex support team through the official contact
         details and communication channels provided on our website.
       </p>
     ),
@@ -350,7 +350,7 @@ const TermandconditionMain = () => {
 
             <div className="tc-sidebar-heading">
               <span className="tc-eyebrow">
-                SOLARX INFORMATION
+                Solarex INFORMATION
               </span>
               <h2>On This Page</h2>
               <span className="tc-heading-line" />
@@ -375,7 +375,7 @@ const TermandconditionMain = () => {
                 </svg>
               </span>
               <div>
-                <strong>SolarX Services</strong>
+                <strong>Solarex Services</strong>
                 <span>Terms & Conditions</span>
               </div>
             </div>
@@ -464,7 +464,7 @@ const TermandconditionMain = () => {
             <div className="tc-welcome-content">
               <span className="tc-eyebrow">
                 <span className="tc-eyebrow-dot" />
-                SOLARX • LEGAL INFORMATION
+                Solarex • LEGAL INFORMATION
               </span>
 
               <h1>
@@ -559,7 +559,7 @@ const TermandconditionMain = () => {
 
             <div className="tc-content-topline">
               <span />
-              <p>SOLARX TERMS OF SERVICE</p>
+              <p>Solarex TERMS OF SERVICE</p>
             </div>
 
             <div className="tc-content-intro">
@@ -569,7 +569,7 @@ const TermandconditionMain = () => {
               <h2>Our Terms & Conditions</h2>
               <p>
                 Please review the following policies to understand
-                how SolarX works and what to expect when using
+                how Solarex works and what to expect when using
                 our products and services.
               </p>
             </div>
@@ -653,7 +653,7 @@ const TermandconditionMain = () => {
 
           <div className="tc-bottom-note">
             <span>☀</span>
-            <p>SolarX — Powering a brighter, cleaner tomorrow.</p>
+            <p>Solarex — Powering a brighter, cleaner tomorrow.</p>
           </div>
 
         </main>

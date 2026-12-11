@@ -138,7 +138,7 @@ const Solarinstallation = () => {
 
           <div className="solar-installation__eyebrow">
             <span />
-            WHY CHOOSE SOLARX?
+            WHY CHOOSE Solarex?
             <span />
           </div>
 

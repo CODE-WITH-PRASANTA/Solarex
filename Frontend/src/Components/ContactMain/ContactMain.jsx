@@ -3,11 +3,11 @@ import React, { useEffect, useRef, useState } from 'react'
 import './ContactMain.css'
 
 /* Business details */
-const PHONE_DISPLAY = '+91 7327092477'
-const PHONE_LINK = 'tel:+917327092477'
-const EMAIL = 'support@famouspower.com'
-const ADDRESS_LINES = 'Sahid Nagar, Bhubaneswar, Odisha – 751007, India'
-const MAP_QUERY = 'Sahid Nagar, Bhubaneswar, Odisha'
+const PHONE_DISPLAY = '+918456904181'
+const PHONE_LINK = 'tel:+918456904181'
+const EMAIL = 'solarexgoldensparxenergy@gmail.com'
+const ADDRESS_LINES = 'Lic office lane,Rathagada, Dhenkanal, Odisha – 759001, India'
+const MAP_QUERY = 'Lic office lane,Rathagada, Dhenkanal, Odisha'
 
 const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&t=&z=15&ie=UTF8&iwloc=&output=embed`
 const MAP_OPEN_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`
@@ -313,7 +313,7 @@ const ContactMain = () => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             ...values,
-            source: 'Famous Power website',
+            source: 'Solarex website',
           }),
         })
 
@@ -370,7 +370,7 @@ const ContactMain = () => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Famous Power, {ADDRESS_LINES}
+          Solarex, {ADDRESS_LINES}
         </a>
       ),
     },
@@ -701,7 +701,7 @@ const ContactMain = () => {
                       <span className="ContactMain-status-icon">
                         <Icon name="check" />
                       </span>
-                      Thank you! Your message has reached Famous Power.
+                      Thank you! Your message has reached Solarex.
                       We will contact you shortly.
                     </p>
                   )}
@@ -724,7 +724,7 @@ const ContactMain = () => {
           <div className="ContactMain-map-frame">
             <iframe
               className="ContactMain-map-iframe"
-              title="Famous Power office location – Sahid Nagar, Bhubaneswar"
+              title="Solarex office location – Sahid Nagar, Bhubaneswar"
               src={MAP_EMBED_URL}
               loading="lazy"
               allowFullScreen
@@ -736,7 +736,7 @@ const ContactMain = () => {
                 className="ContactMain-map-chip-dot"
                 aria-hidden="true"
               />
-              Famous Power · Sahid Nagar
+              Solarex · Sahid Nagar
             </span>
           </div>
 

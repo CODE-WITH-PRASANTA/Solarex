@@ -12,22 +12,17 @@ import {
   FaBars,
   FaTimes,
   FaChevronDown,
-  FaPaperPlane,
+  FaShoppingCart,
 } from "react-icons/fa";
 
-import Solarx from "../../assets/Solarx.png";
+import Solarex from "../../assets/Solarex.png";
 import "./Navbar.css";
 
-const NAVBAR_MOBILE_BREAKPOINT = 900;
+const NAVBAR_MOBILE_BREAKPOINT = 1100;
+const CART_STORAGE_KEY = "solarex_cart";
 
 const NAVBAR_BRAND_FIRST = "";
 const NAVBAR_BRAND_SECOND = "";
-
-// WHATSAPP CONFIGURATION
-const NAVBAR_WHATSAPP_NUMBER = "919876543210";
-
-const NAVBAR_WHATSAPP_MESSAGE =
-  "Hello Solarx Team, I am interested in getting a free solar quote. Please share more details.";
 
 const NavbarDropdowns = [
   {
@@ -35,6 +30,10 @@ const NavbarDropdowns = [
     title: "Services",
     activePath: "/services",
     items: [
+      {
+        title: "EV Charging Station",
+        path: "/services/ev-charging",
+      },
       {
         title: "Solar Panel Installation",
         path: "/services/solar-panel-installation",
@@ -80,6 +79,7 @@ const NavbarDropdowns = [
 const NavbarLinksBefore = [
   { title: "Home", path: "/" },
   { title: "About Us", path: "/about" },
+  { title: "Products", path: "/product" },
 ];
 
 const NavbarLinksAfter = [
@@ -89,10 +89,45 @@ const NavbarLinksAfter = [
   { title: "Contact", path: "/contact" },
 ];
 
+/* =========================================================
+   CART HELPERS
+========================================================= */
+
+const getCartItemCount = () => {
+  try {
+    const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+
+    if (!storedCart) return 0;
+
+    const parsedCart = JSON.parse(storedCart);
+
+    const items = Array.isArray(parsedCart)
+      ? parsedCart
+      : Array.isArray(parsedCart?.items)
+      ? parsedCart.items
+      : [];
+
+    return items.reduce((total, item) => {
+      return total + Math.max(
+        0,
+        Number(item.quantity ?? item.qty ?? 1) || 0
+      );
+    }, 0);
+  } catch (error) {
+    console.error("Unable to read Solarex cart:", error);
+    return 0;
+  }
+};
+
 const Navbar = () => {
   const [NavbarMenuOpen, setNavbarMenuOpen] = useState(false);
-  const [NavbarActiveDropdown, setNavbarActiveDropdown] = useState(null);
+
+  const [NavbarActiveDropdown, setNavbarActiveDropdown] =
+    useState(null);
+
   const [NavbarScrolled, setNavbarScrolled] = useState(false);
+
+  const [NavbarCartCount, setNavbarCartCount] = useState(0);
 
   const NavbarRootRef = useRef(null);
 
@@ -102,29 +137,67 @@ const Navbar = () => {
     typeof window !== "undefined" &&
     window.innerWidth > NAVBAR_MOBILE_BREAKPOINT;
 
-  // WHATSAPP QUOTE HANDLER
-  const handleWhatsAppQuote = () => {
-    const whatsappURL = `https://wa.me/${NAVBAR_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      NAVBAR_WHATSAPP_MESSAGE
-    )}`;
-
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
-
-    NavbarCloseMenu();
-  };
-
-  // Close everything
   const NavbarCloseMenu = useCallback(() => {
     setNavbarMenuOpen(false);
     setNavbarActiveDropdown(null);
   }, []);
 
-  // Route change
+  /* =========================================================
+     CART COUNT SYNC
+  ========================================================= */
+
+  const updateNavbarCart = useCallback(() => {
+    setNavbarCartCount(getCartItemCount());
+  }, []);
+
+  useEffect(() => {
+    updateNavbarCart();
+
+    const handleCartUpdate = () => {
+      updateNavbarCart();
+    };
+
+    window.addEventListener(
+      "solarex-cart-updated",
+      handleCartUpdate
+    );
+
+    window.addEventListener("storage", handleCartUpdate);
+
+    return () => {
+      window.removeEventListener(
+        "solarex-cart-updated",
+        handleCartUpdate
+      );
+
+      window.removeEventListener("storage", handleCartUpdate);
+    };
+  }, [updateNavbarCart]);
+
+  /* =========================================================
+     CART BUTTON
+  ========================================================= */
+
+  const handleNavbarCartClick = () => {
+    NavbarCloseMenu();
+
+    window.dispatchEvent(
+      new CustomEvent("solarex:open-cart")
+    );
+  };
+
+  /* =========================================================
+     ROUTE CHANGE
+  ========================================================= */
+
   useEffect(() => {
     NavbarCloseMenu();
   }, [NavbarLocation.pathname, NavbarCloseMenu]);
 
-  // Sticky navbar
+  /* =========================================================
+     SCROLL
+  ========================================================= */
+
   useEffect(() => {
     const handleNavbarScroll = () => {
       setNavbarScrolled(window.scrollY > 20);
@@ -141,7 +214,10 @@ const Navbar = () => {
     };
   }, []);
 
-  // Outside click
+  /* =========================================================
+     OUTSIDE CLICK
+  ========================================================= */
+
   useEffect(() => {
     const handleNavbarOutsideClick = (event) => {
       if (
@@ -152,8 +228,15 @@ const Navbar = () => {
       }
     };
 
-    document.addEventListener("mousedown", handleNavbarOutsideClick);
-    document.addEventListener("touchstart", handleNavbarOutsideClick);
+    document.addEventListener(
+      "mousedown",
+      handleNavbarOutsideClick
+    );
+
+    document.addEventListener(
+      "touchstart",
+      handleNavbarOutsideClick
+    );
 
     return () => {
       document.removeEventListener(
@@ -168,7 +251,10 @@ const Navbar = () => {
     };
   }, []);
 
-  // Escape key
+  /* =========================================================
+     ESCAPE KEY
+  ========================================================= */
+
   useEffect(() => {
     const handleNavbarEscape = (event) => {
       if (event.key === "Escape") {
@@ -186,7 +272,10 @@ const Navbar = () => {
     };
   }, [NavbarCloseMenu]);
 
-  // Mobile body scroll lock
+  /* =========================================================
+     BODY SCROLL
+  ========================================================= */
+
   useEffect(() => {
     if (NavbarMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -199,7 +288,10 @@ const Navbar = () => {
     };
   }, [NavbarMenuOpen]);
 
-  // Resize handling
+  /* =========================================================
+     RESIZE
+  ========================================================= */
+
   useEffect(() => {
     const handleNavbarResize = () => {
       if (NavbarIsDesktop()) {
@@ -210,18 +302,23 @@ const Navbar = () => {
     window.addEventListener("resize", handleNavbarResize);
 
     return () => {
-      window.removeEventListener("resize", handleNavbarResize);
+      window.removeEventListener(
+        "resize",
+        handleNavbarResize
+      );
     };
   }, [NavbarCloseMenu]);
 
-  // Dropdown click
+  /* =========================================================
+     DROPDOWN HANDLERS
+  ========================================================= */
+
   const handleNavbarDropdownClick = (id) => {
     setNavbarActiveDropdown((previous) =>
       previous === id ? null : id
     );
   };
 
-  // Desktop hover
   const handleNavbarMouseEnter = (id) => {
     if (NavbarIsDesktop()) {
       setNavbarActiveDropdown(id);
@@ -234,17 +331,14 @@ const Navbar = () => {
     }
   };
 
-  // Active navigation class
   const NavbarLinkClass = ({ isActive }) =>
-    `Navbar__link ${isActive ? "Navbar__link--active" : ""}`;
+    `Navbar__link ${
+      isActive ? "Navbar__link--active" : ""
+    }`;
 
-  const NavbarIsDropdownActive = (dropdown) => {
-    return NavbarLocation.pathname.startsWith(
-      dropdown.activePath
-    );
-  };
+  const NavbarIsDropdownActive = (dropdown) =>
+    NavbarLocation.pathname.startsWith(dropdown.activePath);
 
-  // Dropdown component
   const NavbarRenderDropdown = (dropdown) => {
     const isOpen = NavbarActiveDropdown === dropdown.id;
     const isActive = NavbarIsDropdownActive(dropdown);
@@ -313,6 +407,10 @@ const Navbar = () => {
     );
   };
 
+  /* =========================================================
+     JSX
+  ========================================================= */
+
   return (
     <header
       ref={NavbarRootRef}
@@ -329,12 +427,12 @@ const Navbar = () => {
         <NavLink
           to="/"
           className="Navbar__brand"
-          aria-label="Solarx home"
+          aria-label="Solarex home"
           onClick={NavbarCloseMenu}
         >
           <img
-            src={Solarx}
-            alt="Solarx logo"
+            src={Solarex}
+            alt="Solarex logo"
             className="Navbar__logo"
             decoding="async"
             fetchPriority="high"
@@ -355,7 +453,9 @@ const Navbar = () => {
 
         <div
           className={`Navbar__overlay ${
-            NavbarMenuOpen ? "Navbar__overlay--visible" : ""
+            NavbarMenuOpen
+              ? "Navbar__overlay--visible"
+              : ""
           }`}
           onClick={NavbarCloseMenu}
           aria-hidden="true"
@@ -366,23 +466,25 @@ const Navbar = () => {
         <div
           id="Navbar-menu"
           className={`Navbar__menu ${
-            NavbarMenuOpen ? "Navbar__menu--open" : ""
+            NavbarMenuOpen
+              ? "Navbar__menu--open"
+              : ""
           }`}
         >
-          {/* MOBILE HEADER */}
-
           <div className="Navbar__mobile-header">
             <span className="Navbar__mobile-brand">
               <img
-                src={Solarx}
-                alt="Solarx logo"
+                src={Solarex}
+                alt="Solarex logo"
                 className="Navbar__mobile-logo"
               />
 
               <span className="Navbar__brand-name">
                 {NAVBAR_BRAND_FIRST}
 
-                <span className="Navbar__brand-dash">-</span>
+                <span className="Navbar__brand-dash">
+                  -
+                </span>
 
                 <span className="Navbar__brand-accent">
                   {NAVBAR_BRAND_SECOND}
@@ -401,8 +503,6 @@ const Navbar = () => {
           </div>
 
           <div className="Navbar__links">
-            {/* BEFORE DROPDOWNS */}
-
             {NavbarLinksBefore.map((link) => (
               <NavLink
                 key={link.path}
@@ -415,13 +515,9 @@ const Navbar = () => {
               </NavLink>
             ))}
 
-            {/* SERVICES, PACKAGES AND BLOG */}
-
             {NavbarDropdowns.map((dropdown) =>
               NavbarRenderDropdown(dropdown)
             )}
-
-            {/* GALLERY, TEAM, FAQ, CONTACT */}
 
             {NavbarLinksAfter.map((link) => (
               <NavLink
@@ -439,20 +535,37 @@ const Navbar = () => {
         {/* RIGHT SIDE */}
 
         <div className="Navbar__right">
+
+          {/* SHOPPING CART */}
+
           <button
             type="button"
-            className="Navbar__quote"
-            aria-label="Get a free quote on WhatsApp"
-            onClick={handleWhatsAppQuote}
+            className="Navbar__cart"
+            onClick={handleNavbarCartClick}
+            aria-label={`Shopping cart, ${NavbarCartCount} items`}
+            title="Shopping Cart"
           >
-            <span className="Navbar__quote-icon">
-              <FaPaperPlane />
+            <FaShoppingCart className="Navbar__cart-icon" />
+
+            <span className="Navbar__cart-text">
+              Cart
             </span>
 
-            <span className="Navbar__quote-text">
-              Get a Quote
+            <span
+              className={`Navbar__cart-count ${
+                NavbarCartCount > 0
+                  ? "Navbar__cart-count--active"
+                  : ""
+              }`}
+              aria-live="polite"
+            >
+              {NavbarCartCount > 99
+                ? "99+"
+                : NavbarCartCount}
             </span>
           </button>
+
+          {/* HAMBURGER */}
 
           <button
             type="button"
@@ -470,6 +583,7 @@ const Navbar = () => {
           >
             {NavbarMenuOpen ? <FaTimes /> : <FaBars />}
           </button>
+
         </div>
       </nav>
     </header>

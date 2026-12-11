@@ -108,7 +108,7 @@ const TeamDetailsMain = () => {
             <span className="tdm-label-icon">
               <Sun size={15} />
             </span>
-            THE PEOPLE BEHIND SOLARX
+            THE PEOPLE BEHIND Solarex
           </div>
 
           <h1 data-reveal="up" data-delay="100">
@@ -159,7 +159,7 @@ const TeamDetailsMain = () => {
 
                 <div>
                   <span>POWERING THE FUTURE</span>
-                  <strong>SolarX Professional</strong>
+                  <strong>Solarex Professional</strong>
                 </div>
 
               </div>

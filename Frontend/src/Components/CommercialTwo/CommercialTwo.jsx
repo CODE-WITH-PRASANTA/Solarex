@@ -4,7 +4,7 @@ import { FaFileAlt, FaWhatsapp } from "react-icons/fa";
 import "./CommercialTwo.css";
 
 const WHATSAPP_NUMBER = "917205303511";
-const BRAND = "Famous Power";
+const BRAND = "Solarex";
 const CAPACITIES = [10, 25, 50, 100, 250, 500];
 
 const EMPTY_FORM = { name: "", mobile: "", company: "", location: "" };

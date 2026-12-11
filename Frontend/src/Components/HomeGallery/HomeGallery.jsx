@@ -290,7 +290,7 @@ const HomeGallery = () => {
           </h2>
 
           <p className="HomeGallery-subtitle">
-            A glimpse of Famous Power&rsquo;s recent solar installations
+            A glimpse of Solarex&rsquo;s recent solar installations
             for homes, businesses, and industries.
           </p>
         </header>
@@ -314,7 +314,7 @@ const HomeGallery = () => {
                 <img
                   className="HomeGallery-image"
                   src={item.image}
-                  alt={`${item.title} by Famous Power`}
+                  alt={`${item.title} by Solarex`}
                   loading="lazy"
                 />
 
@@ -399,7 +399,7 @@ const HomeGallery = () => {
               key={current.id}
               className="HomeGallery-lightbox-image"
               src={current.image}
-              alt={`${current.title} by Famous Power`}
+              alt={`${current.title} by Solarex`}
             />
 
             <figcaption className="HomeGallery-lightbox-caption">
@@ -408,7 +408,7 @@ const HomeGallery = () => {
               </span>
 
               <span className="HomeGallery-lightbox-meta">
-                Famous Power · {current.place} · {active + 1}/{projects.length}
+                Solarex · {current.place} · {active + 1}/{projects.length}
               </span>
             </figcaption>
           </figure>

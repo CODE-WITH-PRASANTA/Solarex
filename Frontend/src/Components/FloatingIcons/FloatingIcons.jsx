@@ -5,9 +5,9 @@ import "./FloatingIcons.css";
    Contact number
 --------------------------------- */
 const CONTACT = {
-  display: "+91 73759 71966",
-  tel: "+917375971966",
-  wa: "917375971966",
+  display: "+918456904181",
+  tel: "+918456904181",
+  wa: "918456904181",
 };
 
 const WHATSAPP_MESSAGE = encodeURIComponent(

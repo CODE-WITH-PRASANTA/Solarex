@@ -1,7 +1,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import "./Footer.css";
-import navbarLogo from "../../assets/Solarx.png";
+import Solarex from "../../assets/Solarex.png";
 
 /* ---------- Reusable SVG Icon ---------- */
 
@@ -37,14 +37,6 @@ const icons = {
       <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
       <path d="M16 5.2a3 3 0 0 1 0 5.6" />
       <path d="M18 14.3c1.8.7 3 2.4 3 4.7" />
-    </Icon>
-  ),
-
-  services: (
-    <Icon size={18}>
-      <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
-      <path d="m3 12 9 4.5 9-4.5" />
-      <path d="m3 16.5 9 4.5 9-4.5" />
     </Icon>
   ),
 
@@ -86,10 +78,12 @@ const icons = {
     </Icon>
   ),
 
-  battery: (
+  product: (
     <Icon size={18}>
-      <rect x="2.5" y="7" width="17" height="10" rx="2" />
-      <path d="M22 11v2m-10.5-4-2 3h3l-2 3" />
+      <path d="m12 3 8 4v10l-8 4-8-4V7l8-4Z" />
+      <path d="m4 7 8 4 8-4" />
+      <path d="M12 11v10" />
+      <path d="m8 5 8 4" />
     </Icon>
   ),
 
@@ -195,17 +189,28 @@ const socials = [
 const exploreLinks = [
   { label: "Home", href: "/", icon: icons.home },
   { label: "About Us", href: "/about", icon: icons.about },
-  { label: "Services", href: "/services", icon: icons.services },
   { label: "Packages", href: "/packages", icon: icons.packages },
-  { label: "EV Charges", href: "/ev-charges", icon: icons.ev },
+  { label: "EV Charges", href: "/services/ev-charging", icon: icons.ev },
   { label: "FAQ", href: "/faq", icon: icons.faq },
   { label: "Contact", href: "/contact", icon: icons.contact },
 ];
 
 const solutionLinks = [
-  { label: "Solar Panels", href: "/solar-panels", icon: icons.panel },
-  { label: "Battery Storage", href: "/battery-storage", icon: icons.battery },
-  { label: "Maintenance", href: "/maintenance", icon: icons.maintenance },
+  {
+    label: "Solar Panels",
+    href: "/services/solar-panel-installation",
+    icon: icons.panel,
+  },
+  {
+    label: "Maintenance",
+    href: "/services/solar-maintenance",
+    icon: icons.maintenance,
+  },
+  {
+    label: "Product",
+    href: "/product",
+    icon: icons.product,
+  },
 ];
 
 const certifications = ["MNRE", "BIS Certified", "ISO 9001"];
@@ -257,23 +262,18 @@ const Footer = () => {
           {/* Brand */}
 
           <div className="footer-brand">
-            <a href="/" className="footer-logo-link" aria-label="Famous Power home">
+            <a href="/" className="footer-logo-link" aria-label="Solarex home">
               <img
-                src={navbarLogo}
-                alt="Famous Power logo"
+                src={Solarex}
+                alt="Solarex logo"
                 className="footer-logo"
                 loading="lazy"
               />
-
-              <span className="footer-logo-text">
-                
-
-                
-              </span>
+              <span className="footer-logo-text"></span>
             </a>
 
             <p className="footer-description">
-              Famous Power is India’s trusted solar specialist, helping homes
+              Solarex is India’s trusted solar specialist, helping homes
               and businesses cut electricity bills, reduce carbon emissions,
               and build a cleaner, greener tomorrow.
             </p>
@@ -316,7 +316,10 @@ const Footer = () => {
 
           {/* Solar Solutions */}
 
-          <nav className="footer-column footer-solutions" aria-label="Solar solutions">
+          <nav
+            className="footer-column footer-solutions"
+            aria-label="Solar solutions"
+          >
             <h3 className="footer-title">Solar Solutions</h3>
 
             <ul className="footer-list">
@@ -340,18 +343,21 @@ const Footer = () => {
             <ul className="footer-contact-list">
               <li className="footer-contact-item">
                 <span className="footer-contact-icon">{icons.phone}</span>
-                <a href="tel:+910000000000" className="footer-contact-text">
-                  +91 00000 00000
+                <a
+                  href="tel:+918456904181"
+                  className="footer-contact-text"
+                >
+                  84569 04181
                 </a>
               </li>
 
               <li className="footer-contact-item">
                 <span className="footer-contact-icon">{icons.mail}</span>
                 <a
-                  href="mailto:hello@famouspower.in"
+                  href="mailto:solarexgoldensparxenergy@gmail.com"
                   className="footer-contact-text"
                 >
-                  hello@famouspower.in
+                  solarexgoldensparxenergy@gmail.com
                 </a>
               </li>
 
@@ -370,7 +376,7 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <p className="footer-copyright">
-            © {year} Famous Power. All rights reserved.
+            © {year} Solarex. All rights reserved.
           </p>
 
           <div className="footer-badges" aria-label="Accreditations">
@@ -384,7 +390,6 @@ const Footer = () => {
                     aria-hidden="true"
                   />
                 )}
-
                 <span className="footer-badges-text">{c}</span>
               </React.Fragment>
             ))}
@@ -411,72 +416,30 @@ const Footer = () => {
           preserveAspectRatio="xMidYMax slice"
         >
           <defs>
-
-            {/* Background hill - cream and gold */}
-
-            <linearGradient
-              id="footerHillBack"
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="1"
-            >
+            <linearGradient id="footerHillBack" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#FFF2E2" />
               <stop offset="1" stopColor="#F5D8B4" />
             </linearGradient>
 
-            {/* Middle hill - soft orange */}
-
-            <linearGradient
-              id="footerHillMid"
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="1"
-            >
+            <linearGradient id="footerHillMid" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#E79E21" />
               <stop offset="1" stopColor="#E08005" />
             </linearGradient>
 
-            {/* Front hill - deep Famous Power orange */}
-
-            <linearGradient
-              id="footerHillFront"
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="1"
-            >
+            <linearGradient id="footerHillFront" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#B34F05" />
               <stop offset="1" stopColor="#7D1204" />
             </linearGradient>
 
-            {/* Solar panel - premium brown */}
-
-            <linearGradient
-              id="footerPanelFill"
-              x1="0"
-              y1="0"
-              x2="1"
-              y2="1"
-            >
+            <linearGradient id="footerPanelFill" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#7D1204" />
               <stop offset="1" stopColor="#321B16" />
             </linearGradient>
 
-            {/* Solar highlight */}
-
-            <linearGradient
-              id="footerPanelShine"
-              x1="0"
-              y1="0"
-              x2="1"
-              y2="1"
-            >
+            <linearGradient id="footerPanelShine" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#E79E21" stopOpacity=".45" />
               <stop offset="1" stopColor="#FFF2E2" stopOpacity=".05" />
             </linearGradient>
-
           </defs>
 
           {/* Background hills */}
@@ -530,7 +493,6 @@ const Footer = () => {
           {/* Solar panel array */}
 
           <g transform="translate(70 22) rotate(-6)">
-
             <polygon
               points="30,40 170,26 205,64 52,82"
               fill="url(#footerPanelFill)"
@@ -538,27 +500,17 @@ const Footer = () => {
               strokeWidth="1.6"
             />
 
-            {/* Solar panel grid */}
-
-            <g
-              stroke="#FFF2E2"
-              strokeWidth="1"
-              opacity=".85"
-            >
+            <g stroke="#FFF2E2" strokeWidth="1" opacity=".85">
               <line x1="78" y1="34" x2="98" y2="73" />
               <line x1="124" y1="30" x2="140" y2="69" />
               <line x1="41" y1="52" x2="188" y2="42" />
               <line x1="46" y1="67" x2="198" y2="53" />
             </g>
 
-            {/* Panel shine */}
-
             <polygon
               points="30,40 170,26 176,32 38,47"
               fill="url(#footerPanelShine)"
             />
-
-            {/* Panel support */}
 
             <path
               d="M52 82 L50 100 M205 64 L207 100"
@@ -599,7 +551,6 @@ const Footer = () => {
             <circle cx="1365" cy="90" r="6" />
             <circle cx="1405" cy="84" r="8" fill="#E08005" />
           </g>
-
         </svg>
       </div>
     </footer>

@@ -22,7 +22,7 @@ const privacySections = [
     content: (
       <>
         <p>
-          Welcome to SolarX. We respect your privacy and are committed to
+          Welcome to Solarex. We respect your privacy and are committed to
           protecting the personal information you share with us while
           exploring our solar energy solutions and services.
         </p>
@@ -94,7 +94,7 @@ const privacySections = [
         </ul>
         <p>
           We only request information that is reasonably relevant to
-          the purpose of your interaction with SolarX.
+          the purpose of your interaction with Solarex.
         </p>
       </>
     ),
@@ -187,7 +187,7 @@ const privacySections = [
     content: (
       <>
         <p>
-          Protecting your personal information is important to SolarX.
+          Protecting your personal information is important to Solarex.
           We aim to use reasonable technical and organizational measures
           to protect information against unauthorized access, misuse,
           alteration, or disclosure.
@@ -281,7 +281,7 @@ const privacySections = [
         </p>
         <p>
           These external platforms may follow their own privacy policies
-          and data-handling practices. SolarX does not control the privacy
+          and data-handling practices. Solarex does not control the privacy
           practices of independent third-party websites.
         </p>
         <p>
@@ -310,7 +310,7 @@ const privacySections = [
     content: (
       <>
         <p>
-          SolarX may update this Privacy Policy from time to time to
+          Solarex may update this Privacy Policy from time to time to
           reflect changes in our services, website functionality,
           business practices, or applicable legal requirements.
         </p>
@@ -330,7 +330,7 @@ const privacySections = [
         <p>
           If you have questions, concerns, or requests regarding this
           Privacy Policy or the handling of your personal information,
-          please get in touch with the SolarX team.
+          please get in touch with the Solarex team.
         </p>
         <p>
           We will make reasonable efforts to review and respond to
@@ -426,7 +426,7 @@ const Privicypolicy = () => {
           <span className="sp-brand-icon">
             <FaSolarPanel />
           </span>
-          <span>Protecting Your Information with SolarX</span>
+          <span>Protecting Your Information with Solarex</span>
         </div>
 
         <span className="sp-topbar-tag">
@@ -477,7 +477,7 @@ const Privicypolicy = () => {
               </div>
               <div>
                 <h3>Privacy Policy</h3>
-                <p>SolarX Data Protection</p>
+                <p>Solarex Data Protection</p>
               </div>
             </div>
 
@@ -576,7 +576,7 @@ const Privicypolicy = () => {
               <div className="sp-hero-text">
                 <span className="sp-eyebrow">
                   <span className="sp-eyebrow-dot" />
-                  SOLARX PRIVACY & PROTECTION
+                  Solarex PRIVACY & PROTECTION
                 </span>
 
                 <h1>
@@ -587,7 +587,7 @@ const Privicypolicy = () => {
 
                 <p>
                   Your trust powers our commitment to a brighter future.
-                  Discover how SolarX collects, uses, and protects your
+                  Discover how Solarex collects, uses, and protects your
                   personal information.
                 </p>
 
@@ -717,7 +717,7 @@ const Privicypolicy = () => {
                 Back to Previous Page
               </button>
 
-              <span>Thank you for trusting SolarX.</span>
+              <span>Thank you for trusting Solarex.</span>
             </div>
 
           </div>

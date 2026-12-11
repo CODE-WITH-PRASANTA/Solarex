@@ -68,10 +68,10 @@ const HomeMain = () => {
   const reduction = useCountUp(70, 2200, 900);
 
   // WhatsApp Configuration
-  const whatsappNumber = "919876543210"; // Replace with your actual WhatsApp number
+  const whatsappNumber = "9827658163"; // Replace with your actual WhatsApp number
 
   const whatsappMessage = encodeURIComponent(
-    "Hello Famous Power! I am interested in getting a free solar installation quote. Please share more details."
+    "Hello Solarex! I am interested in getting a free solar installation quote. Please share more details."
   );
 
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
@@ -132,7 +132,7 @@ const HomeMain = () => {
 
           <p className="HomeMain-text">
             Cut your bills, gain energy independence, and invest in clean,
-            renewable power with <strong>Famous Power</strong>, India's
+            renewable power with <strong>Solarex</strong>, India's
             trusted solar specialists.
           </p>
 
@@ -250,7 +250,7 @@ const HomeMain = () => {
 
               <img
                 src={homeSolar}
-                alt="Home powered by Famous Power rooftop solar panels"
+                alt="Home powered by Solarex rooftop solar panels"
                 className="HomeMain-image"
               />
 

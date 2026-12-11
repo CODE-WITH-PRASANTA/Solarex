@@ -24,7 +24,7 @@ const initialMembers = [
     name: "Rahul Sharma",
     designation: "Solar Project Manager",
     phone: "9876543210",
-    email: "rahul@solarx.com",
+    email: "rahul@Solarex.com",
     image: "",
   },
   {
@@ -32,7 +32,7 @@ const initialMembers = [
     name: "Priya Das",
     designation: "Technical Engineer",
     phone: "9876543211",
-    email: "priya@solarx.com",
+    email: "priya@Solarex.com",
     image: "",
   },
   {
@@ -40,7 +40,7 @@ const initialMembers = [
     name: "Amit Kumar",
     designation: "Sales Executive",
     phone: "9876543212",
-    email: "amit@solarx.com",
+    email: "amit@Solarex.com",
     image: "",
   },
 ];

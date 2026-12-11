@@ -40,7 +40,7 @@ const initialPackages = [
     grossEpc: "195000",
     netCost: "117000",
     modelAvailability: "Available",
-    companyName: "SolarX Energy",
+    companyName: "Solarex Energy",
     additionalDetails: "High-efficiency solar panels with 25-year performance warranty.",
     image:
       "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&q=85",
@@ -58,7 +58,7 @@ const initialPackages = [
     grossEpc: "325000",
     netCost: "247000",
     modelAvailability: "Available",
-    companyName: "SolarX Energy",
+    companyName: "Solarex Energy",
     additionalDetails: "Hybrid inverter with battery backup and smart monitoring.",
     image:
       "https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=900&q=85",
@@ -94,7 +94,7 @@ const initialPackages = [
     grossEpc: "650000",
     netCost: "650000",
     modelAvailability: "Available",
-    companyName: "SolarX Energy",
+    companyName: "Solarex Energy",
     additionalDetails: "Commercial-grade panels and three-phase inverter.",
     image:
       "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900&q=85",

@@ -10,7 +10,7 @@ import img4 from '../../assets/homeservice-4.png'
 
 const whatsappNumber = '919876543210' // Replace with your actual WhatsApp number
 const whatsappMessage = encodeURIComponent(
-  'Hello Famous Power, I am interested in your solar services. Please share more details.'
+  'Hello Solarex, I am interested in your solar services. Please share more details.'
 )
 const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`
 
@@ -267,7 +267,7 @@ const HomeService = () => {
           </h2>
 
           <p className="HomeService-subtitle">
-            From installation to maintenance, Famous Power offers a full
+            From installation to maintenance, Solarex offers a full
             range of renewable energy services to meet your needs.
           </p>
         </header>
@@ -349,7 +349,7 @@ const HomeService = () => {
 
             <div className="HomeService-cta-content">
               <p className="HomeService-cta-brand">
-                Famous Power
+                Solarex
               </p>
 
               <h3 className="HomeService-cta-title">

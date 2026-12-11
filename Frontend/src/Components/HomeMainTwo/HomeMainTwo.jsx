@@ -160,7 +160,7 @@ const HomeMainTwo = () => {
             <h2 className="HomeMainTwo-title">
               Why Choose{" "}
               <span className="HomeMainTwo-title-green">
-                Famous Power?
+                Solarex?
               </span>
             </h2>
 
@@ -213,7 +213,7 @@ const HomeMainTwo = () => {
               <div className="HomeMainTwo-image-wrap">
                 <img
                   src={aboutImage}
-                  alt="Famous Power technician installing rooftop solar panels"
+                  alt="Solarex technician installing rooftop solar panels"
                   className="HomeMainTwo-image"
                 />
               </div>
@@ -254,7 +254,7 @@ const HomeMainTwo = () => {
             </h2>
 
             <p className="HomeMainTwo-about-text">
-              At Famous Power, we're passionate about helping homeowners
+              At Solarex, we're passionate about helping homeowners
               and businesses switch to clean, renewable energy. With years of
               experience and a team of certified experts, we provide tailored
               solar solutions that save thousands of rupees every year, reduce
