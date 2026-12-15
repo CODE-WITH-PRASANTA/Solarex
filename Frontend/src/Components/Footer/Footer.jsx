@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import "./Footer.css";
 import Solarex from "../../assets/Solarex.png";
@@ -132,53 +131,36 @@ const icons = {
 const socials = [
   {
     name: "Facebook",
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/soalrexgreenenergy",
     cls: "footer-social-facebook",
     icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="currentColor"
+      >
         <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3Z" />
       </svg>
     ),
   },
+
   {
     name: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/solarex_goldensparx?cnvx=czg4ZjhhcHEyb2U=",
     cls: "footer-social-instagram",
     icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
         <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="17.2" cy="6.8" r="1" fill="currentColor" />
-      </svg>
-    ),
-  },
-  {
-    name: "LinkedIn",
-    href: "https://linkedin.com",
-    cls: "footer-social-linkedin",
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-        <path d="M4.5 9h3v10.5h-3V9Zm1.5-4.8a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10 9h2.9v1.4c.5-.9 1.6-1.7 3.2-1.7 3.1 0 3.9 2 3.9 4.7v6.1h-3v-5.4c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8v5.5h-3V9Z" />
-      </svg>
-    ),
-  },
-  {
-    name: "YouTube",
-    href: "https://youtube.com",
-    cls: "footer-social-youtube",
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-        <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
-      </svg>
-    ),
-  },
-  {
-    name: "X",
-    href: "https://x.com",
-    cls: "footer-social-x",
-    icon: (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-        <path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z" />
       </svg>
     ),
   },
@@ -379,21 +361,7 @@ const Footer = () => {
             © {year} Solarex. All rights reserved.
           </p>
 
-          <div className="footer-badges" aria-label="Accreditations">
-            <span className="footer-badges-check">{icons.check}</span>
-
-            {certifications.map((c, i) => (
-              <React.Fragment key={c}>
-                {i > 0 && (
-                  <span
-                    className="footer-badges-dot"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="footer-badges-text">{c}</span>
-              </React.Fragment>
-            ))}
-          </div>
+          
 
           <div className="footer-legal">
             <a href="/privacy-policy" className="footer-legal-link">

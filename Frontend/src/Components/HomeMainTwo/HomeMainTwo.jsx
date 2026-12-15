@@ -165,8 +165,7 @@ const HomeMainTwo = () => {
             </h2>
 
             <p className="HomeMainTwo-subtitle">
-              We deliver reliable, cost-effective, and eco-friendly solar
-              solutions for homes and businesses across India.
+             Solarex is your trusted partner for smart, sustainable, and energy-efficient solutions in all over odisha. Specializing in Solar Panel Installation and EV Charging Solutions, we are committed to helping homes and businesses transition towards a cleaner and greener future. From high-performance rooftop solar systems to reliable EV charging station installations, Solarex delivers quality products, professional installation, and dependable support at every step in odisha.
             </p>
           </div>
 
@@ -254,11 +253,16 @@ const HomeMainTwo = () => {
             </h2>
 
             <p className="HomeMainTwo-about-text">
-              At Solarex, we're passionate about helping homeowners
-              and businesses switch to clean, renewable energy. With years of
-              experience and a team of certified experts, we provide tailored
-              solar solutions that save thousands of rupees every year, reduce
-              emissions, and create a more sustainable future.
+              Odisha is a prime location for harvesting clean solar 
+              energy while significantly cutting down on rising electricity costs. 
+              By installing a Solar Rooftop from Solarex company in Dhenkanal, 
+              homeowners can enjoy energy independence and a cooler home environment. 
+              With the PM Surya Ghar Muft Bijli Yojana, the financial barrier has vanished, 
+              offering massive subsidies of up to ₹1,38,000 along with the Odisha state subsidy. 
+              As the Best Solar Company in Dhenkanal, Solarex specializes in providing high-efficiency residential solar
+               solutions in Dhenkanal, ensuring you have a seamless transition from the grid to solar. Investing in Solar Company in Dhenkanal, Odisha 
+               today guarantees long-term savings and marks a step towards a greener future for our city.
+              
             </p>
 
             {/* STATS */}

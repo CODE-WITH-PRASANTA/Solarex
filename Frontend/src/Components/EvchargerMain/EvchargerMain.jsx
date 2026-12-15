@@ -1,10 +1,8 @@
 
-import React, { useEffect } from "react";
-
+import React from "react";
 import EVchargingIMG1 from "../../assets/Homeevcharge.png";
 import EVchargingIMG2 from "../../assets/Evchargingimg2.webp";
 import EVchargingIMG3 from "../../assets/EVchargingIMG3.webp";
-
 import {
   FiZap,
   FiHome,
@@ -17,15 +15,15 @@ import {
   FiActivity,
   FiPhoneCall,
   FiSun,
+  FiPower,
+  FiLayers,
 } from "react-icons/fi";
-
 import "./EvchargerMain.css";
 
 const WHATSAPP_NUMBER = "919000000000";
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Hello Solarex, I am interested in your EV charging solutions. Please share more details."
 );
-
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`;
 
 const solutions = [
@@ -114,26 +112,6 @@ const steps = [
 ];
 
 export default function EvchargerMain() {
-  useEffect(() => {
-    const elements = document.querySelectorAll(".evm-reveal");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("evm-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    elements.forEach((element) => observer.observe(element));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <main className="evm-page">
       {/* HERO */}
@@ -142,25 +120,42 @@ export default function EvchargerMain() {
 
         <div className="evm-container evm-hero-grid">
           <div className="evm-hero-content">
-            <div className="evm-eyebrow evm-reveal">
+            <div className="evm-eyebrow">
               <span className="evm-eyebrow-icon">
                 <FiZap />
               </span>
               SMART ELECTRIC VEHICLE CHARGING
             </div>
 
-            <h1 className="evm-reveal">
+            <h1>
               Power Your Drive.
-              <span> Charge Your Future.</span>
+              <span>Charge Your Future.</span>
             </h1>
 
-            <p className="evm-hero-description evm-reveal">
-              Make every journey smarter with advanced EV charging solutions
-              for homes, workplaces and businesses. Discover convenient,
-              reliable and future-ready electric vehicle charging.
-            </p>
+            <div className="evm-hero-description">
+              <p>
+                Solarex provides a wide range of EV charging solutions in
+                Odisha, including electric car chargers for residential,
+                commercial, and public use in Dhenkanal. As an EV charging
+                solutions provider in Odisha, we offer safe, reliable, and
+                energy-efficient charging options.
+              </p>
 
-            <div className="evm-hero-actions evm-reveal">
+              <p>
+                Our services include EV charger installation, home EV charging,
+                commercial charging stations, and EV fast-charging solutions
+                compatible with various electric vehicle models.
+              </p>
+
+              <p>
+                Along with EV charging infrastructure, Solarex also specializes
+                in solar panel installation, rooftop solar systems, residential
+                solar solutions, and commercial solar projects. We help
+                customers move towards cleaner energy and smarter mobility.
+              </p>
+            </div>
+
+            <div className="evm-hero-actions">
               <a href="#evm-solutions" className="evm-btn evm-btn-primary">
                 Explore Solutions <FiArrowRight />
               </a>
@@ -175,7 +170,7 @@ export default function EvchargerMain() {
               </a>
             </div>
 
-            <div className="evm-hero-trust evm-reveal">
+            <div className="evm-hero-trust">
               <div className="evm-trust-item">
                 <FiCheckCircle />
                 <span>Smart Technology</span>
@@ -188,7 +183,7 @@ export default function EvchargerMain() {
             </div>
           </div>
 
-          <div className="evm-hero-visual evm-reveal">
+          <div className="evm-hero-visual">
             <div className="evm-hero-image-wrap">
               <img
                 src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1300&q=90"
@@ -201,7 +196,6 @@ export default function EvchargerMain() {
                 <span className="evm-floating-icon">
                   <FiZap />
                 </span>
-
                 <div>
                   <strong>Smart Energy</strong>
                   <small>Connected charging</small>
@@ -210,7 +204,6 @@ export default function EvchargerMain() {
 
               <div className="evm-floating-card evm-floating-bottom">
                 <div className="evm-live-dot" />
-
                 <div>
                   <strong>Charging Smarter</strong>
                   <small>Built for tomorrow</small>
@@ -226,9 +219,9 @@ export default function EvchargerMain() {
         <div className="evm-hero-bottom">
           <div className="evm-container evm-hero-bottom-inner">
             <span>SMART MOBILITY</span>
-            <span className="evm-bottom-line" />
+            <i />
             <span>INTELLIGENT ENERGY</span>
-            <span className="evm-bottom-line" />
+            <i />
             <span>SUSTAINABLE FUTURE</span>
           </div>
         </div>
@@ -237,7 +230,7 @@ export default function EvchargerMain() {
       {/* INTRODUCTION */}
       <section className="evm-intro evm-section">
         <div className="evm-container evm-intro-grid">
-          <div className="evm-intro-image evm-reveal">
+          <div className="evm-intro-image">
             <img
               src="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?auto=format&fit=crop&w=1100&q=85"
               alt="Electric vehicle charging equipment"
@@ -247,7 +240,6 @@ export default function EvchargerMain() {
               <span>
                 <FiSun />
               </span>
-
               <div>
                 <strong>Move Towards</strong>
                 <small>Cleaner Mobility</small>
@@ -255,14 +247,14 @@ export default function EvchargerMain() {
             </div>
           </div>
 
-          <div className="evm-intro-content evm-reveal">
+          <div className="evm-intro-content">
             <span className="evm-section-tag">
               THE NEXT GENERATION OF MOBILITY
             </span>
 
             <h2>
               The Future of Driving
-              <span> Starts With Better Charging.</span>
+              <span>Starts With Better Charging.</span>
             </h2>
 
             <p>
@@ -274,19 +266,22 @@ export default function EvchargerMain() {
 
             <p>
               Whether you need a charger for your home, office or commercial
-              property, we help you explore the right charging setup for
-              your requirements.
+              property, we help you explore the right charging setup for your
+              requirements.
             </p>
 
             <div className="evm-intro-points">
               <div>
-                <FiCheckCircle /> Charging solutions for different locations
+                <FiCheckCircle />
+                Charging solutions for different locations
               </div>
               <div>
-                <FiCheckCircle /> Smart and connected technology options
+                <FiCheckCircle />
+                Smart and connected technology options
               </div>
               <div>
-                <FiCheckCircle /> Support from planning to installation
+                <FiCheckCircle />
+                Support from planning to installation
               </div>
             </div>
 
@@ -300,14 +295,14 @@ export default function EvchargerMain() {
       {/* SOLUTIONS */}
       <section className="evm-solutions evm-section" id="evm-solutions">
         <div className="evm-container">
-          <div className="evm-section-heading evm-reveal">
+          <div className="evm-section-heading">
             <span className="evm-section-tag">
               CHARGING FOR EVERY JOURNEY
             </span>
 
             <h2>
               One Charging Partner.
-              <span> Multiple Possibilities.</span>
+              <span>Multiple Possibilities.</span>
             </h2>
 
             <p>
@@ -318,10 +313,7 @@ export default function EvchargerMain() {
 
           <div className="evm-solution-grid">
             {solutions.map((item) => (
-              <article
-                className="evm-solution-card evm-reveal"
-                key={item.number}
-              >
+              <article className="evm-solution-card" key={item.number}>
                 <div className="evm-solution-image">
                   <img src={item.image} alt={item.title} />
 
@@ -341,7 +333,8 @@ export default function EvchargerMain() {
                   <ul>
                     {item.features.map((feature) => (
                       <li key={feature}>
-                        <FiCheckCircle /> {feature}
+                        <FiCheckCircle />
+                        {feature}
                       </li>
                     ))}
                   </ul>
@@ -356,17 +349,111 @@ export default function EvchargerMain() {
         </div>
       </section>
 
+      {/* AC CHARGING */}
+      <section className="evm-ac-section evm-section" id="evm-ac-charging">
+        <div className="evm-container evm-ac-grid">
+          <div className="evm-ac-visual">
+            <div className="evm-ac-image-frame">
+              <img
+                src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1100&q=85"
+                alt="AC electric vehicle charger installed beside an electric car"
+              />
+
+              <span className="evm-ac-image-badge">
+                <FiPower /> Everyday AC Charging
+              </span>
+            </div>
+
+            <div className="evm-ac-orbit" />
+          </div>
+
+          <div className="evm-ac-content">
+            <span className="evm-section-tag">
+              SIMPLE. CONVENIENT. DEPENDABLE.
+            </span>
+
+            <h2>
+              AC EV Charging
+              <span>Made Easy with Solarex.</span>
+            </h2>
+
+            <p>
+              Solarex AC EV chargers offer a compact, space-saving, and
+              reliable charging solution for homes, businesses, and public
+              spaces across Odisha. Available in different power capacities,
+              they support various compatible electric vehicle models and
+              ensure convenient everyday charging. With built-in overvoltage
+              protection, our AC chargers provide safe and efficient EV
+              charging in Dhenkanal and beyond.
+            </p>
+
+            <div className="evm-ac-highlights">
+              <div>
+                <span>
+                  <FiLayers />
+                </span>
+                <div>
+                  <strong>Space-saving design</strong>
+                  <small>
+                    Practical charging for different locations.
+                  </small>
+                </div>
+              </div>
+
+              <div>
+                <span>
+                  <FiZap />
+                </span>
+                <div>
+                  <strong>Multiple power options</strong>
+                  <small>
+                    Choose a suitable capacity for your needs.
+                  </small>
+                </div>
+              </div>
+
+              <div>
+                <span>
+                  <FiShield />
+                </span>
+                <div>
+                  <strong>Overvoltage protection</strong>
+                  <small>
+                    An added layer of protection while charging.
+                  </small>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="evm-btn evm-btn-primary"
+            >
+              Enquire About AC Chargers <FiArrowRight />
+            </a>
+
+            <p className="evm-keyword-line">
+              Looking for reliable{" "}
+              <strong>EV Charging Station Installation in Dhenkanal</strong>?
+              Contact Solarex to discuss your charging requirements.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* FEATURE BANNER */}
       <section className="evm-feature-banner">
         <div className="evm-container evm-feature-grid">
-          <div className="evm-feature-content evm-reveal">
+          <div className="evm-feature-content">
             <span className="evm-section-tag evm-tag-light">
               INTELLIGENT CHARGING EXPERIENCE
             </span>
 
             <h2>
               More Than Charging.
-              <span> It's Connected Mobility.</span>
+              <span>It's Connected Mobility.</span>
             </h2>
 
             <p>
@@ -380,7 +467,7 @@ export default function EvchargerMain() {
             </a>
           </div>
 
-          <div className="evm-feature-image evm-reveal">
+          <div className="evm-feature-image">
             <img
               src="https://images.unsplash.com/photo-1617886322207-6f504e7472c5?auto=format&fit=crop&w=1100&q=85"
               alt="Modern electric vehicle"
@@ -397,14 +484,14 @@ export default function EvchargerMain() {
       {/* BENEFITS */}
       <section className="evm-benefits evm-section">
         <div className="evm-container">
-          <div className="evm-section-heading evm-reveal">
+          <div className="evm-section-heading">
             <span className="evm-section-tag">
               WHY CHOOSE SMART EV CHARGING?
             </span>
 
             <h2>
               Designed Around
-              <span> The Way You Move.</span>
+              <span>The Way You Move.</span>
             </h2>
 
             <p>
@@ -415,10 +502,7 @@ export default function EvchargerMain() {
 
           <div className="evm-benefit-grid">
             {benefits.map((benefit, index) => (
-              <div
-                className="evm-benefit-card evm-reveal"
-                key={benefit.title}
-              >
+              <div className="evm-benefit-card" key={benefit.title}>
                 <div className="evm-benefit-icon">
                   {benefit.icon}
                 </div>
@@ -438,28 +522,25 @@ export default function EvchargerMain() {
       {/* INSTALLATION PROCESS */}
       <section className="evm-process evm-section">
         <div className="evm-container">
-          <div className="evm-section-heading evm-reveal">
+          <div className="evm-section-heading">
             <span className="evm-section-tag">
               SIMPLE FROM START TO FINISH
             </span>
 
             <h2>
               Your EV Charging Setup,
-              <span> Made Simple.</span>
+              <span>Made Simple.</span>
             </h2>
 
             <p>
-              A straightforward process to help you move from planning to
-              a ready-to-use charging solution.
+              A straightforward process to help you move from planning to a
+              ready-to-use charging solution.
             </p>
           </div>
 
           <div className="evm-process-grid">
             {steps.map((step, index) => (
-              <div
-                className="evm-process-card evm-reveal"
-                key={step.number}
-              >
+              <div className="evm-process-card" key={step.number}>
                 <div className="evm-process-top">
                   <span>{step.number}</span>
                   {index !== steps.length - 1 && <div />}
@@ -475,16 +556,14 @@ export default function EvchargerMain() {
 
       {/* CTA */}
       <section className="evm-cta" id="evm-enquiry">
-        <div className="evm-container evm-cta-inner evm-reveal">
+        <div className="evm-container evm-cta-inner">
           <div className="evm-cta-icon">
             <FiZap />
           </div>
 
           <div className="evm-cta-content">
             <span>READY TO MAKE THE SWITCH?</span>
-
             <h2>Let's Power Your Electric Future.</h2>
-
             <p>
               Tell us what you need. Our team can help you explore a suitable
               EV charging solution for your location.

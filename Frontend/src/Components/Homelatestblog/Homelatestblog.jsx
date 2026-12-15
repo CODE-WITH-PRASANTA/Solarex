@@ -34,7 +34,7 @@ const blogPosts = [
     category: "INSTALLATION",
     date: "November 28, 2026",
     readTime: "5 min read",
-    title: "A Complete Guide to Rooftop Solar Panel Installation",
+    title: "A Complete Guide to Solarex rooftop Solar Panel Installation",
     description:
       "Everything you need to know about choosing solar panels, understanding installation requirements and starting your solar journey.",
     image:
@@ -46,7 +46,7 @@ const blogPosts = [
     category: "TECHNOLOGY",
     date: "November 21, 2026",
     readTime: "7 min read",
-    title: "How Smart Solar Technology Is Changing Energy Consumption",
+    title: "How Solarex Smart Solar Technology Is Changing Energy Consumption",
     description:
       "Explore modern solar inverters, intelligent energy monitoring and advanced solutions that make renewable energy smarter.",
     image:
