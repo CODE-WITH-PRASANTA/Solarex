@@ -24,7 +24,7 @@ const MAP_OPEN_URL =
   'https://maps.app.goo.gl/hwFXU1MWZRUxZEZTA'
 
 /* Add your backend URL here to receive real form submissions. */
-const CONTACT_ENDPOINT = ''
+const CONTACT_ENDPOINT = 'http://localhost:5000/api/contacts'
 
 const SUBJECTS = [
   'Get a Free Quote',

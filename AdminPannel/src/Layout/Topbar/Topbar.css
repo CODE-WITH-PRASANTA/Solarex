@@ -9,15 +9,16 @@
   z-index: 900;
   width: 100%;
   height: var(--sxa-topbar-h);
+  box-sizing: border-box;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 
-  padding: 0 32px; /* matches .sxa-content */
+  padding: 0 24px;
 
-  background: rgba(255, 248, 234, 0.86);
+  background: rgba(255, 248, 234, 0.9);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
   backdrop-filter: blur(16px) saturate(1.4);
   border-bottom: 1px solid var(--sxa-line);
@@ -25,13 +26,13 @@
   font-family: var(--sxa-font-ui);
 }
 
-/* gold accent sits INSIDE the border and starts at the same tone as the sidebar header line */
+/* gold accent sits INSIDE the border and aligns seamlessly with the sidebar header line */
 .sxa-topbar::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: -1px;
   height: 1px;
   background: linear-gradient(
     90deg,
@@ -47,10 +48,11 @@
 .sxa-topbar-right {
   display: flex;
   align-items: center;
+  height: 100%;
 }
 
 .sxa-topbar-left {
-  gap: 18px;
+  gap: 14px;
   flex: 1;
   min-width: 0;
 }
@@ -66,15 +68,15 @@
 ========================================= */
 
 .sxa-toggle {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
 
   display: grid;
   place-items: center;
 
-  border: 1px solid rgba(192, 105, 43, 0.28);
-  border-radius: 14px;
+  border: 1px solid rgba(192, 105, 43, 0.26);
+  border-radius: 11px;
   background: linear-gradient(145deg, #fffdf6, #fbebcb);
   color: var(--sxa-burnt);
   cursor: pointer;
@@ -448,18 +450,18 @@
    ICON BUTTON + BADGE
 ========================================= */
 
-.sxa-icon-btn {
+.sxa-topbar .sxa-icon-btn {
   position: relative;
 
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
 
   display: grid;
   place-items: center;
 
   border: 1px solid rgba(192, 105, 43, 0.24);
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.7);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.78);
   color: var(--sxa-copper);
   cursor: pointer;
 
@@ -472,37 +474,38 @@
     transform 0.3s var(--sxa-ease);
 }
 
-.sxa-icon-btn:hover,
-.sxa-icon-btn.is-active {
+.sxa-topbar .sxa-icon-btn:hover,
+.sxa-topbar .sxa-icon-btn.is-active {
   background: linear-gradient(145deg, #fff3cf, #fbdc94);
   border-color: rgba(238, 141, 20, 0.55);
   color: var(--sxa-burnt);
 }
 
-.sxa-icon-btn:hover svg {
+.sxa-topbar .sxa-icon-btn:hover svg {
   animation: sxaBell 0.7s ease;
 }
 
-.sxa-badge {
+.sxa-topbar .sxa-badge {
   position: absolute;
-  top: -6px;
-  right: -6px;
+  top: -5px;
+  right: -5px;
+  margin: 0;
+  padding: 0 4px;
 
-  min-width: 19px;
-  height: 19px;
+  min-width: 18px;
+  height: 18px;
 
   display: grid;
   place-items: center;
 
-  padding: 0 4px;
-
   border: 2px solid #fff8ea;
-  border-radius: 20px;
+  border-radius: 999px;
   background: var(--sxa-copper-grad);
   color: #fff;
 
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 800;
+  line-height: 1;
 
   animation: sxaBadge 2.4s ease-out infinite;
 }
@@ -674,17 +677,17 @@
    PROFILE
 ========================================= */
 
-.sxa-profile-btn {
-  height: 44px;
+.sxa-topbar .sxa-profile-btn {
+  height: 40px;
 
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 
   padding: 3px 10px 3px 4px;
 
   border: 1px solid transparent;
-  border-radius: 16px;
+  border-radius: 12px;
   background: transparent;
   cursor: pointer;
 
@@ -695,30 +698,32 @@
     border-color 0.25s ease;
 }
 
-.sxa-profile-btn:hover,
-.sxa-profile-btn.is-active {
-  background: rgba(255, 255, 255, 0.7);
+.sxa-topbar .sxa-profile-btn:hover,
+.sxa-topbar .sxa-profile-btn.is-active {
+  background: rgba(255, 255, 255, 0.78);
   border-color: rgba(244, 181, 49, 0.55);
 }
 
-.sxa-avatar {
-  width: 40px;
-  height: 40px;
+.sxa-topbar .sxa-avatar {
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
 
   display: grid;
   place-items: center;
 
-  border-radius: 13px;
+  border: 0;
+  border-radius: 10px;
   background: var(--sxa-copper-grad);
   color: #ffe08a;
-  box-shadow: 0 6px 14px rgba(156, 66, 16, 0.3);
+  box-shadow: 0 4px 10px rgba(156, 66, 16, 0.26);
+  font-size: 16px;
 }
 
-.sxa-avatar-lg {
-  width: 46px;
-  height: 46px;
-  border-radius: 15px;
+.sxa-topbar .sxa-avatar-lg {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
 }
 
 .sxa-profile-info {

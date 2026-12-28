@@ -6,13 +6,11 @@ import {
   ChevronDown,
   X,
   Sun,
-  Sparkles,
   Package,
   Users,
   FileText,
   Images,
   LayoutDashboard,
-  Settings as SettingsIcon,
 } from "lucide-react";
 
 import { menuSections } from "../adminMenu";
@@ -77,8 +75,19 @@ const newManagementItems = [
   },
   {
     title: "Team Management",
-    path: "/admin/team-management",
     icon: Users,
+    children: [
+      {
+        title: "Add Team",
+        path: "/admin/team/add",
+        icon: Users,
+      },
+      {
+        title: "Manage Team",
+        path: "/admin/team/manage",
+        icon: Users,
+      },
+    ],
   },
   {
     title: "Blog Management",
@@ -94,22 +103,30 @@ const newManagementItems = [
         path: "/admin/blog/manage",
         icon: FileText,
       },
+      {
+        title: "Category",
+        path: "/admin/blog/category",
+        icon: FileText,
+      },
     ],
   },
   {
-    title: "Galaxy Management",
-    path: "/admin/galaxy-management",
+    title: "Gallery Management",
     icon: Images,
+    children: [
+      {
+        title: "Add Gallery",
+        path: "/admin/gallery/add",
+        icon: Images,
+      },
+      {
+        title: "Manage Gallery",
+        path: "/admin/gallery/manage",
+        icon: Images,
+      },
+    ],
   },
 ];
-
-/* SETTINGS MENU ITEM */
-
-const settingsItem = {
-  title: "Settings",
-  path: "/admin/settings",
-  icon: SettingsIcon,
-};
 
 /* FILTER OLD ITEMS */
 
@@ -154,31 +171,23 @@ const mainMenuItems = menuSections
       .map(normalizeMenuItem)
   );
 
-const generalItems = [
-  ...menuSections
-    .filter(
-      (section) =>
-        section.label?.toLowerCase().trim() === "general"
-    )
-    .flatMap((section) =>
-      section.items
-        .filter((item) => !isExcluded(item))
-        .map(normalizeMenuItem)
-    ),
-  settingsItem,
-];
+const generalItems = menuSections
+  .filter(
+    (section) =>
+      section.label?.toLowerCase().trim() === "general"
+  )
+  .flatMap((section) =>
+    section.items
+      .filter((item) => !isExcluded(item))
+      .map(normalizeMenuItem)
+  );
 
 /* FINAL SIDEBAR ORDER */
 
 const sidebarSections = [
- 
   {
-    label: "MANAGEMENT",
-    items: newManagementItems,
-  },
-  {
-    label: "GENERAL",
-    items: generalItems,
+    label: "MAIN",
+    items: [...newManagementItems, ...generalItems],
   },
 ].filter((section) => section.items.length > 0);
 
@@ -356,12 +365,6 @@ const Sidebar = ({
                 className="sxa-section"
                 key={section.label}
               >
-                {/* SECTION LABEL */}
-
-                <div className="sxa-section-label">
-                  <span>{section.label}</span>
-                </div>
-
                 {section.items.map((item) => {
                   const Icon = item.icon;
                   const index = order++;
@@ -491,21 +494,6 @@ const Sidebar = ({
               </div>
             ))}
           </nav>
-        </div>
-
-        {/* FOOTER */}
-
-        <div className="sxa-sidebar-footer">
-          <div className="sxa-footer-card">
-            <span className="sxa-footer-icon">
-              <Sparkles size={18} />
-            </span>
-
-            <span className="sxa-footer-text">
-              <strong>Golden Sparx</strong>
-              <small>Solar admin console</small>
-            </span>
-          </div>
         </div>
       </aside>
 

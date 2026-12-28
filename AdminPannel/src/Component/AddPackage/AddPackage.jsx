@@ -1,5 +1,6 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Sun,
   Zap,
@@ -19,6 +20,19 @@ import {
 
 import "./AddPackage.css";
 
+const API_BASE = "http://localhost:5000";
+const PACKAGE_API = `${API_BASE}/api/packages`;
+const IMAGE_EXT_REGEX =
+  /\.(jpg|jpeg|png|webp|gif|avif|bmp|tif|tiff|svg|heic|heif|ico|jfif)$/i;
+
+const getImageUrl = (img) => {
+  if (!img) return "";
+  if (img.startsWith("http://") || img.startsWith("https://") || img.startsWith("data:")) {
+    return img;
+  }
+  return `${API_BASE}${img}`;
+};
+
 const initialFormData = {
   gridType: "On-Grid",
   packageName: "",
@@ -32,14 +46,82 @@ const initialFormData = {
   modelAvailability: "",
   companyName: "",
   additionalDetails: "",
+  status: "Active",
 };
 
 const AddPackage = () => {
-  const [formData, setFormData] = useState(initialFormData);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const editIdFromQuery = searchParams.get("edit");
+  const editItemFromState = location.state?.editItem || null;
+
+  const [editingPackage, setEditingPackage] = useState(editItemFromState);
+  const [formData, setFormData] = useState(
+    editItemFromState
+      ? {
+          gridType: editItemFromState.gridType || "On-Grid",
+          packageName: editItemFromState.packageName || "",
+          capacity: editItemFromState.capacity || "",
+          subtitle: editItemFromState.subtitle || "",
+          roofArea: editItemFromState.roofArea || "",
+          centralSubsidy: editItemFromState.centralSubsidy || "",
+          stateSubsidy: editItemFromState.stateSubsidy || "",
+          grossEpc: editItemFromState.grossEpc || "",
+          netCost: editItemFromState.netCost || "",
+          modelAvailability: editItemFromState.modelAvailability || "",
+          companyName: editItemFromState.companyName || "",
+          additionalDetails: editItemFromState.additionalDetails || "",
+          status: editItemFromState.status || "Active",
+        }
+      : initialFormData
+  );
 
   const [packageImage, setPackageImage] = useState(null);
-  const [imagePreview, setImagePreview] = useState("");
+  const [imagePreview, setImagePreview] = useState(
+    editItemFromState ? getImageUrl(editItemFromState.image) : ""
+  );
+  const [removeExistingImage, setRemoveExistingImage] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    const loadPkg = (pkg) => {
+      setEditingPackage(pkg);
+      setFormData({
+        gridType: pkg.gridType || "On-Grid",
+        packageName: pkg.packageName || "",
+        capacity: pkg.capacity || "",
+        subtitle: pkg.subtitle || "",
+        roofArea: pkg.roofArea || "",
+        centralSubsidy: pkg.centralSubsidy || "",
+        stateSubsidy: pkg.stateSubsidy || "",
+        grossEpc: pkg.grossEpc || "",
+        netCost: pkg.netCost || "",
+        modelAvailability: pkg.modelAvailability || "",
+        companyName: pkg.companyName || "",
+        additionalDetails: pkg.additionalDetails || "",
+        status: pkg.status || "Active",
+      });
+      setImagePreview(getImageUrl(pkg.image));
+      setPackageImage(null);
+      setRemoveExistingImage(false);
+    };
+
+    if (editItemFromState) {
+      loadPkg(editItemFromState);
+      return;
+    }
+
+    if (editIdFromQuery) {
+      fetch(`${PACKAGE_API}/${editIdFromQuery}`)
+        .then((res) => res.json())
+        .then((result) => {
+          if (result.success && result.data) loadPkg(result.data);
+        })
+        .catch(() => {});
+    }
+  }, [editItemFromState, editIdFromQuery]);
 
   /* HANDLE INPUT CHANGES */
 
@@ -59,63 +141,102 @@ const AddPackage = () => {
 
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      alert("Please select a valid image.");
+    const valid =
+      (file.type && file.type.startsWith("image/")) ||
+      IMAGE_EXT_REGEX.test(file.name || "");
+    if (!valid) {
+      alert("Please select a valid image file.");
       e.target.value = "";
       return;
     }
 
-    if (imagePreview) {
+    if (imagePreview && imagePreview.startsWith("blob:")) {
       URL.revokeObjectURL(imagePreview);
     }
 
     setPackageImage(file);
-
-    const previewUrl = URL.createObjectURL(file);
-    setImagePreview(previewUrl);
+    setRemoveExistingImage(false);
+    setImagePreview(URL.createObjectURL(file));
   };
 
   /* REMOVE IMAGE */
 
   const removeImage = () => {
-    if (imagePreview) {
+    if (imagePreview && imagePreview.startsWith("blob:")) {
       URL.revokeObjectURL(imagePreview);
     }
 
     setPackageImage(null);
     setImagePreview("");
+    if (editingPackage?.image) setRemoveExistingImage(true);
   };
 
   /* HANDLE FORM SUBMISSION */
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const submissionData = {
-      ...formData,
-      packageImage,
-    };
+    const payload = new FormData();
+    Object.entries(formData).forEach(([key, value]) => {
+      payload.append(key, value ?? "");
+    });
 
-    console.log("Solar Package Data:", submissionData);
+    if (packageImage) {
+      payload.append("image", packageImage);
+    } else if (removeExistingImage) {
+      payload.append("removeImage", "true");
+    }
 
-    setIsSubmitted(true);
+    try {
+      setSaving(true);
+      const isEdit = Boolean(editingPackage?._id);
+      const url = isEdit ? `${PACKAGE_API}/${editingPackage._id}` : PACKAGE_API;
+      const method = isEdit ? "PUT" : "POST";
 
-    setTimeout(() => {
-      setIsSubmitted(false);
-    }, 3500);
+      const response = await fetch(url, {
+        method,
+        body: payload,
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to save package");
+      }
+
+      setIsSubmitted(true);
+      navigate("/admin/package/manage", {
+        state: {
+          toast: {
+            type: "success",
+            text: isEdit
+              ? "Package updated successfully!"
+              : "Package added successfully!",
+          },
+        },
+      });
+    } catch (error) {
+      console.error("Error saving package:", error);
+      alert(error.message || "Could not connect to backend server.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   /* RESET FORM */
 
   const handleReset = () => {
-    if (imagePreview) {
+    if (imagePreview && imagePreview.startsWith("blob:")) {
       URL.revokeObjectURL(imagePreview);
     }
 
+    setEditingPackage(null);
     setFormData(initialFormData);
     setPackageImage(null);
     setImagePreview("");
+    setRemoveExistingImage(false);
     setIsSubmitted(false);
+    if (editIdFromQuery || editItemFromState) {
+      navigate("/admin/package/add", { replace: true });
+    }
   };
 
   return (
@@ -749,9 +870,14 @@ const AddPackage = () => {
             <button
               type="submit"
               className="sxa-addpkg__submit-btn"
+              disabled={saving}
             >
               <Save size={18} />
-              Add Package
+              {saving
+                ? "Saving..."
+                : editingPackage
+                ? "Update Package"
+                : "Add Package"}
             </button>
 
           </div>
@@ -764,7 +890,7 @@ const AddPackage = () => {
         {isSubmitted && (
           <div className="sxa-addpkg__success">
             <CheckCircle2 size={19} />
-            Package details validated and submitted locally!
+            Package saved to database successfully!
           </div>
         )}
 

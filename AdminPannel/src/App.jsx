@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   BrowserRouter,
@@ -9,99 +8,99 @@ import {
 
 import MainLayout from "./Layout/MainLayout/MainLayout";
 
+import Login from "./Component/Login/Login";
 import AddPackage from "./Component/AddPackage/AddPackage";
 import ManagePackage from "./Component/ManagePackage/ManagePackage";
-import Teammanagement from "./Component/Teammanagement/Teammanagement";
+import AddTeam from "./Component/Teammanagement/AddTeam";
+import ManageTeam from "./Component/Teammanagement/ManageTeam";
 import Addblog from "./Component/Addblog/Addblog";
-import Gallarymanagement from "./Component/Gallarymanagement/Gallarymanagement";
 import ManageBlog from "./Component/ManageBlog/ManageBlog";
+import BlogCategory from "./Component/Addblog/BlogCategory";
+import AddGallery from "./Component/Gallarymanagement/AddGallery";
+import ManageGallery from "./Component/Gallarymanagement/ManageGallery";
 import Settings from "./Component/Settings/Settings";
 import Profile from "./Component/Profile/Profile";
 import Dashboard from "./Component/Dashboard/Dashboard";
+
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem("sxa_token");
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+};
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Login */}
+        <Route path="/login" element={<Login />} />
 
         {/* Redirect homepage */}
         <Route
           path="/"
-          element={<Navigate to="/admin/dashboard" replace />}
+          element={
+            <Navigate
+              to={
+                localStorage.getItem("sxa_token")
+                  ? "/admin/dashboard"
+                  : "/login"
+              }
+              replace
+            />
+          }
         />
 
-        {/* Admin Layout */}
-        <Route path="/admin" element={<MainLayout />}>
-
+        {/* Protected Admin Layout */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <MainLayout />
+            </ProtectedRoute>
+          }
+        >
           {/* Default route */}
-          <Route
-            index
-            element={<Navigate to="dashboard" replace />}
-          />
+          <Route index element={<Navigate to="dashboard" replace />} />
 
           {/* Dashboard */}
-          <Route
-            path="dashboard"
-            element={<Dashboard />}
-          />
+          <Route path="dashboard" element={<Dashboard />} />
 
           {/* Package Management */}
-          <Route
-            path="package/add"
-            element={<AddPackage />}
-          />
-
-          <Route
-            path="package/manage"
-            element={<ManagePackage />}
-          />
-
-          {/* Product Management */}
-         
+          <Route path="package/add" element={<AddPackage />} />
+          <Route path="package/manage" element={<ManagePackage />} />
 
           {/* Team Management */}
+          <Route path="team/add" element={<AddTeam />} />
+          <Route path="team/manage" element={<ManageTeam />} />
           <Route
             path="team-management"
-            element={<Teammanagement />}
+            element={<Navigate to="/admin/team/manage" replace />}
           />
 
           {/* Blog Management */}
-          <Route
-            path="blog/add"
-            element={<Addblog />}
-          />
-
-          <Route
-            path="blog/manage"
-            element={<ManageBlog />}
-          />
+          <Route path="blog/add" element={<Addblog />} />
+          <Route path="blog/manage" element={<ManageBlog />} />
+          <Route path="blog/category" element={<BlogCategory />} />
 
           {/* Gallery Management */}
+          <Route path="gallery/add" element={<AddGallery />} />
+          <Route path="gallery/manage" element={<ManageGallery />} />
           <Route
             path="galaxy-management"
-            element={<Gallarymanagement />}
+            element={<Navigate to="/admin/gallery/manage" replace />}
           />
 
           {/* Profile */}
-          <Route
-            path="profile"
-            element={<Profile />}
-          />
+          <Route path="profile" element={<Profile />} />
 
           {/* Settings */}
-          <Route
-            path="settings"
-            element={<Settings />}
-          />
-
+          <Route path="settings" element={<Settings />} />
         </Route>
 
         {/* Redirect unknown routes */}
-        <Route
-          path="*"
-          element={<Navigate to="/admin/package/add" replace />}
-        />
-
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
   );

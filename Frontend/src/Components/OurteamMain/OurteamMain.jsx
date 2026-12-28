@@ -1,31 +1,109 @@
-import React, { useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./OurteamMain.css";
 
-/* Replace the `img` values with your own photos (import or URL) */
-const TEAM = [
-  { name: "John Doe", role: "Solar Engineer", img: "https://randomuser.me/api/portraits/men/32.jpg", link: "#" },
-  { name: "Arita Benson", role: "Solar Engineer", img: "https://randomuser.me/api/portraits/women/44.jpg", link: "#" },
-  { name: "W. S. Gilbert", role: "Solar Engineer", img: "https://randomuser.me/api/portraits/men/75.jpg", link: "#" },
-  { name: "Alpa Silva", role: "Solar Engineer", img: "https://randomuser.me/api/portraits/women/68.jpg", link: "#" },
-  { name: "Alice Thompson", role: "Solar Engineer", img: "https://randomuser.me/api/portraits/women/65.jpg", link: "#" },
-  { name: "Brian Walker", role: "Solar Engineer", img: "https://randomuser.me/api/portraits/men/46.jpg", link: "#" },
-  { name: "Lily Bennett", role: "Solar Engineer", img: "https://randomuser.me/api/portraits/women/26.jpg", link: "#" },
-  { name: "Jackson Cooper", role: "Solar Engineer", img: "https://randomuser.me/api/portraits/men/52.jpg", link: "#" },
-];
+const API_BASE = "http://localhost:5000";
+const TEAM_API = `${API_BASE}/api/team`;
+
+const getImageUrl = (image) => {
+  if (!image) return "";
+  if (
+    image.startsWith("http://") ||
+    image.startsWith("https://") ||
+    image.startsWith("data:")
+  ) {
+    return image;
+  }
+  return `${API_BASE}${image}`;
+};
+
+const getInitials = (name = "") =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || "")
+    .join("") || "SX";
+
+const MailIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.1"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="M3.5 7l8.5 6 8.5-6" />
+  </svg>
+);
+
+const PhoneIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.1"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+  </svg>
+);
 
 const LinkIcon = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-       strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg
+    viewBox="0 0 24 24"
+    width="17"
+    height="17"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
     <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.7 1.7" />
     <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.7-1.7" />
   </svg>
 );
 
 const OurteamMain = () => {
+  const [team, setTeam] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const gridRef = useRef(null);
 
-  /* Smooth scroll reveal */
+  const fetchTeam = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const res = await fetch(`${TEAM_API}?published=true`);
+      const result = await res.json();
+      if (!res.ok) {
+        throw new Error(result.message || "Unable to load team members");
+      }
+      setTeam(Array.isArray(result.data) ? result.data : []);
+    } catch (err) {
+      setError(err.message || "Failed to connect to the server.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
+    fetchTeam();
+  }, [fetchTeam]);
+
+  /* Smooth scroll reveal whenever team list updates */
+  useEffect(() => {
+    if (!gridRef.current || team.length === 0) return;
     const cards = gridRef.current.querySelectorAll(".ot-card");
     const io = new IntersectionObserver(
       (entries) => {
@@ -36,13 +114,13 @@ const OurteamMain = () => {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
     );
     cards.forEach((c) => io.observe(c));
     return () => io.disconnect();
-  }, []);
+  }, [team]);
 
-  /* Soft cursor-follow tilt/glow */
+  /* Soft cursor-follow glow */
   const handleMove = (e) => {
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
@@ -52,29 +130,103 @@ const OurteamMain = () => {
 
   return (
     <section className="ot-section">
-      <div className="ot-grid" ref={gridRef}>
-        {TEAM.map((m, i) => (
-          <article
-            key={m.name}
-            className="ot-card"
-            style={{ "--delay": `${(i % 4) * 110 + Math.floor(i / 4) * 80}ms` }}
-            onMouseMove={handleMove}
-          >
-            <img className="ot-img" src={m.img} alt={m.name} loading="lazy" />
-            <div className="ot-shine" />
-
-            <div className="ot-info">
-              <div className="ot-text">
-                <h3 className="ot-name">{m.name}</h3>
-                <p className="ot-role">{m.role}</p>
-              </div>
-              <a className="ot-link" href={m.link} aria-label={`${m.name} profile`}>
-                <LinkIcon />
-              </a>
-            </div>
-          </article>
-        ))}
+      <div className="ot-header">
+        <span className="ot-eyebrow">OUR EXPERTS</span>
+        <h2>Meet The Solarex Team</h2>
+        <p>
+          Dedicated solar engineers, project managers, and advisors powering
+          clean energy across homes and businesses.
+        </p>
       </div>
+
+      {loading ? (
+        <div className="ot-grid">
+          {[1, 2, 3, 4].map((n) => (
+            <div key={n} className="ot-skeleton-card" />
+          ))}
+        </div>
+      ) : error ? (
+        <div className="ot-state-box">
+          <h3>Could not load team members</h3>
+          <p>{error}</p>
+          <button type="button" className="ot-retry-btn" onClick={fetchTeam}>
+            Try Again
+          </button>
+        </div>
+      ) : team.length === 0 ? (
+        <div className="ot-state-box">
+          <h3>Our team directory is being updated</h3>
+          <p>Please check back shortly to meet our solar specialists.</p>
+        </div>
+      ) : (
+        <div className="ot-grid" ref={gridRef}>
+          {team.map((m, i) => {
+            const imgSrc = getImageUrl(m.image);
+            return (
+              <article
+                key={m._id || m.email || m.name}
+                className="ot-card"
+                style={{
+                  "--delay": `${(i % 4) * 90 + Math.floor(i / 4) * 70}ms`,
+                }}
+                onMouseMove={handleMove}
+              >
+                {imgSrc ? (
+                  <img
+                    className="ot-img"
+                    src={imgSrc}
+                    alt={m.name}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="ot-img-fallback" aria-hidden="true">
+                    <span>{getInitials(m.name)}</span>
+                  </div>
+                )}
+
+                <div className="ot-shade" />
+                <div className="ot-shine" />
+
+                <div className="ot-quick-contacts">
+                  {m.phone && (
+                    <a
+                      href={`tel:${m.phone}`}
+                      title={`Call ${m.name}`}
+                      aria-label={`Call ${m.name}`}
+                    >
+                      <PhoneIcon />
+                    </a>
+                  )}
+                  {m.email && (
+                    <a
+                      href={`mailto:${m.email}`}
+                      title={`Email ${m.name}`}
+                      aria-label={`Email ${m.name}`}
+                    >
+                      <MailIcon />
+                    </a>
+                  )}
+                </div>
+
+                <div className="ot-info">
+                  <div className="ot-text">
+                    <h3 className="ot-name">{m.name}</h3>
+                    <p className="ot-role">{m.designation}</p>
+                  </div>
+                  <a
+                    className="ot-link"
+                    href={m.email ? `mailto:${m.email}` : "#"}
+                    aria-label={`Contact ${m.name}`}
+                    title={m.email || m.name}
+                  >
+                    <LinkIcon />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 };
