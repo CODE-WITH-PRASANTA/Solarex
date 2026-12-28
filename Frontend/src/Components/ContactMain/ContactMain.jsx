@@ -2,17 +2,28 @@
 import React, { useEffect, useRef, useState } from 'react'
 import './ContactMain.css'
 
-/* Business details */
+/* =========================================================
+   SOLAREX BUSINESS DETAILS
+========================================================= */
+
 const PHONE_DISPLAY = '+918456904181'
 const PHONE_LINK = 'tel:+918456904181'
 const EMAIL = 'solarexgoldensparxenergy@gmail.com'
-const ADDRESS_LINES = 'Lic office lane,Rathagada, Dhenkanal, Odisha – 759001, India'
-const MAP_QUERY = 'Lic office lane,Rathagada, Dhenkanal, Odisha'
 
-const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&t=&z=15&ie=UTF8&iwloc=&output=embed`
-const MAP_OPEN_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`
+const ADDRESS_LINES =
+  'Lic office lane, Rathagada, Dhenkanal, Odisha – 759001, India'
 
-// Add your backend URL here to receive real form submissions.
+/* =========================================================
+   OFFICIAL SOLAREX GOOGLE MAPS LOCATION
+========================================================= */
+
+const MAP_EMBED_URL =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d466.67495839211426!2d85.59137910509173!3d20.653312892857677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a18e12d375baa2d%3A0xbad93bb3f48c03bc!2sSolarex!5e0!3m2!1sen!2sin!4v1797321602554!5m2!1sen!2sin'
+
+const MAP_OPEN_URL =
+  'https://maps.app.goo.gl/hwFXU1MWZRUxZEZTA'
+
+/* Add your backend URL here to receive real form submissions. */
 const CONTACT_ENDPOINT = ''
 
 const SUBJECTS = [
@@ -34,7 +45,10 @@ const INITIAL_VALUES = {
   message: '',
 }
 
-/* Validation */
+/* =========================================================
+   VALIDATION
+========================================================= */
+
 const validateField = (name, value) => {
   const v = value.trim()
 
@@ -76,7 +90,10 @@ const validateAll = (values) =>
     return err ? { ...acc, [key]: err } : acc
   }, {})
 
-/* Icons */
+/* =========================================================
+   SVG ICONS
+========================================================= */
+
 const Icon = ({ name }) => {
   const props = {
     viewBox: '0 0 24 24',
@@ -179,7 +196,10 @@ const Icon = ({ name }) => {
   }
 }
 
-/* Premium golden-orange decorative leaf */
+/* =========================================================
+   DECORATIVE LEAF
+========================================================= */
+
 const Leaf = ({ className }) => (
   <svg
     className={className}
@@ -227,7 +247,10 @@ const Leaf = ({ className }) => (
   </svg>
 )
 
-/* Main component */
+/* =========================================================
+   MAIN CONTACT COMPONENT
+========================================================= */
+
 const ContactMain = () => {
   const sectionRef = useRef(null)
 
@@ -235,6 +258,8 @@ const ContactMain = () => {
   const [values, setValues] = useState(INITIAL_VALUES)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
+
+  /* Scroll reveal animation */
 
   useEffect(() => {
     const node = sectionRef.current
@@ -260,6 +285,8 @@ const ContactMain = () => {
     return () => observer.disconnect()
   }, [])
 
+  /* Form change */
+
   const handleChange = (e) => {
     const { name } = e.target
     let { value } = e.target
@@ -283,12 +310,16 @@ const ContactMain = () => {
     }
   }
 
+  /* Field validation */
+
   const handleBlur = (e) => {
     const { name, value } = e.target
     const err = validateField(name, value)
 
     setErrors((prev) => ({ ...prev, [name]: err }))
   }
+
+  /* Form submission */
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -334,6 +365,8 @@ const ContactMain = () => {
     `ContactMain-control-wrap ${
       errors[name] ? 'ContactMain-control-wrap-error' : ''
     }`
+
+  /* Contact information */
 
   const contacts = [
     {
@@ -409,7 +442,8 @@ const ContactMain = () => {
       <div className="ContactMain-container">
         <div className="ContactMain-top">
 
-          {/* Contact information */}
+          {/* Contact Information */}
+
           <div className="ContactMain-info">
             <span className="ContactMain-eyebrow">
               GET IN TOUCH
@@ -424,8 +458,8 @@ const ContactMain = () => {
 
             <p className="ContactMain-text">
               We’re here to help you with solar solutions, project
-              consultations, quotes, and support. Reach out to Famous
-              Power through any of the following channels.
+              consultations, quotes, and support. Reach out to Solarex
+              through any of the following channels.
             </p>
 
             <ul className="ContactMain-info-list">
@@ -453,7 +487,8 @@ const ContactMain = () => {
             </ul>
           </div>
 
-          {/* Contact form */}
+          {/* Contact Form */}
+
           <div className="ContactMain-card">
             <div className="ContactMain-card-head">
               <span className="ContactMain-card-icon">
@@ -480,7 +515,9 @@ const ContactMain = () => {
               onSubmit={handleSubmit}
               noValidate
             >
+
               {/* Name */}
+
               <div className="ContactMain-field">
                 <label
                   className="ContactMain-label"
@@ -516,6 +553,7 @@ const ContactMain = () => {
               </div>
 
               {/* Phone */}
+
               <div className="ContactMain-field">
                 <label
                   className="ContactMain-label"
@@ -552,6 +590,7 @@ const ContactMain = () => {
               </div>
 
               {/* Email */}
+
               <div className="ContactMain-field">
                 <label
                   className="ContactMain-label"
@@ -587,6 +626,7 @@ const ContactMain = () => {
               </div>
 
               {/* Subject */}
+
               <div className="ContactMain-field">
                 <label
                   className="ContactMain-label"
@@ -627,6 +667,7 @@ const ContactMain = () => {
               </div>
 
               {/* Message */}
+
               <div className="ContactMain-field ContactMain-field-full">
                 <label
                   className="ContactMain-label"
@@ -671,6 +712,7 @@ const ContactMain = () => {
               </div>
 
               {/* Submit */}
+
               <div className="ContactMain-field-full ContactMain-submit-row">
                 <button
                   type="submit"
@@ -719,16 +761,22 @@ const ContactMain = () => {
           </div>
         </div>
 
-        {/* Map section */}
+        {/* =================================================
+            GOOGLE MAPS - ONLY OFFICIAL SOLAREX LOCATION
+        ================================================= */}
+
         <div className="ContactMain-map">
           <div className="ContactMain-map-frame">
             <iframe
               className="ContactMain-map-iframe"
-              title="Solarex office location – Sahid Nagar, Bhubaneswar"
+              title="Solarex official Google Maps location"
               src={MAP_EMBED_URL}
-              loading="lazy"
+              width="100%"
+              height="450"
+              style={{ border: 0 }}
               allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
 
             <span className="ContactMain-map-chip">
@@ -736,7 +784,7 @@ const ContactMain = () => {
                 className="ContactMain-map-chip-dot"
                 aria-hidden="true"
               />
-              Solarex · Sahid Nagar
+              Solarex · Official Location
             </span>
           </div>
 
@@ -746,12 +794,13 @@ const ContactMain = () => {
             </span>
 
             <h3 className="ContactMain-map-title">
-              Find Us on Map
+              Find Solarex
             </h3>
 
             <p className="ContactMain-map-text">
-              Visit our office for a free consultation and explore
-              the best solar solutions for your needs.
+              Visit Solarex at our official location for a free
+              consultation and explore the best solar solutions
+              for your home or business.
             </p>
 
             <a
@@ -761,6 +810,7 @@ const ContactMain = () => {
               rel="noopener noreferrer"
             >
               <Icon name="map" />
+
               View on Google Maps
 
               <span className="ContactMain-map-button-arrow">

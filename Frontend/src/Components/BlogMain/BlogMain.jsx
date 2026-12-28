@@ -9,11 +9,11 @@ import "./BlogMain.css";
 const blogData = [
   {
     id: 1,
-    title: "Rooftop Solar Installation in Bhubaneswar – A Greener Future",
+    title: "Rooftop Solar Installation in Dhenkanal,Odisha – A Greener Future",
     date: "15 Nov 2026",
     category: "Solar Projects",
     description:
-      "As the world moves towards clean and sustainable energy, rooftop solar installation is becoming a popular choice in Bhubaneswar.",
+      "As the world moves towards clean and sustainable energy, rooftop solar installation is becoming a popular choice in Dhenkanal,Odisha .",
     image:
       Blogmg1,
     readTime: "5 min read",

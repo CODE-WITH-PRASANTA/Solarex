@@ -1,19 +1,24 @@
+
 import React, { useState, useEffect } from "react";
 import {
   FaPhoneAlt,
   FaEnvelope,
   FaFacebookF,
   FaInstagram,
-  FaLinkedinIn,
-  FaYoutube,
 } from "react-icons/fa";
 
 import "./Topbar.css";
 
-/* Scroll thresholds (hysteresis prevents flicker at the edge):
-   hide after scrolling past HIDE_AT, show again only near the very top. */
+/* =========================================================
+   Scroll thresholds (hysteresis prevents flicker at the edge)
+========================================================= */
+
 const TOPBAR_HIDE_AT = 80;
 const TOPBAR_SHOW_AT = 10;
+
+/* =========================================================
+   Contact Details
+========================================================= */
 
 const TopbarContacts = [
   {
@@ -32,12 +37,26 @@ const TopbarContacts = [
   },
 ];
 
+/* =========================================================
+   Social Media Links - SOLAREX
+========================================================= */
+
 const TopbarSocials = [
-  { name: "Facebook", href: "https://facebook.com", icon: <FaFacebookF /> },
-  { name: "Instagram", href: "https://instagram.com", icon: <FaInstagram /> },
-  { name: "LinkedIn", href: "https://linkedin.com", icon: <FaLinkedinIn /> },
-  { name: "YouTube", href: "https://youtube.com", icon: <FaYoutube /> },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/soalrexgreenenergy",
+    icon: <FaFacebookF />,
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/solarex_goldensparx?cnvx=czg4ZjhhcHEyb2U=",
+    icon: <FaInstagram />,
+  },
 ];
+
+/* =========================================================
+   TOPBAR COMPONENT
+========================================================= */
 
 const Topbar = () => {
   const [TopbarHidden, setTopbarHidden] = useState(false);
@@ -54,9 +73,13 @@ const Topbar = () => {
     };
 
     handleTopbarScroll();
-    window.addEventListener("scroll", handleTopbarScroll, { passive: true });
 
-    return () => window.removeEventListener("scroll", handleTopbarScroll);
+    window.addEventListener("scroll", handleTopbarScroll, {
+      passive: true,
+    });
+
+    return () =>
+      window.removeEventListener("scroll", handleTopbarScroll);
   }, []);
 
   return (
@@ -66,7 +89,9 @@ const Topbar = () => {
     >
       <div className="Topbar__wrapper">
         <div className="Topbar__container">
-          {/* Left: contact details */}
+
+          {/* Left: Contact Details */}
+
           <ul className="Topbar__contacts">
             {TopbarContacts.map((item) => (
               <li
@@ -78,18 +103,30 @@ const Topbar = () => {
                   className="Topbar__contact-link"
                   aria-label={`${item.label}: ${item.text}`}
                 >
-                  <span className="Topbar__contact-icon">{item.icon}</span>
-                  <span className="Topbar__contact-text">{item.text}</span>
+                  <span className="Topbar__contact-icon">
+                    {item.icon}
+                  </span>
+
+                  <span className="Topbar__contact-text">
+                    {item.text}
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
 
-          {/* Right: socials */}
+          {/* Right: Social Media */}
+
           <div className="Topbar__actions">
-            <ul className="Topbar__socials" aria-label="Social media">
+            <ul
+              className="Topbar__socials"
+              aria-label="Social media"
+            >
               {TopbarSocials.map((social) => (
-                <li key={social.name} className="Topbar__social">
+                <li
+                  key={social.name}
+                  className="Topbar__social"
+                >
                   <a
                     href={social.href}
                     className="Topbar__social-link"
@@ -104,6 +141,7 @@ const Topbar = () => {
               ))}
             </ul>
           </div>
+
         </div>
       </div>
     </div>
