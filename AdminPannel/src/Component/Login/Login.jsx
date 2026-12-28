@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 import "./Login.css";
 
-const LOGIN_API = "http://localhost:5000/api/auth/login";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const LOGIN_API = `${API_BASE}/api/auth/login`;
 
 const Login = () => {
   const navigate = useNavigate();

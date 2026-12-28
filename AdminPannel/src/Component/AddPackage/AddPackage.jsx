@@ -20,7 +20,7 @@ import {
 
 import "./AddPackage.css";
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 const PACKAGE_API = `${API_BASE}/api/packages`;
 const IMAGE_EXT_REGEX =
   /\.(jpg|jpeg|png|webp|gif|avif|bmp|tif|tiff|svg|heic|heif|ico|jfif)$/i;

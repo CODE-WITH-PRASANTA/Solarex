@@ -12,7 +12,6 @@ import {
   FaBars,
   FaTimes,
   FaChevronDown,
-  FaShoppingCart,
 } from "react-icons/fa";
 
 import Solarex from "../../assets/Solarex.png";
@@ -59,21 +58,6 @@ const NavbarDropdowns = [
       },
     ],
   },
-  {
-    id: "blog",
-    title: "Blog",
-    activePath: "/blog",
-    items: [
-      {
-        title: "Blog",
-        path: "/blog",
-      },
-      {
-        title: "Blog Details",
-        path: "/blog-details",
-      },
-    ],
-  },
 ];
 
 const NavbarLinksBefore = [
@@ -83,6 +67,7 @@ const NavbarLinksBefore = [
 ];
 
 const NavbarLinksAfter = [
+  { title: "Blog", path: "/blog" },
   { title: "Gallery", path: "/gallery" },
   { title: "Our Team", path: "/our-team" },
   { title: "FAQ", path: "/faq" },
@@ -535,36 +520,6 @@ const Navbar = () => {
         {/* RIGHT SIDE */}
 
         <div className="Navbar__right">
-
-          {/* SHOPPING CART */}
-
-          <button
-            type="button"
-            className="Navbar__cart"
-            onClick={handleNavbarCartClick}
-            aria-label={`Shopping cart, ${NavbarCartCount} items`}
-            title="Shopping Cart"
-          >
-            <FaShoppingCart className="Navbar__cart-icon" />
-
-            <span className="Navbar__cart-text">
-              Cart
-            </span>
-
-            <span
-              className={`Navbar__cart-count ${
-                NavbarCartCount > 0
-                  ? "Navbar__cart-count--active"
-                  : ""
-              }`}
-              aria-live="polite"
-            >
-              {NavbarCartCount > 99
-                ? "99+"
-                : NavbarCartCount}
-            </span>
-          </button>
-
           {/* HAMBURGER */}
 
           <button

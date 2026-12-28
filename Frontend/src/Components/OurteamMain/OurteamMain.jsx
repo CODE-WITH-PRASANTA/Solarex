@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./OurteamMain.css";
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 const TEAM_API = `${API_BASE}/api/team`;
 
 const getImageUrl = (image) => {
@@ -167,45 +167,43 @@ const OurteamMain = () => {
                 key={m._id || m.email || m.name}
                 className="ot-card"
                 style={{
-                  "--delay": `${(i % 4) * 90 + Math.floor(i / 4) * 70}ms`,
+                  "--delay": `${(i % 4) * 80 + Math.floor(i / 4) * 60}ms`,
                 }}
-                onMouseMove={handleMove}
               >
-                {imgSrc ? (
-                  <img
-                    className="ot-img"
-                    src={imgSrc}
-                    alt={m.name}
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="ot-img-fallback" aria-hidden="true">
-                    <span>{getInitials(m.name)}</span>
+                <div className="ot-media">
+                  {imgSrc ? (
+                    <img
+                      className="ot-img"
+                      src={imgSrc}
+                      alt={m.name}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="ot-img-fallback" aria-hidden="true">
+                      <span>{getInitials(m.name)}</span>
+                    </div>
+                  )}
+
+                  <div className="ot-quick-contacts">
+                    {m.phone && (
+                      <a
+                        href={`tel:${m.phone}`}
+                        title={`Call ${m.name}`}
+                        aria-label={`Call ${m.name}`}
+                      >
+                        <PhoneIcon />
+                      </a>
+                    )}
+                    {m.email && (
+                      <a
+                        href={`mailto:${m.email}`}
+                        title={`Email ${m.name}`}
+                        aria-label={`Email ${m.name}`}
+                      >
+                        <MailIcon />
+                      </a>
+                    )}
                   </div>
-                )}
-
-                <div className="ot-shade" />
-                <div className="ot-shine" />
-
-                <div className="ot-quick-contacts">
-                  {m.phone && (
-                    <a
-                      href={`tel:${m.phone}`}
-                      title={`Call ${m.name}`}
-                      aria-label={`Call ${m.name}`}
-                    >
-                      <PhoneIcon />
-                    </a>
-                  )}
-                  {m.email && (
-                    <a
-                      href={`mailto:${m.email}`}
-                      title={`Email ${m.name}`}
-                      aria-label={`Email ${m.name}`}
-                    >
-                      <MailIcon />
-                    </a>
-                  )}
                 </div>
 
                 <div className="ot-info">

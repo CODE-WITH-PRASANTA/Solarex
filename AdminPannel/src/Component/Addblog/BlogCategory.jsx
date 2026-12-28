@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 import "./BlogAdmin.css";
 
-const API_URL = "http://localhost:5000/api/categories";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const API_URL = `${API_BASE}/api/categories`;
 
 const emptyForm = {
   name: "",

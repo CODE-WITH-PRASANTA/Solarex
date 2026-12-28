@@ -46,34 +46,66 @@ const CITIES = [
   { value: 'Other City', yield: 120 },
 ]
 
+// Official PM Surya Ghar: Muft Bijli Yojana (MNRE, Govt. of India) residential benchmark
 const COST_PER_KW_LOW = 50000
 const COST_PER_KW_HIGH = 60000
-const CO2_KG_PER_UNIT = 0.9
+const ROOF_AREA_PER_KW = 100 // sq.ft per kW (MNRE standard guideline)
+const CO2_KG_PER_UNIT = 0.82 // CEA India grid emission factor (kg CO2 / kWh)
 const MIN_BILL = 300
 const MAX_BILL = 1000000
 
 const roundTo = (n, step) => Math.round(n / step) * step
 
+// Govt. of India PM Surya Ghar central subsidy rules (Residential only)
+const getGovtSubsidy = (property, sizeKw) => {
+  if (property !== 'residential') return 0
+  if (sizeKw <= 1) return 30000
+  if (sizeKw <= 2) return Math.round(sizeKw * 30000)
+  // Capped at ₹78,000 for 3 kW and above
+  return Math.min(78000, Math.round(60000 + (sizeKw - 2) * 18000))
+}
+
 const calculateSolar = ({ property, bill, persons, city }) => {
-  const type = PROPERTY_TYPES.find((p) => p.value === property)
-  const household = PERSONS.find((p) => p.value === persons)
-  const place = CITIES.find((c) => c.value === city)
+  const type = PROPERTY_TYPES.find((p) => p.value === property) || PROPERTY_TYPES[0]
+  const household = PERSONS.find((p) => p.value === persons) || PERSONS[2]
+  const place = CITIES.find((c) => c.value === city) || CITIES[0]
 
   const monthlyUnits = bill / type.rate
   const sizeFromBill = monthlyUnits / place.yield
-  const sizeFromHome = household.mid * 0.5
-  const size = Math.max(1, Math.ceil(Math.max(sizeFromBill, sizeFromHome) * 2) / 2)
+  const sizeFromHome = property === 'residential' ? household.mid * 0.45 : 0
+  // Standard MNRE integer/half-kW recommendation
+  const size = Math.max(1, Math.min(50, Math.ceil(Math.max(sizeFromBill, sizeFromHome) * 2) / 2))
 
   const costLow = roundTo(size * COST_PER_KW_LOW, 1000)
   const costHigh = roundTo(size * COST_PER_KW_HIGH, 1000)
+  const avgGrossCost = (costLow + costHigh) / 2
 
-  const monthlyGeneration = size * place.yield
+  const subsidy = getGovtSubsidy(property, size)
+  const netCostLow = Math.max(0, costLow - subsidy)
+  const netCostHigh = Math.max(0, costHigh - subsidy)
+  const avgNetCost = Math.max(0, avgGrossCost - subsidy)
+
+  const roofArea = Math.round(size * ROOF_AREA_PER_KW)
+  const monthlyGeneration = Math.round(size * place.yield)
   const monthlySavings = roundTo(Math.min(monthlyGeneration * type.rate, bill * 0.95), 50)
   const annualSavings = monthlySavings * 12
   const co2Tons = (monthlyGeneration * 12 * CO2_KG_PER_UNIT) / 1000
-  const paybackYears = ((costLow + costHigh) / 2) / annualSavings
+  const paybackYears = annualSavings > 0 ? avgNetCost / annualSavings : 0
 
-  return { size, costLow, costHigh, monthlySavings, co2Tons, paybackYears, annualSavings }
+  return {
+    size,
+    costLow,
+    costHigh,
+    subsidy,
+    netCostLow,
+    netCostHigh,
+    roofArea,
+    monthlyGeneration,
+    monthlySavings,
+    co2Tons,
+    paybackYears,
+    annualSavings,
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -348,7 +380,7 @@ const HomeCalculator = () => {
   const estimates = [
     {
       icon: 'panel',
-      label: 'Recommended System Size',
+      label: `Recommended Size (${result.roofArea} sq.ft roof)`,
       value: (
         <>
           <AnimatedNumber value={result.size} decimals={Number.isInteger(result.size) ? 0 : 1} /> kW
@@ -357,16 +389,27 @@ const HomeCalculator = () => {
     },
     {
       icon: 'coins',
-      label: 'Estimated System Cost',
+      label: result.subsidy > 0 ? 'Gross Cost / PM Surya Ghar Subsidy' : 'Estimated System Cost',
       value: (
         <>
-          ₹<AnimatedNumber value={result.costLow} /> – ₹<AnimatedNumber value={result.costHigh} />
+          {result.subsidy > 0 ? (
+            <>
+              ₹<AnimatedNumber value={result.netCostLow} /> – ₹<AnimatedNumber value={result.netCostHigh} />
+              <span style={{ display: 'block', fontSize: 11.5, color: '#15803d', fontWeight: 700, marginTop: 2 }}>
+                After ₹<AnimatedNumber value={result.subsidy} /> Govt. Subsidy
+              </span>
+            </>
+          ) : (
+            <>
+              ₹<AnimatedNumber value={result.costLow} /> – ₹<AnimatedNumber value={result.costHigh} />
+            </>
+          )}
         </>
       ),
     },
     {
       icon: 'bars',
-      label: 'Monthly Savings (Approx.)',
+      label: `Monthly Savings (≈ ${result.monthlyGeneration} units/mo)`,
       value: (
         <>
           ₹<AnimatedNumber value={result.monthlySavings} />
@@ -375,7 +418,7 @@ const HomeCalculator = () => {
     },
     {
       icon: 'leaf',
-      label: 'Annual CO₂ Reduction',
+      label: 'Annual CO₂ Reduction (CEA 0.82 kg/unit)',
       value: (
         <>
           ≈ <AnimatedNumber value={result.co2Tons} decimals={1} /> Tons

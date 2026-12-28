@@ -11,6 +11,8 @@ import {
   FileText,
   Images,
   LayoutDashboard,
+  MessageSquareQuote,
+  Mail,
 } from "lucide-react";
 
 import { menuSections } from "../adminMenu";
@@ -125,6 +127,16 @@ const newManagementItems = [
         icon: Images,
       },
     ],
+  },
+  {
+    title: "Testimonials",
+    path: "/admin/testimonials",
+    icon: MessageSquareQuote,
+  },
+  {
+    title: "Enquiries",
+    path: "/admin/enquiries",
+    icon: Mail,
   },
 ];
 

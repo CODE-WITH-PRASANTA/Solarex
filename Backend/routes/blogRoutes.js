@@ -5,6 +5,7 @@ import {
   createBlog,
   getBlogs,
   getBlogById,
+  getBlogBySlug,
   updateBlog,
   toggleBlogStatus,
   deleteBlog,
@@ -62,6 +63,7 @@ const handleUpload = (req, res, next) => {
 
 router.post("/", handleUpload, createBlog);
 router.get("/", getBlogs);
+router.get("/slug/:slug", getBlogBySlug);
 router.get("/:id", getBlogById);
 router.put("/:id", handleUpload, updateBlog);
 router.patch("/:id/status", toggleBlogStatus);

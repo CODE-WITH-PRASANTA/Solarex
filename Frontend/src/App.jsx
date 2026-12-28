@@ -6,7 +6,7 @@ import {
   useLocation
 } from 'react-router-dom'
 
-import Loader from './Components/Loader/Loader'
+import EnquiryPopup from './Components/EnquiryPopup/EnquiryPopup'
 import Navbar from './Components/Navbar/Navbar'
 import Home from './Pages/Home/Home'
 import Footer from './Components/Footer/Footer'
@@ -52,8 +52,8 @@ const App = () => {
   return (
     <BrowserRouter>
 
-      {/* Loader: first open + every reload */}
-      <Loader />
+      {/* Enquiry popup on open */}
+      <EnquiryPopup />
 
       <ScrollToTop />
 
@@ -92,6 +92,7 @@ const App = () => {
 
             <Route path="/team-details" element={<TeamDetails />} />
              <Route path="/blog" element={<Blog/>} />
+             <Route path="/blog/:slug" element={<Blogdetails/>} />
              <Route path="/blog-details" element={<Blogdetails/>} />
 
 

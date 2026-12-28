@@ -5,7 +5,7 @@ import Breadcrumb from '../../Components/Breadcrumb/Breadcrumb'
 const Blog = () => {
   return (
     <div>
-      <Breadcrumb tiutle="Blog" />
+      <Breadcrumb title="Blog" />
         <BlogMain/>
         
     </div>

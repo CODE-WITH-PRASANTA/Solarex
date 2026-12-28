@@ -1,344 +1,325 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import "./HomeGallery.css";
 
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import './HomeGallery.css'
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const GALLERY_API = `${API_BASE}/api/gallery?published=true`;
 
-// Gallery images
-import img1 from '../../assets/homegallery-1.png'
-import img2 from '../../assets/homegallery-2.png'
-import img3 from '../../assets/homegallery-3.png'
-import img4 from '../../assets/homegallery-4.png'
-import img5 from '../../assets/homegallery-5.png'
+const SIZES = ["large", "normal", "normal", "wide", "wide"];
 
-const projects = [
-  {
-    id: 1,
-    image: img1,
-    title: 'Residential Rooftop Solar',
-    place: 'Home installation',
-    size: 'large',
-  },
-  {
-    id: 2,
-    image: img2,
-    title: 'Commercial Rooftop Plant',
-    place: 'Business installation',
-    size: 'small',
-  },
-  {
-    id: 3,
-    image: img3,
-    title: 'Solar Carport & EV Charging',
-    place: 'EV charging solution',
-    size: 'small',
-  },
-  {
-    id: 4,
-    image: img4,
-    title: 'Ground-Mounted Solar Farm',
-    place: 'Industrial installation',
-    size: 'small',
-  },
-  {
-    id: 5,
-    image: img5,
-    title: 'Battery Storage & Inverter',
-    place: 'Energy storage',
-    size: 'small',
-  },
-]
-
-const Icon = ({ name }) => {
-  const c = {
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 2,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    'aria-hidden': true,
+const getImageUrl = (img) => {
+  if (!img) return "";
+  if (
+    img.startsWith("http://") ||
+    img.startsWith("https://") ||
+    img.startsWith("data:")
+  ) {
+    return img;
   }
+  return `${API_BASE}${img}`;
+};
 
-  switch (name) {
-    case 'image':
-      return (
-        <svg {...c}>
-          <rect x="3" y="4" width="18" height="16" rx="3" />
-          <circle cx="9" cy="10" r="1.8" />
-          <path d="M3.5 17l5-4.5 3.5 3 3-2.5 5.5 4.5" />
-        </svg>
-      )
+const getItemImages = (item) => {
+  if (!item) return [];
+  if (Array.isArray(item.images) && item.images.length > 0) return item.images;
+  return item.image ? [item.image] : [];
+};
 
-    case 'zoom':
-      return (
-        <svg {...c}>
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5" />
-        </svg>
-      )
+const Icon = ({ name, className = "" }) => {
+  const paths = {
+    sun: (
+      <>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+      </>
+    ),
+    zoom: (
+      <>
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5M11 8v6M8 11h6" />
+      </>
+    ),
+    pin: (
+      <>
+        <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
+    arrow: (
+      <>
+        <path d="M5 12h14" />
+        <path d="m13 6 6 6-6 6" />
+      </>
+    ),
+    close: <path d="M6 6l12 12M18 6 6 18" />,
+    left: <path d="m15 6-6 6 6 6" />,
+    right: <path d="m9 6 6 6-6 6" />,
+  };
 
-    case 'arrow':
-      return (
-        <svg {...c} strokeWidth={2.4}>
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      )
-
-    case 'left':
-      return (
-        <svg {...c} strokeWidth={2.4}>
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
-      )
-
-    case 'right':
-      return (
-        <svg {...c} strokeWidth={2.4}>
-          <path d="M9 5l7 7-7 7" />
-        </svg>
-      )
-
-    case 'close':
-      return (
-        <svg {...c} strokeWidth={2.4}>
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      )
-
-    default:
-      return null
-  }
-}
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {paths[name]}
+    </svg>
+  );
+};
 
 const Leaf = ({ className }) => (
-  <svg className={className} viewBox="0 0 60 80" aria-hidden="true">
+  <svg
+    className={className}
+    viewBox="0 0 120 120"
+    fill="none"
+    aria-hidden="true"
+  >
     <defs>
-      <linearGradient
-        id="HomeGalleryLeafGradient"
-        x1="0"
-        y1="0"
-        x2="1"
-        y2="1"
-      >
-        <stop offset="0" stopColor="#8be063" />
-        <stop offset="1" stopColor="#2e9e3f" />
+      <linearGradient id="HomeGalleryLeafGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#a8d879" />
+        <stop offset="100%" stopColor="#4f9642" />
       </linearGradient>
     </defs>
-
     <path
-      d="M30 2C52 20 58 48 30 78 2 48 8 20 30 2z"
+      d="M16 104C16 48 56 16 104 16C104 68 72 104 16 104Z"
       fill="url(#HomeGalleryLeafGradient)"
     />
-
     <path
-      d="M30 10v62"
-      stroke="#ffffff"
-      strokeOpacity="0.45"
-      strokeWidth="1.5"
+      d="M22 98C44 74 68 50 96 24"
+      stroke="rgba(255,255,255,0.65)"
+      strokeWidth="2.5"
+      strokeLinecap="round"
     />
   </svg>
-)
+);
 
 const HomeGallery = () => {
-  const sectionRef = useRef(null)
-  const closeRef = useRef(null)
-  const lastFocusRef = useRef(null)
-  const touchStartX = useRef(null)
+  const sectionRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [activeProject, setActiveProject] = useState(null);
+  const [slideIndex, setSlideIndex] = useState(0);
 
-  const [visible, setVisible] = useState(false)
-  const [active, setActive] = useState(null)
-
-  // Reveal animation on scroll
+  // Fetch up to 5 published gallery PROJECTS (1 cover tile per project)
   useEffect(() => {
-    const node = sectionRef.current
+    let mounted = true;
+    fetch(GALLERY_API)
+      .then((res) => res.json())
+      .then((result) => {
+        if (!mounted) return;
+        if (result.success && Array.isArray(result.data)) {
+          const cards = result.data
+            .map((item) => {
+              const imgs = getItemImages(item);
+              if (imgs.length === 0) return null;
+              return {
+                id: item._id,
+                title: item.title,
+                place: item.location || item.category || "Odisha, India",
+                category: item.category || "Solar Project",
+                cover: getImageUrl(imgs[0]),
+                slides: imgs.map(getImageUrl),
+              };
+            })
+            .filter(Boolean)
+            .slice(0, 5);
+          setProjects(cards);
+        }
+      })
+      .catch(() => {
+        // leave empty cleanly
+      })
+      .finally(() => {
+        if (mounted) setLoading(false);
+      });
 
-    if (!node) return undefined
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
-    if (!('IntersectionObserver' in window)) {
-      setVisible(true)
-      return undefined
+  // Scroll reveal
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
+          setVisible(true);
+          observer.disconnect();
         }
       },
-      { threshold: 0.12 }
-    )
+      { threshold: 0.1 }
+    );
 
-    observer.observe(node)
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
-    return () => observer.disconnect()
-  }, [])
+  const openProject = useCallback((project) => {
+    setActiveProject(project);
+    setSlideIndex(0);
+  }, []);
 
-  // Open image
-  const open = (index, event) => {
-    lastFocusRef.current = event.currentTarget
-    setActive(index)
-  }
-
-  // Close lightbox
   const close = useCallback(() => {
-    setActive(null)
+    setActiveProject(null);
+    setSlideIndex(0);
+  }, []);
 
-    if (lastFocusRef.current) {
-      lastFocusRef.current.focus()
-    }
-  }, [])
-
-  // Next image
   const next = useCallback(() => {
-    setActive((i) =>
-      i === null ? i : (i + 1) % projects.length
-    )
-  }, [])
+    if (!activeProject || activeProject.slides.length === 0) return;
+    setSlideIndex((i) => (i + 1) % activeProject.slides.length);
+  }, [activeProject]);
 
-  // Previous image
   const prev = useCallback(() => {
-    setActive((i) =>
-      i === null ? i : (i - 1 + projects.length) % projects.length
-    )
-  }, [])
+    if (!activeProject || activeProject.slides.length === 0) return;
+    setSlideIndex(
+      (i) => (i - 1 + activeProject.slides.length) % activeProject.slides.length
+    );
+  }, [activeProject]);
 
-  // Keyboard navigation and scroll lock
   useEffect(() => {
-    if (active === null) return undefined
+    if (!activeProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     const onKey = (e) => {
-      if (e.key === 'Escape') close()
-      if (e.key === 'ArrowRight') next()
-      if (e.key === 'ArrowLeft') prev()
-    }
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+    };
 
-    document.addEventListener('keydown', onKey)
-
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    if (closeRef.current) {
-      closeRef.current.focus()
-    }
-
+    window.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = previousOverflow
-    }
-  }, [active, close, next, prev])
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activeProject, close, next, prev]);
 
-  // Touch swipe
-  const onTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX
-  }
-
-  const onTouchEnd = (e) => {
-    if (touchStartX.current === null) return
-
-    const diff =
-      e.changedTouches[0].clientX - touchStartX.current
-
-    if (Math.abs(diff) > 50) {
-      if (diff < 0) next()
-      else prev()
-    }
-
-    touchStartX.current = null
-  }
-
-  const current = active !== null ? projects[active] : null
+  const current = useMemo(() => activeProject, [activeProject]);
 
   return (
     <section
       ref={sectionRef}
-      className={`HomeGallery ${visible ? 'HomeGallery-visible' : ''}`}
+      className={`HomeGallery ${visible ? "HomeGallery-visible" : ""}`}
       aria-labelledby="HomeGallery-heading"
     >
       <Leaf className="HomeGallery-leaf HomeGallery-leaf-left" />
       <Leaf className="HomeGallery-leaf HomeGallery-leaf-right" />
 
-      <span
-        className="HomeGallery-glow HomeGallery-glow-one"
-        aria-hidden="true"
-      />
-
-      <span
-        className="HomeGallery-glow HomeGallery-glow-two"
-        aria-hidden="true"
-      />
+      <span className="HomeGallery-glow HomeGallery-glow-one" aria-hidden="true" />
+      <span className="HomeGallery-glow HomeGallery-glow-two" aria-hidden="true" />
 
       <div className="HomeGallery-container">
-
-        {/* Header */}
+        {/* Heading */}
         <header className="HomeGallery-header">
           <span className="HomeGallery-badge">
             <span className="HomeGallery-badge-icon">
-              <Icon name="image" />
+              <Icon name="sun" />
             </span>
             Our Gallery
           </span>
 
-          <h2
-            id="HomeGallery-heading"
-            className="HomeGallery-title"
-          >
-            Explore Our{' '}
-            <span className="HomeGallery-title-accent">
-              Solar Projects
-            </span>
+          <h2 id="HomeGallery-heading" className="HomeGallery-title">
+            Explore Our{" "}
+            <span className="HomeGallery-title-accent">Solar Projects</span>
           </h2>
 
           <p className="HomeGallery-subtitle">
             A glimpse of Solarex&rsquo;s recent solar installations
-            for homes, businesses, and industries.
           </p>
         </header>
 
         {/* Gallery Grid */}
-        <ul className="HomeGallery-grid">
-          {projects.map((item, index) => (
-            <li
-              key={item.id}
-              className={`HomeGallery-item HomeGallery-item-${item.size}`}
-              style={{
-                '--HomeGallery-delay': `${0.3 + index * 0.12}s`,
-              }}
-            >
-              <button
-                type="button"
-                className="HomeGallery-tile"
-                onClick={(e) => open(index, e)}
-                aria-label={`View larger image: ${item.title}`}
+        {loading ? (
+          <p style={{ textAlign: "center", color: "#8a6446", padding: "36px 0" }}>
+            Loading solar projects...
+          </p>
+        ) : projects.length === 0 ? (
+          <p style={{ textAlign: "center", color: "#8a6446", padding: "36px 0" }}>
+            Solar project photos coming soon.
+          </p>
+        ) : (
+          <ul className="HomeGallery-grid">
+            {projects.map((item, index) => (
+              <li
+                key={item.id}
+                className={`HomeGallery-item HomeGallery-item-${
+                  SIZES[index % SIZES.length]
+                }`}
+                style={{
+                  "--HomeGallery-delay": `${0.2 + index * 0.08}s`,
+                }}
               >
-                <img
-                  className="HomeGallery-image"
-                  src={item.image}
-                  alt={`${item.title} by Solarex`}
-                  loading="lazy"
-                />
+                <button
+                  type="button"
+                  className="HomeGallery-tile"
+                  onClick={() => openProject(item)}
+                  aria-label={`View ${item.title}`}
+                >
+                  <img
+                    className="HomeGallery-image"
+                    src={item.cover}
+                    alt={`${item.title} by Solarex`}
+                    loading="lazy"
+                    style={{ objectFit: "contain", background: "#f8f2e8" }}
+                  />
 
-                <span className="HomeGallery-overlay">
-                  <span className="HomeGallery-zoom">
-                    <Icon name="zoom" />
-                  </span>
+                  {item.slides.length > 1 && (
+                    <span
+                      style={{
+                        position: "absolute",
+                        top: 12,
+                        right: 12,
+                        zIndex: 2,
+                        padding: "4px 10px",
+                        borderRadius: 999,
+                        background: "rgba(42, 22, 10, 0.82)",
+                        color: "#fff",
+                        fontSize: 11,
+                        fontWeight: 700,
+                        backdropFilter: "blur(4px)",
+                      }}
+                    >
+                      {item.slides.length} Photos
+                    </span>
+                  )}
 
-                  <span className="HomeGallery-caption">
-                    <strong className="HomeGallery-caption-title">
-                      {item.title}
-                    </strong>
+                  <span className="HomeGallery-overlay">
+                    <span className="HomeGallery-zoom">
+                      <Icon name="zoom" />
+                    </span>
 
-                    <span className="HomeGallery-caption-place">
-                      {item.place}
+                    <span className="HomeGallery-caption">
+                      <strong className="HomeGallery-caption-title">
+                        {item.title}
+                      </strong>
+
+                      <span className="HomeGallery-caption-place">
+                        <Icon name="pin" />
+                        {item.place}
+                      </span>
                     </span>
                   </span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
 
-        {/* View Full Gallery - Opens /gallery */}
+        {/* View Full Gallery */}
         <div className="HomeGallery-footer">
           <Link
             className="HomeGallery-button"
@@ -346,13 +327,11 @@ const HomeGallery = () => {
             aria-label="View full solar project gallery"
           >
             View Full Gallery
-
             <span className="HomeGallery-button-arrow">
               <Icon name="arrow" />
             </span>
           </Link>
         </div>
-
       </div>
 
       {/* Lightbox */}
@@ -361,44 +340,39 @@ const HomeGallery = () => {
           className="HomeGallery-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={`${current.title} – image ${active + 1} of ${projects.length}`}
+          aria-label={`${current.title} – image ${slideIndex + 1} of ${current.slides.length}`}
           onClick={close}
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
         >
-          {/* Close */}
           <button
-            ref={closeRef}
             type="button"
             className="HomeGallery-lightbox-close"
             onClick={close}
-            aria-label="Close image"
+            aria-label="Close image preview"
           >
             <Icon name="close" />
           </button>
 
-          {/* Previous */}
-          <button
-            type="button"
-            className="HomeGallery-lightbox-nav HomeGallery-lightbox-prev"
-            onClick={(e) => {
-              e.stopPropagation()
-              prev()
-            }}
-            aria-label="Previous image"
-          >
-            <Icon name="left" />
-          </button>
+          {current.slides.length > 1 && (
+            <button
+              type="button"
+              className="HomeGallery-lightbox-nav HomeGallery-lightbox-prev"
+              onClick={(e) => {
+                e.stopPropagation();
+                prev();
+              }}
+              aria-label="Previous image"
+            >
+              <Icon name="left" />
+            </button>
+          )}
 
-          {/* Image */}
           <figure
             className="HomeGallery-lightbox-figure"
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              key={current.id}
               className="HomeGallery-lightbox-image"
-              src={current.image}
+              src={current.slides[slideIndex]}
               alt={`${current.title} by Solarex`}
             />
 
@@ -406,29 +380,29 @@ const HomeGallery = () => {
               <span className="HomeGallery-lightbox-title">
                 {current.title}
               </span>
-
               <span className="HomeGallery-lightbox-meta">
-                Solarex · {current.place} · {active + 1}/{projects.length}
+                Solarex · {current.place} · {slideIndex + 1}/{current.slides.length}
               </span>
             </figcaption>
           </figure>
 
-          {/* Next */}
-          <button
-            type="button"
-            className="HomeGallery-lightbox-nav HomeGallery-lightbox-next"
-            onClick={(e) => {
-              e.stopPropagation()
-              next()
-            }}
-            aria-label="Next image"
-          >
-            <Icon name="right" />
-          </button>
+          {current.slides.length > 1 && (
+            <button
+              type="button"
+              className="HomeGallery-lightbox-nav HomeGallery-lightbox-next"
+              onClick={(e) => {
+                e.stopPropagation();
+                next();
+              }}
+              aria-label="Next image"
+            >
+              <Icon name="right" />
+            </button>
+          )}
         </div>
       )}
     </section>
-  )
-}
+  );
+};
 
-export default HomeGallery
+export default HomeGallery;

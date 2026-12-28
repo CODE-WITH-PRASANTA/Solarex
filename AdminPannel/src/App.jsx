@@ -21,6 +21,8 @@ import ManageGallery from "./Component/Gallarymanagement/ManageGallery";
 import Settings from "./Component/Settings/Settings";
 import Profile from "./Component/Profile/Profile";
 import Dashboard from "./Component/Dashboard/Dashboard";
+import Testimonials from "./Component/Testimonials/Testimonials";
+import Enquiries from "./Component/Enquiries/Enquiries";
 
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("sxa_token");
@@ -91,6 +93,12 @@ function App() {
             path="galaxy-management"
             element={<Navigate to="/admin/gallery/manage" replace />}
           />
+
+          {/* Testimonials */}
+          <Route path="testimonials" element={<Testimonials />} />
+
+          {/* Enquiries */}
+          <Route path="enquiries" element={<Enquiries />} />
 
           {/* Profile */}
           <Route path="profile" element={<Profile />} />

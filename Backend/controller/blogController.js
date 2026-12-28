@@ -171,6 +171,28 @@ export const getBlogById = async (req, res) => {
   }
 };
 
+export const getBlogBySlug = async (req, res) => {
+  try {
+    const rawSlug = decodeURIComponent(req.params.slug || "").trim().toLowerCase();
+    let blog = await Blog.findOne({ slug: rawSlug });
+    if (!blog && rawSlug.match(/^[0-9a-fA-F]{24}$/)) {
+      blog = await Blog.findById(rawSlug);
+    }
+    if (!blog) {
+      return res.status(404).json({
+        success: false,
+        message: "Blog article not found",
+      });
+    }
+    res.status(200).json({ success: true, data: blog });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message || "Failed to fetch blog",
+    });
+  }
+};
+
 export const updateBlog = async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);

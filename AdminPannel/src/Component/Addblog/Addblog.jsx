@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import "./BlogAdmin.css";
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 const BLOG_API = `${API_BASE}/api/blogs`;
 const CAT_API = `${API_BASE}/api/categories?active=true`;
 
