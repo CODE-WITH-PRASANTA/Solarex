@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import {
   BrowserRouter,
@@ -47,7 +48,7 @@ import TermandconditionMain from "./Components/TermandconditionMain/Termandcondi
 import Privicypolicy from "./Components/Privicypolicy/Privicypolicy";
 import Blogdetails from "./Components/Blogdetails/Blogdetails";
 
-// Scroll to top whenever route changes.
+// Scroll to top whenever route changes
 const ScrollToTop = () => {
   const { pathname } = useLocation();
 
@@ -133,6 +134,7 @@ const App = () => {
               path="/packages/residential"
               element={<Residential />}
             />
+
             <Route
               path="/packages/commercial"
               element={<Commercial />}
@@ -143,10 +145,12 @@ const App = () => {
               path="/services/solar-panel-installation"
               element={<Solarinstallation />}
             />
+
             <Route
               path="/services/solar-maintenance"
               element={<Solarmaintainance />}
             />
+
             <Route
               path="/services/ev-charging"
               element={<EVcharger />}
@@ -161,6 +165,7 @@ const App = () => {
               path="/terms"
               element={<TermandconditionMain />}
             />
+
             <Route
               path="/privacy-policy"
               element={<Privicypolicy />}
@@ -168,19 +173,13 @@ const App = () => {
 
             {/* Blog */}
             <Route path="/blog" element={<Blog />} />
-            <Route
-              path="/blog/:slug"
-              element={<Blogdetails />}
-            />
-            <Route
-              path="/blog-details"
-              element={<Blogdetails />}
-            />
+            <Route path="/blog/:slug" element={<Blogdetails />} />
+            <Route path="/blog-details" element={<Blogdetails />} />
 
             {/* Gallery */}
             <Route path="/gallery" element={<Gallary />} />
 
-            {/* Product */}
+            {/* Products */}
             <Route path="/product" element={<Product />} />
             <Route path="/product/:slug" element={<ProductDetails />} />
 
@@ -190,6 +189,12 @@ const App = () => {
 
             {/* User Account */}
             <Route path="/account" element={<Account />} />
+
+            {/* Individual Product Details */}
+            <Route
+              path="/product-details/:id"
+              element={<Product />}
+            />
 
             {/* Wrong URL */}
             <Route path="*" element={<NotFound />} />
