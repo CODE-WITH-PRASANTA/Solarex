@@ -5,11 +5,43 @@ import {
   FaTimes,
   FaChevronDown,
   FaUser,
+  FaHeart,
+  FaShoppingCart,
+  FaSignOutAlt,
+  FaMapMarkerAlt,
+  FaBoxOpen,
+  FaLock,
 } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import { useShop } from "../../context/ShopContext";
 import Solarex from "../../assets/Solarex.png";
 import "./Navbar.css";
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 const BREAKPOINT = 1100;
+
+const resolveAvatar = (avatar) => {
+  if (!avatar) return "";
+  if (/^https?:\/\//i.test(avatar) || avatar.startsWith("data:")) return avatar;
+  return `${API_BASE}${avatar.startsWith("/") ? "" : "/"}${avatar}`;
+};
+
+const readStoredUser = () => {
+  try {
+    const raw = localStorage.getItem("solarex_user");
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
+
+const getInitials = (name = "") =>
+  String(name)
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("") || "U";
 
 const dropdowns = [
   {
@@ -54,15 +86,72 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState(null);
   const [scrolled, setScrolled] = useState(false);
+  const [user, setUser] = useState(readStoredUser);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const { cartCount, wishlistCount: likesCount } = useShop();
 
   const rootRef = useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const syncUser = () => setUser(readStoredUser());
+    window.addEventListener("solarex-user-updated", syncUser);
+    window.addEventListener("storage", syncUser);
+
+    // Verify HttpOnly JWT cookie session against backend on load
+    const verifySession = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/api/users/me`, {
+          credentials: "include",
+        });
+        if (res.status === 401 || res.status === 403) {
+          localStorage.removeItem("solarex_user");
+          setUser(null);
+          return;
+        }
+        if (res.ok) {
+          const result = await res.json();
+          if (result?.data) {
+            localStorage.setItem("solarex_user", JSON.stringify(result.data));
+            setUser(result.data);
+          }
+        }
+      } catch {
+        // Keep cached user if backend is temporarily unreachable
+      }
+    };
+    verifySession();
+
+    return () => {
+      window.removeEventListener("solarex-user-updated", syncUser);
+      window.removeEventListener("storage", syncUser);
+    };
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await fetch(`${API_BASE}/api/users/logout`, {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch {
+      // Clear local session even if request fails
+    }
+    localStorage.removeItem("solarex_user");
+    setUser(null);
+    setUserMenuOpen(false);
+    closeMenu();
+    window.dispatchEvent(new Event("solarex-user-updated"));
+    navigate("/");
+  };
 
   const isDesktop = () => window.innerWidth > BREAKPOINT;
 
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
     setActive(null);
+    setUserMenuOpen(false);
   }, []);
 
   // Close the menu whenever the route changes.
@@ -82,6 +171,7 @@ const Navbar = () => {
         !rootRef.current.contains(event.target)
       ) {
         setActive(null);
+        setUserMenuOpen(false);
       }
     };
 
@@ -265,15 +355,115 @@ const Navbar = () => {
         </div>
 
         <div className="Navbar__right">
-          <NavLink
-            to="/login"
-            className="Navbar__login"
-            aria-label="Login"
-            onClick={closeMenu}
-          >
-            <FaUser />
-            <span className="Navbar__login-text">Login</span>
-          </NavLink>
+          <div className="Navbar__icon-actions" aria-label="Wishlist and cart">
+            <NavLink
+              to="/wishlist"
+              className={({ isActive }) => `Navbar__icon-btn${isActive ? " is-active" : ""}`}
+              aria-label={`Wishlist, ${likesCount} items`}
+              title="Wishlist"
+              onClick={closeMenu}
+            >
+              <FaHeart className="Navbar__icon-svg" />
+              <span
+                className={`Navbar__icon-badge ${likesCount > 0 ? "Navbar__icon-badge--active" : ""}`}
+              >
+                {likesCount > 99 ? "99+" : likesCount}
+              </span>
+            </NavLink>
+
+            <NavLink
+              to="/cart"
+              className={({ isActive }) => `Navbar__icon-btn${isActive ? " is-active" : ""}`}
+              aria-label={`Cart, ${cartCount} items`}
+              title="Cart"
+              onClick={closeMenu}
+            >
+              <FaShoppingCart className="Navbar__icon-svg" />
+              <span
+                className={`Navbar__icon-badge ${cartCount > 0 ? "Navbar__icon-badge--active" : ""}`}
+              >
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            </NavLink>
+          </div>
+
+          {user ? (
+            <div className={`Navbar__user ${userMenuOpen ? "is-open" : ""}`}>
+              <button
+                type="button"
+                className="Navbar__user-trigger"
+                onClick={() => setUserMenuOpen((prev) => !prev)}
+                aria-expanded={userMenuOpen}
+                aria-haspopup="menu"
+                aria-label="User account menu"
+              >
+                <span className="Navbar__user-avatar">
+                  {user.avatar ? (
+                    <img src={resolveAvatar(user.avatar)} alt={user.name || "User"} />
+                  ) : (
+                    getInitials(user.name)
+                  )}
+                </span>
+                <span className="Navbar__user-name">
+                  {String(user.name || "Account").split(/\s+/)[0]}
+                </span>
+                <FaChevronDown className="Navbar__user-caret" />
+              </button>
+
+              <div className="Navbar__user-menu" role="menu" aria-hidden={!userMenuOpen}>
+                <div className="Navbar__user-card is-simple">
+                  <span className="Navbar__user-avatar is-lg">
+                    {user.avatar ? (
+                      <img src={resolveAvatar(user.avatar)} alt={user.name || "User"} />
+                    ) : (
+                      getInitials(user.name)
+                    )}
+                  </span>
+                  <div className="Navbar__user-details">
+                    <strong>{user.name}</strong>
+                  </div>
+                </div>
+
+                <div className="Navbar__user-links">
+                  <NavLink to="/account?tab=profile" role="menuitem" onClick={closeMenu}>
+                    <FaUser />
+                    <span>My Profile</span>
+                  </NavLink>
+                  <NavLink to="/account?tab=address" role="menuitem" onClick={closeMenu}>
+                    <FaMapMarkerAlt />
+                    <span>Saved Address</span>
+                  </NavLink>
+                  <NavLink to="/account?tab=orders" role="menuitem" onClick={closeMenu}>
+                    <FaBoxOpen />
+                    <span>My Orders</span>
+                  </NavLink>
+                  <NavLink to="/account?tab=password" role="menuitem" onClick={closeMenu}>
+                    <FaLock />
+                    <span>Reset Password</span>
+                  </NavLink>
+                </div>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="Navbar__user-logout"
+                  onClick={handleLogout}
+                >
+                  <FaSignOutAlt /> Log Out
+                </button>
+              </div>
+            </div>
+          ) : (
+            <NavLink
+              to="/login"
+              className="Navbar__login"
+              aria-label="Login"
+              onClick={closeMenu}
+            >
+              <FaUser />
+              <span className="Navbar__login-text">Login</span>
+            </NavLink>
+          )}
 
           <button
             type="button"

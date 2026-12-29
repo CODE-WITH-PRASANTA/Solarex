@@ -1,75 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useShop } from "../../context/ShopContext";
+import { CATEGORIES, DUMMY_PRODUCTS, slugifyProduct } from "../../data/productsData";
 import "./ProductMain.css";
 
-const CATEGORIES = [
-  { name: "Solar System", subs: ["On Grid Systems", "Off Grid Systems", "Hybrid Systems"] },
-  { name: "Solar Panels", subs: ["Mono PERC", "Bifacial", "TOPCon"] },
-  { name: "Solar Inverters", subs: ["On Grid Inverter", "Hybrid Inverter"] },
-  { name: "Solar Batteries", subs: ["Lithium Battery", "Tubular Battery"] },
-  { name: "EV Chargers", subs: ["AC Home Charger", "AC Commercial Charger", "DC Fast Charger", "Portable EV Charger", "Solar EV Charging Kit"] },
-  { name: "EV Batteries", subs: ["2 Wheeler Battery", "3 Wheeler Battery", "4 Wheeler Battery"] },
-  { name: "Installation Kits", subs: ["Mounting Kit", "Cable Kit", "Structure Kit"] },
-];
-
-const img = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=75`;
-const SOLAR = img("1509391366360-2e959784a276");
-const PANEL = img("1508514177221-188b1cf16e9d");
-const FARM = img("1497440001374-f26997328c1b");
-const EV = img("1593941707882-a5bba14938c7");
-
-// [name, subcategory index, price, kW, sqft, backup hr, description]
-const RAW = [
-  [SOLAR, [
-    ["3 kW On Grid System", 0, 185000, 3, 300, 0, "Cuts home power bills with net metering."],
-    ["5 kW On Grid System", 0, 295000, 5, 500, 0, "For larger homes and small offices."],
-    ["3 kW Off Grid System", 1, 245000, 3, 300, 8, "Runs essentials where the grid is unreliable."],
-    ["5 kW Hybrid System", 2, 420000, 5, 500, 10, "Solar, battery and grid in one setup."],
-    ["10 kW Hybrid System", 2, 690000, 10, 1000, 12, "High capacity power for commercial sites."]]],
-  [PANEL, [
-    ["540W Mono PERC Panel", 0, 12500, 0.5, 28, 0, "Reliable output at a sensible price."],
-    ["450W Mono PERC Panel", 0, 10500, 0.5, 24, 0, "Compact panel for smaller roofs."],
-    ["550W Bifacial Panel", 1, 15500, 0.5, 28, 0, "Captures light on both faces."],
-    ["575W TOPCon Panel", 2, 17000, 0.5, 28, 0, "High efficiency with low degradation."],
-    ["600W TOPCon Panel", 2, 18500, 0.6, 30, 0, "More watts from each mounting spot."]]],
-  [FARM, [
-    ["3 kW On Grid Inverter", 0, 24000, 3, 5, 0, "Single phase inverter with WiFi monitoring."],
-    ["5 kW On Grid Inverter", 0, 38000, 5, 6, 0, "Efficient conversion for rooftop plants."],
-    ["10 kW On Grid Inverter", 0, 82000, 10, 8, 0, "Three phase unit for commercial use."],
-    ["3.5 kW Hybrid Inverter", 1, 56000, 3.5, 6, 0, "Switches to battery during power cuts."],
-    ["5 kW Hybrid Inverter", 1, 85000, 5, 8, 0, "Manages solar, battery and grid."]]],
-  [SOLAR, [
-    ["2.4 kWh Lithium Battery", 0, 52000, 1.2, 5, 4, "Wall mounted and maintenance free."],
-    ["5 kWh Lithium Battery", 0, 98000, 2.5, 8, 8, "Long cycle life for daily backup."],
-    ["10 kWh Lithium Battery", 0, 185000, 5, 12, 16, "Whole home backup storage."],
-    ["150Ah Tubular Battery", 1, 14500, 0.9, 5, 3, "Proven, affordable backup."],
-    ["200Ah Tubular Battery", 1, 19000, 1.2, 6, 5, "Longer backup for heavier loads."]]],
-  [EV, [
-    ["7.4 kW AC Home Charger", 0, 42000, 7.4, 8, 0, "Charges your car overnight at home."],
-    ["10 kW Commercial Charger", 1, 78000, 10, 12, 0, "For offices, malls and societies."],
-    ["10 kW DC Fast Charger", 2, 260000, 10, 20, 0, "Quick top ups for fleets."],
-    ["3.3 kW Portable Charger", 3, 18000, 3.3, 5, 0, "Plug in wherever there is a socket."],
-    ["Solar EV Charging Kit", 4, 310000, 5, 450, 0, "Charge your EV using sunlight."]]],
-  [EV, [
-    ["60V 30Ah Scooter Battery", 0, 38000, 1.8, 5, 0, "Lightweight lithium pack for scooters."],
-    ["72V 40Ah Bike Battery", 0, 56000, 2.9, 5, 0, "Extra range for electric bikes."],
-    ["48V 105Ah Rickshaw Battery", 1, 68000, 5, 6, 0, "Built for long working days."],
-    ["51V 140Ah Cargo Battery", 1, 96000, 7, 8, 0, "Handles heavy three wheeler loads."],
-    ["10 kWh Car Battery Module", 2, 240000, 10, 12, 0, "Replacement module for electric cars."]]],
-  [PANEL, [
-    ["Rooftop Mounting Kit", 0, 8500, 3, 300, 0, "Rust resistant rails and clamps."],
-    ["Elevated Mounting Kit", 0, 16000, 5, 500, 0, "Keeps your terrace usable."],
-    ["DC Cable Kit", 1, 6000, 5, 5, 0, "UV resistant cables with MC4 connectors."],
-    ["AC Cable Kit", 1, 5500, 5, 5, 0, "Safe wiring from inverter to board."],
-    ["GI Structure Kit", 2, 22000, 5, 500, 0, "Galvanised frame for strong winds."]]],
-];
-
-// Backend: send products in this same shape
-export const DUMMY_PRODUCTS = RAW.flatMap(([image, list], c) =>
-  list.map(([name, s, price, power, area, backup, description], i) => ({
-    id: `${c}-${i}`, category: CATEGORIES[c].name, subCategory: CATEGORIES[c].subs[s],
-    name, price, power, area, backup, description, images: [image],
-  }))
-);
+export { DUMMY_PRODUCTS };
 
 const rupee = (n) => "₹" + Number(n).toLocaleString("en-IN");
 
@@ -109,23 +44,6 @@ const clean = (p, i) => ({
   price: toNum(p.price), power: toNum(p.power), area: toNum(p.area), backup: toNum(p.backup),
 });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const LABELS = {
-  cart: { idle: "Add to Cart", busy: "Adding…", done: "✓ Added" },
-  buy: { idle: "Buy Now", busy: "Please wait…", done: "✓ Done" },
-};
-
-// Navbar.jsx listens to these events and updates its counts
-const send = (name, p) => window.dispatchEvent(new CustomEvent(name, {
-  detail: { id: p.id, name: p.name, price: p.price, image: p.image },
-}));
-const readLikes = () => {
-  try {
-    const data = JSON.parse(localStorage.getItem("solarex_likes"));
-    return Array.isArray(data) ? data.map((i) => i.id) : [];
-  } catch {
-    return [];
-  }
-};
 
 function Photo({ src, alt }) {
   const [failed, setFailed] = useState(false);
@@ -138,7 +56,17 @@ function Photo({ src, alt }) {
 
 // Leave out `products` to see dummy data. Pass it (even while undefined) to use your API.
 export default function ProductMain(props) {
+  const navigate = useNavigate();
   const { loading, error, onAddToCart, onBuyNow } = props;
+  const {
+    getItemQty,
+    isWishlisted,
+    addToCart,
+    incrementQty,
+    decrementQty,
+    toggleWishlist,
+    showToast,
+  } = useShop();
   const source = "products" in props ? props.products : DUMMY_PRODUCTS;
   const products = (Array.isArray(source) ? source : []).filter(Boolean).map(clean);
   const categories = props.categories?.length ? props.categories : CATEGORIES;
@@ -150,28 +78,10 @@ export default function ProductMain(props) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("");
   const [selectedId, setSelectedId] = useState(null);
-  const [status, setStatus] = useState({});
+  const [buyStatus, setBuyStatus] = useState({});
   const locks = useRef(new Set());
-  const [likes, setLikes] = useState(readLikes);
-  const [toast, setToast] = useState(null);
   const top = useRef(null);
   const lastScroll = useRef(0);
-
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2200);
-    return () => clearTimeout(t);
-  }, [toast]);
-
-  useEffect(() => {
-    const sync = () => setLikes(readLikes());
-    window.addEventListener("solarex-likes-updated", sync);
-    window.addEventListener("storage", sync);
-    return () => {
-      window.removeEventListener("solarex-likes-updated", sync);
-      window.removeEventListener("storage", sync);
-    };
-  }, []);
 
   const choose = (c, s = "") => {
     setCat(c); setSub(s); setSelectedId(null);
@@ -179,34 +89,38 @@ export default function ProductMain(props) {
   };
   const reset = () => { setCat(""); setSub(""); setRange(MAX); setQuery(""); setSort(""); setOpen({}); };
   const view = (p) => {
-    lastScroll.current = window.scrollY;
-    setSelectedId(p.id);
-    requestAnimationFrame(() => top.current?.scrollIntoView({ block: "start" }));
+    navigate(`/product/${p.raw?.slug || slugifyProduct(p.name)}`);
   };
   const back = () => {
     setSelectedId(null);
     requestAnimationFrame(() => window.scrollTo(0, lastScroll.current));
   };
-  const notify = (text) => setToast({ text });
-  const run = async (type, p) => {
-    const key = `${type}-${p.id}`;
-    const handler = type === "cart" ? onAddToCart : onBuyNow;
-    if (locks.current.has(key)) return; // stops double clicks
+  const handleAdd = (p) => {
+    addToCart(p, 1);
+    onAddToCart?.(p.raw);
+  };
+
+  const handleBuy = async (p) => {
+    const key = p.id;
+    if (locks.current.has(key)) return;
     locks.current.add(key);
-    const set = (v) => setStatus((st) => ({ ...st, [key]: v }));
-    set("busy");
+    setBuyStatus((st) => ({ ...st, [key]: "busy" }));
     try {
-      await Promise.all([handler?.(p.raw), wait(450)]);
-      set("done");
-      if (type === "cart") {
-        send("solarex:add-cart", p);
-        notify(`${p.name} added to cart`);
-      } else if (!onBuyNow) notify("Checkout is not connected yet");
-      await wait(1100);
+      if (getItemQty(p.id) === 0) {
+        addToCart(p, 1);
+      }
+      if (onBuyNow) {
+        await Promise.all([onBuyNow(p.raw), wait(350)]);
+        setBuyStatus((st) => ({ ...st, [key]: "done" }));
+      } else {
+        navigate("/cart");
+        setBuyStatus((st) => ({ ...st, [key]: "idle" }));
+      }
+      await wait(600);
     } catch {
-      notify(type === "cart" ? "Could not add to cart. Please try again." : "Could not start checkout. Please try again.");
+      showToast("Could not start checkout. Please try again.", "info");
     }
-    set("idle");
+    setBuyStatus((st) => ({ ...st, [key]: "idle" }));
     locks.current.delete(key);
   };
 
@@ -221,29 +135,70 @@ export default function ProductMain(props) {
   const selected = products.find((p) => p.id === selectedId);
 
   const heart = (p) => {
-    const liked = likes.includes(p.id);
+    const liked = isWishlisted(p.id);
     return (
-      <button type="button" className={`pm-heart${liked ? " is-liked" : ""}`} aria-pressed={liked}
-        aria-label={`${liked ? "Unlike" : "Like"} ${p.name}`} onClick={() => send("solarex:toggle-like", p)}>
+      <button
+        type="button"
+        className={`pm-heart${liked ? " is-liked" : ""}`}
+        aria-pressed={liked}
+        aria-label={`${liked ? "Remove from wishlist" : "Add to wishlist"} ${p.name}`}
+        onClick={() => toggleWishlist(p)}
+      >
         {liked ? "♥" : "♡"}
       </button>
     );
   };
 
-  const actions = (p) => (
-    <div className="pm-actions">
-      {["cart", "buy"].map((type) => {
-        const state = status[`${type}-${p.id}`] ?? "idle";
-        return (
-          <button key={type} type="button" disabled={state !== "idle"} aria-live="polite"
-            className={`pm-btn${type === "buy" ? " pm-btn-solid" : ""} is-${state}`} onClick={() => run(type, p)}>
-            {state === "busy" && <span className="pm-spin" />}
-            {LABELS[type][state]}
+  const actions = (p) => {
+    const qty = getItemQty(p.id);
+    const bState = buyStatus[p.id] ?? "idle";
+    return (
+      <div className="pm-actions">
+        {qty > 0 ? (
+          <div className="pm-counter" role="group" aria-label={`Quantity for ${p.name}`}>
+            <button
+              type="button"
+              className="pm-counter-btn"
+              onClick={() => decrementQty(p.id)}
+              aria-label={`Decrease quantity of ${p.name}`}
+            >
+              −
+            </button>
+            <span className="pm-counter-val" aria-live="polite">
+              {qty}
+            </span>
+            <button
+              type="button"
+              className="pm-counter-btn"
+              onClick={() => incrementQty(p.id)}
+              aria-label={`Increase quantity of ${p.name}`}
+            >
+              +
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="pm-btn"
+            onClick={() => handleAdd(p)}
+          >
+            Add to Cart
           </button>
-        );
-      })}
-    </div>
-  );
+        )}
+
+        <button
+          type="button"
+          disabled={bState !== "idle"}
+          aria-live="polite"
+          className={`pm-btn pm-btn-solid is-${bState}`}
+          onClick={() => handleBuy(p)}
+        >
+          {bState === "busy" && <span className="pm-spin" />}
+          {bState === "busy" ? "Please wait…" : bState === "done" ? "✓ Done" : "Buy Now"}
+        </button>
+      </div>
+    );
+  };
 
   return (
     <section className="pm" ref={top}>
@@ -356,7 +311,6 @@ export default function ProductMain(props) {
           )}
         </>
       )}
-      {toast && <div className="pm-toast" role="status">{toast.text}</div>}
     </section>
   );
 }
