@@ -5,7 +5,7 @@ import Breadcrumb from '../../Components/Breadcrumb/Breadcrumb'
 const Gallary = () => {
   return (
     <div>
-      <Breadcrumb tiutle="Gallery" />
+      <Breadcrumb title="Gallery" />
         <GallaryMain/>
     </div>
   )

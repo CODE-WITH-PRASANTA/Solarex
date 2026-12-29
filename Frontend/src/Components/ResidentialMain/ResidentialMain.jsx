@@ -1,496 +1,242 @@
-
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
-  FaSun, FaBolt, FaCheckCircle, FaArrowRight, FaArrowLeft,
-  FaStar, FaWhatsapp, FaLayerGroup, FaBatteryFull,
-  FaRulerCombined, FaClock, FaRupeeSign, FaShieldAlt
-} from "react-icons/fa";
-
-import Packageimg1 from "../../assets/Solarex_pacakge_img1.webp";
-import Packageimg2 from "../../assets/Solarex_pacakge_img2.webp";
-import Packageimg3 from "../../assets/Solarex_pacakge_img3.webp";
-import Packageimg4 from "../../assets/Solarex_pacakge_img4.webp";
-
+  Sun,
+  Zap,
+  Ruler,
+  Landmark,
+  IndianRupee,
+  Building2,
+  Package,
+  ArrowRight,
+  CheckCircle2,
+  Sparkles,
+} from "lucide-react";
 import "./ResidentialMain.css";
 
-const WHATSAPP_NUMBER = "917205303511";
-const BRAND = "Solarex";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const PACKAGE_API = `${API_BASE}/api/packages?active=true`;
 
-const IMAGES = [
-  Packageimg1,
-  Packageimg2,
-  Packageimg3,
-  Packageimg4
-];
+const GRID_TABS = ["All", "On-Grid", "Off-Grid", "Hybrid"];
 
-const SYSTEMS = [
-  {
-    id: "ongrid",
-    title: "On-Grid",
-    subtitle: "Net Metered Solar System",
-    icon: <FaSun />
-  },
-  {
-    id: "offgrid",
-    title: "Off-Grid",
-    subtitle: "Independent Battery Solar System",
-    icon: <FaBolt />
-  },
-  {
-    id: "hybrid",
-    title: "Hybrid",
-    subtitle: "Grid + Battery Solar System",
-    icon: <FaLayerGroup />
+const getImageUrl = (img) => {
+  if (!img) return "";
+  if (
+    img.startsWith("http://") ||
+    img.startsWith("https://") ||
+    img.startsWith("data:")
+  ) {
+    return img;
   }
-];
-
-const PACKAGE_DATA = {
-  ongrid: [
-    {
-      id: "basic-home",
-      name: "Basic Home",
-      subtitle: "Perfect for small homes",
-      capacity: "1 kW",
-      roof: "~100 sq.ft.",
-      central: "₹30,000",
-      state: "₹20,000",
-      subsidy: "₹50,000",
-      gross: "₹65,000",
-      net: "₹15,000",
-      image: IMAGES[0],
-      popular: false,
-      features: [
-        "Efficient rooftop solar panels",
-        "Grid-connected solar system",
-        "Net metering support",
-        "Professional installation"
-      ]
-    },
-    {
-      id: "standard-home",
-      name: "Standard Home",
-      subtitle: "Ideal for medium-sized families",
-      capacity: "2 kW",
-      roof: "~200 sq.ft.",
-      central: "₹60,000",
-      state: "₹40,000",
-      subsidy: "₹1,00,000",
-      gross: "₹1,30,000",
-      net: "₹30,000",
-      image: IMAGES[1],
-      popular: true,
-      features: [
-        "High-efficiency solar panels",
-        "Grid-connected solar system",
-        "Central & state subsidy breakdown",
-        "Professional installation"
-      ]
-    },
-    {
-      id: "premium-home",
-      name: "Premium Home",
-      subtitle: "More power, more savings",
-      capacity: "3 kW",
-      roof: "~300 sq.ft.",
-      central: "₹78,000",
-      state: "₹50,000",
-      subsidy: "₹1,28,000",
-      gross: "₹1,95,000",
-      net: "₹67,000",
-      image: IMAGES[2],
-      popular: false,
-      features: [
-        "Premium solar panel system",
-        "Higher electricity generation",
-        "Maximum listed subsidy",
-        "Professional installation"
-      ]
-    },
-    {
-      id: "max-power",
-      name: "Max Power",
-      subtitle: "High-capacity home solution",
-      capacity: "5 kW",
-      roof: "~500 sq.ft.",
-      central: "₹78,000 (Cap)",
-      state: "₹50,000 (Cap)",
-      subsidy: "₹1,28,000",
-      gross: "₹3,15,000",
-      net: "₹1,87,000",
-      image: IMAGES[3],
-      popular: false,
-      features: [
-        "High-capacity solar panels",
-        "Maximum eligible subsidy cap",
-        "Greater electricity generation",
-        "Complete installation support"
-      ]
-    }
-  ],
-
-  offgrid: [
-    {
-      id: "basic-offgrid",
-      name: "Basic Off-Grid",
-      subtitle: "Essential backup for your home",
-      capacity: "1 kW",
-      battery: "2.4 kWh",
-      backup: "4–6 Hours",
-      cost: "₹95,000",
-      image: IMAGES[0],
-      popular: false,
-      features: [
-        "Independent solar power system",
-        "Battery energy storage",
-        "Power backup during outages",
-        "Professional installation"
-      ]
-    },
-    {
-      id: "standard-offgrid",
-      name: "Standard Off-Grid",
-      subtitle: "Reliable everyday power backup",
-      capacity: "2 kW",
-      battery: "4.8 kWh",
-      backup: "6–8 Hours",
-      cost: "₹1,75,000",
-      image: IMAGES[1],
-      popular: true,
-      features: [
-        "High-efficiency solar panels",
-        "Advanced battery storage",
-        "Extended backup capability",
-        "Professional installation"
-      ]
-    },
-    {
-      id: "premium-offgrid",
-      name: "Premium Off-Grid",
-      subtitle: "Enhanced independent power",
-      capacity: "3 kW",
-      battery: "7.2 kWh",
-      backup: "8–10 Hours",
-      cost: "₹2,55,000",
-      image: IMAGES[2],
-      popular: false,
-      features: [
-        "Premium solar power system",
-        "High-capacity battery bank",
-        "Extended power backup",
-        "Complete installation support"
-      ]
-    }
-  ],
-
-  hybrid: [
-    {
-      id: "basic-hybrid",
-      name: "Basic Hybrid",
-      subtitle: "Grid savings with battery backup",
-      capacity: "2 kW",
-      battery: "4.8 kWh",
-      central: "₹60,000",
-      state: "₹40,000",
-      subsidy: "₹1,00,000",
-      gross: "₹1,95,000",
-      net: "₹95,000",
-      image: IMAGES[0],
-      popular: false,
-      features: [
-        "Grid-connected solar system",
-        "Battery backup support",
-        "Central & state subsidy breakdown",
-        "Professional installation"
-      ]
-    },
-    {
-      id: "standard-hybrid",
-      name: "Standard Hybrid",
-      subtitle: "Balanced power and backup",
-      capacity: "3 kW",
-      battery: "7.2 kWh",
-      central: "₹78,000",
-      state: "₹50,000",
-      subsidy: "₹1,28,000",
-      gross: "₹2,75,000",
-      net: "₹1,47,000",
-      image: IMAGES[1],
-      popular: true,
-      features: [
-        "High-efficiency solar panels",
-        "Advanced battery storage",
-        "Maximum listed subsidy",
-        "Grid and backup flexibility"
-      ]
-    },
-    {
-      id: "premium-hybrid",
-      name: "Premium Hybrid",
-      subtitle: "Powerful hybrid energy solution",
-      capacity: "5 kW",
-      battery: "9.6 kWh",
-      central: "₹78,000 (Cap)",
-      state: "₹50,000 (Cap)",
-      subsidy: "₹1,28,000",
-      gross: "₹3,95,000",
-      net: "₹2,67,000",
-      image: IMAGES[2],
-      popular: false,
-      features: [
-        "High-capacity solar system",
-        "Premium battery storage",
-        "Eligible subsidy breakdown",
-        "Complete installation support"
-      ]
-    }
-  ]
+  return `${API_BASE}${img}`;
 };
 
-const openWhatsApp = (message) => {
-  window.open(
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
-    "_blank",
-    "noopener,noreferrer"
-  );
+const formatInr = (val) => {
+  const num = Number(val);
+  if (val === undefined || val === null || val === "" || Number.isNaN(num)) {
+    return "₹0";
+  }
+  return `₹${num.toLocaleString("en-IN")}`;
 };
 
-const DetailItem = ({ icon, label, value, highlight }) => (
-  <div className={`ResidentialMain-detail ${highlight ? "ResidentialMain-detail-highlight" : ""}`}>
-    <div className="ResidentialMain-detail-icon">{icon}</div>
-    <div className="ResidentialMain-detail-content">
-      <span>{label}</span>
-      <strong>{value || "—"}</strong>
-    </div>
-  </div>
-);
+const ResidentialMain = () => {
+  const [packages, setPackages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [activeGrid, setActiveGrid] = useState("All");
 
-const PackageCard = ({ pkg, index, system }) => {
-  const isOffGrid = system.id === "offgrid";
+  const fetchPackages = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const res = await fetch(PACKAGE_API);
+      const result = await res.json();
+      if (!res.ok) {
+        throw new Error(result.message || "Failed to load solar packages");
+      }
+      setPackages(Array.isArray(result.data) ? result.data : []);
+    } catch (err) {
+      setError(err.message || "Unable to connect to the server.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  const handleQuote = () => {
-    openWhatsApp(
-      `Hello ${BRAND}, I am interested in the ${pkg.name} package under the ${system.title} system. Please share more details and a quotation.`
-    );
-  };
+  useEffect(() => {
+    fetchPackages();
+  }, [fetchPackages]);
+
+  const filtered = useMemo(() => {
+    if (activeGrid === "All") return packages;
+    return packages.filter((p) => p.gridType === activeGrid);
+  }, [packages, activeGrid]);
 
   return (
-    <article
-      className={`ResidentialMain-card ${pkg.popular ? "ResidentialMain-card-popular" : ""}`}
-      style={{ "--card-index": index }}
-    >
-      {pkg.popular && (
-        <div className="ResidentialMain-popular">
-          <FaStar /> Most Popular
-        </div>
-      )}
-
-      <div className="ResidentialMain-card-image">
-        <img src={pkg.image} alt={`${pkg.name} solar package`} loading="lazy" />
-        <div className="ResidentialMain-image-overlay" />
-
-        <span className="ResidentialMain-capacity">
-          <FaSun /> {pkg.capacity}
-        </span>
-      </div>
-
-      <div className="ResidentialMain-card-body">
-        <div className="ResidentialMain-card-heading">
-          <div className="ResidentialMain-package-icon">
-            {isOffGrid ? <FaBatteryFull /> : system.icon}
-          </div>
-
-          <div>
-            <h3>{pkg.name}</h3>
-            <p>{pkg.subtitle}</p>
-          </div>
-        </div>
-
-        <div className="ResidentialMain-details">
-          <DetailItem icon={<FaBolt />} label="Capacity" value={pkg.capacity} />
-
-          {system.id === "ongrid" && (
-            <DetailItem
-              icon={<FaRulerCombined />}
-              label="Roof Area"
-              value={pkg.roof}
-            />
-          )}
-
-          {isOffGrid && (
-            <>
-              <DetailItem
-                icon={<FaBatteryFull />}
-                label="Battery Bank"
-                value={pkg.battery}
-              />
-              <DetailItem
-                icon={<FaClock />}
-                label="Estimated Backup"
-                value={pkg.backup}
-              />
-            </>
-          )}
-
-          {system.id === "hybrid" && (
-            <DetailItem
-              icon={<FaBatteryFull />}
-              label="Battery Bank"
-              value={pkg.battery}
-            />
-          )}
-
-          {!isOffGrid && (
-            <>
-              <DetailItem
-                icon={<FaRupeeSign />}
-                label="Central Subsidy"
-                value={pkg.central}
-                highlight
-              />
-              <DetailItem
-                icon={<FaRupeeSign />}
-                label="Odisha State Subsidy"
-                value={pkg.state}
-                highlight
-              />
-              <DetailItem
-                icon={<FaCheckCircle />}
-                label="Total Subsidy"
-                value={pkg.subsidy}
-                highlight
-              />
-              <DetailItem
-                icon={<FaRupeeSign />}
-                label="Gross EPC Cost"
-                value={pkg.gross}
-              />
-            </>
-          )}
-        </div>
-
-        
-
-        <div className="ResidentialMain-price-section">
-          <div className="ResidentialMain-price">
-            <span>{isOffGrid ? "Turnkey Cost" : "Net Out-of-Pocket"}</span>
-            <strong>{isOffGrid ? pkg.cost : pkg.net}</strong>
-            {!isOffGrid && <small>After listed subsidy</small>}
-          </div>
-
-          <button
-            type="button"
-            className="ResidentialMain-quote-btn"
-            onClick={handleQuote}
-          >
-            <FaWhatsapp />
-            Get Quote
-            <FaArrowRight />
-          </button>
-        </div>
-      </div>
-    </article>
-  );
-};
-
-const ResidentialMain = ({ onBack }) => {
-  const [activeSystem, setActiveSystem] = useState("ongrid");
-
-  const currentSystem = SYSTEMS.find(
-    (system) => system.id === activeSystem
-  );
-
-  const currentPackages = PACKAGE_DATA[activeSystem];
-
-  return (
-    <section className="ResidentialMain">
-      <div className="ResidentialMain-container">
-
-        {onBack && (
-          <button
-            type="button"
-            className="ResidentialMain-back"
-            onClick={onBack}
-          >
-            <FaArrowLeft /> Back
-          </button>
-        )}
-
-        <header className="ResidentialMain-header">
-          <span className="ResidentialMain-tag">Residential Solar</span>
-
-          <h2>
-            Choose Your Perfect
-            <span> Home Solar Solution</span>
-          </h2>
-
+    <section className="sxf-pkg-page">
+      <div className="sxf-pkg-container">
+        {/* Heading */}
+        <header className="sxf-pkg-head">
+          <span className="sxf-pkg-eyebrow">
+            <Sun size={14} /> RESIDENTIAL SOLAR SOLUTIONS
+          </span>
+          <h1>
+            Transparent Solar <span>Packages & Pricing</span>
+          </h1>
           <p>
-            Discover affordable solar packages with transparent pricing,
-            eligible subsidies and reliable installation from {BRAND}.
+            Explore our ready-to-install home solar systems with government
+            subsidy details, roof area requirements, and net pricing fetched
+            live from Solarex.
           </p>
         </header>
 
-        <div className="ResidentialMain-system-section">
-          <div className="ResidentialMain-system-heading">
-            <h3>Choose Your Solar System</h3>
-            <p>Select a system to explore available packages</p>
-          </div>
-
-          <div className="ResidentialMain-system-tabs">
-            {SYSTEMS.map((system) => (
-              <button
-                type="button"
-                key={system.id}
-                className={`ResidentialMain-system-tab ${
-                  activeSystem === system.id ? "active" : ""
-                }`}
-                onClick={() => setActiveSystem(system.id)}
-                aria-pressed={activeSystem === system.id}
-              >
-                <span className="ResidentialMain-system-icon">
-                  {system.icon}
-                </span>
-
-                <span className="ResidentialMain-system-label">
-                  <strong>{system.title}</strong>
-                  <small>{system.subtitle}</small>
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="ResidentialMain-package-heading">
-          <div>
-            <span>EXPLORE YOUR OPTIONS</span>
-            <h3>
-              {currentSystem.title} <strong>Packages</strong>
-            </h3>
-            <p>
-              Choose the package that matches your energy requirements
-              and budget.
-            </p>
-          </div>
-
-          <div className="ResidentialMain-package-count">
-            <strong>{currentPackages.length}</strong>
-            <span>Available Packages</span>
-          </div>
-        </div>
-
-        <div
-          className={`ResidentialMain-grid ${currentPackages.length === 4 ? "ResidentialMain-grid-four" : ""}`}
-          key={activeSystem}
-        >
-          {currentPackages.map((pkg, index) => (
-            <PackageCard
-              key={pkg.id}
-              pkg={pkg}
-              index={index}
-              system={currentSystem}
-            />
+        {/* Grid Type Tabs */}
+        <div className="sxf-pkg-tabs">
+          {GRID_TABS.map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              className={`sxf-pkg-tab ${activeGrid === tab ? "is-active" : ""}`}
+              onClick={() => setActiveGrid(tab)}
+            >
+              {tab}
+            </button>
           ))}
         </div>
 
+        {/* Content */}
+        {loading ? (
+          <div className="sxf-pkg-grid">
+            {[1, 2, 3].map((n) => (
+              <div className="sxf-pkg-skeleton" key={n} />
+            ))}
+          </div>
+        ) : error ? (
+          <div className="sxf-pkg-state">
+            <h3>Could not load packages</h3>
+            <p>{error}</p>
+            <button type="button" onClick={fetchPackages}>
+              Try Again
+            </button>
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="sxf-pkg-state">
+            <Package size={40} />
+            <h3>
+              {packages.length === 0
+                ? "Solar packages are being updated"
+                : `No ${activeGrid} packages available`}
+            </h3>
+            <p>
+              {packages.length === 0
+                ? "Packages added from the Admin Panel will appear here automatically."
+                : "Try selecting another grid type to view available options."}
+            </p>
+          </div>
+        ) : (
+          <div className="sxf-pkg-grid">
+            {filtered.map((pkg) => {
+              const totalSubsidy =
+                (Number(pkg.centralSubsidy) || 0) +
+                (Number(pkg.stateSubsidy) || 0);
+
+              return (
+                <article className="sxf-pkg-card" key={pkg._id}>
+                  <div className="sxf-pkg-card-accent" />
+
+                  <div className="sxf-pkg-media">
+                    {pkg.image ? (
+                      <img
+                        src={getImageUrl(pkg.image)}
+                        alt={pkg.packageName}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="sxf-pkg-media-fallback">
+                        <Sun size={42} />
+                      </div>
+                    )}
+                    <span className="sxf-pkg-grid-badge">{pkg.gridType}</span>
+                    <span className="sxf-pkg-kw-badge">
+                      <Zap size={12} /> {pkg.capacity} kW
+                    </span>
+                  </div>
+
+                  <div className="sxf-pkg-body">
+                    <div className="sxf-pkg-title-block">
+                      <h2>{pkg.packageName}</h2>
+                      {pkg.subtitle && <p>{pkg.subtitle}</p>}
+                    </div>
+
+                    <div className="sxf-pkg-meta-row">
+                      {pkg.companyName && (
+                        <span>
+                          <Building2 size={13} /> {pkg.companyName}
+                        </span>
+                      )}
+                      {pkg.modelAvailability && (
+                        <span className="sxf-pkg-avail">
+                          <CheckCircle2 size={12} /> {pkg.modelAvailability}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Specs */}
+                    <div className="sxf-pkg-specs">
+                      <div className="sxf-pkg-spec">
+                        <span>
+                          <Ruler size={13} /> Roof Area
+                        </span>
+                        <strong>
+                          {pkg.roofArea ? `${pkg.roofArea} sq.ft` : "—"}
+                        </strong>
+                      </div>
+                      <div className="sxf-pkg-spec">
+                        <span>
+                          <Landmark size={13} /> Central Subsidy
+                        </span>
+                        <strong>{formatInr(pkg.centralSubsidy)}</strong>
+                      </div>
+                      <div className="sxf-pkg-spec">
+                        <span>
+                          <Landmark size={13} /> State Subsidy
+                        </span>
+                        <strong>{formatInr(pkg.stateSubsidy)}</strong>
+                      </div>
+                      <div className="sxf-pkg-spec">
+                        <span>
+                          <IndianRupee size={13} /> Gross EPC
+                        </span>
+                        <strong>{formatInr(pkg.grossEpc)}</strong>
+                      </div>
+                    </div>
+
+                    {/* Net Cost Highlight */}
+                    <div className="sxf-pkg-price-box">
+                      <div>
+                        <small>Estimated Net Cost</small>
+                        {totalSubsidy > 0 && (
+                          <span className="sxf-pkg-savings">
+                            <Sparkles size={11} /> Saves{" "}
+                            {formatInr(totalSubsidy)}
+                          </span>
+                        )}
+                      </div>
+                      <strong>{formatInr(pkg.netCost)}</strong>
+                    </div>
+
+                    {pkg.additionalDetails && (
+                      <p className="sxf-pkg-notes">{pkg.additionalDetails}</p>
+                    )}
+
+                    <Link to="/contact" className="sxf-pkg-cta">
+                      Get Free Quote <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

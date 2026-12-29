@@ -1,479 +1,255 @@
-
-import React, { useEffect, useMemo, useState } from "react";
-import Blogmg1 from '../../assets/Blog1stimg.webp'
-import BlogImg2 from '../../assets/BlogImg2.webp'
-import  BlogImg3 from '../../assets/Blogimg3.webp'
-import  BlogImg4 from '../../assets/Blogimg4.webp'
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  Search,
+  CalendarDays,
+  UserRound,
+  ArrowRight,
+  BookOpen,
+  Sun,
+  Tag,
+  X,
+} from "lucide-react";
 import "./BlogMain.css";
 
-const blogData = [
-  {
-    id: 1,
-    title: "Rooftop Solar Installation in Dhenkanal,Odisha – A Greener Future",
-    date: "15 Nov 2026",
-    category: "Solar Projects",
-    description:
-      "As the world moves towards clean and sustainable energy, rooftop solar installation is becoming a popular choice in Dhenkanal,Odisha .",
-    image:
-      Blogmg1,
-    readTime: "5 min read",
-  },
-  {
-    id: 2,
-    title: "Our 1 MW Solar Farm Project Successfully Completed",
-    date: "10 Nov 2026",
-    category: "Solar Projects",
-    description:
-      "A milestone achievement in renewable energy with a 1 MW solar power plant, delivering sustainable electricity and long-term value.",
-    image:
-      BlogImg2,
-    readTime: "6 min read",
-  },
-  {
-    id: 3,
-    title: "Top 5 Benefits of Solar Energy for Your Business",
-    date: "05 Nov 2026",
-    category: "Solar Tips",
-    description:
-      "Switch to solar and enjoy long-term savings, energy independence and more. Discover why businesses are choosing solar power.",
-    image:
-      BlogImg3,
-    readTime: "4 min read",
-  },
-  {
-    id: 4,
-    title: "India's Solar Growth Reaches New Heights",
-    date: "28 Oct 2026",
-    category: "Industry News",
-    description:
-      "India continues to accelerate its renewable energy journey with ambitious solar initiatives and expanding clean energy infrastructure.",
-    image:
-      BlogImg4,
-    readTime: "7 min read",
-  },
-  {
-    id: 5,
-    title: "Benefits of Solar Energy Today",
-    date: "20 Oct 2026",
-    category: "Green Energy",
-    description:
-      "Explore how clean solar energy can reduce carbon emissions, lower electricity costs and create a greener future for everyone.",
-    image:
-      "https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1000&auto=format&fit=crop&q=85",
-    readTime: "5 min read",
-  },
-];
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const BLOG_API = `${API_BASE}/api/blogs?published=true`;
 
-const categories = [
-  "Solar Projects",
-  "Solar Tips",
-  "Industry News",
-  "Green Energy",
-];
+const getImageUrl = (img) => {
+  if (!img) return "";
+  if (
+    img.startsWith("http://") ||
+    img.startsWith("https://") ||
+    img.startsWith("data:")
+  ) {
+    return img;
+  }
+  return `${API_BASE}${img}`;
+};
+
+const stripHtml = (html = "") =>
+  html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+
+const formatDate = (dateStr) => {
+  if (!dateStr) return "";
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
 
 const BlogMain = () => {
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
-  const [searchText, setSearchText] = useState("");
-  const [showSearch, setShowSearch] = useState(false);
 
-  // Scroll reveal animation
+  const fetchBlogs = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const res = await fetch(BLOG_API);
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.message || "Failed to load articles");
+      setBlogs(Array.isArray(result.data) ? result.data : []);
+    } catch (err) {
+      setError(err.message || "Unable to connect to the server.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
-    const elements = document.querySelectorAll(
-      ".BlogMain-reveal"
-    );
+    fetchBlogs();
+  }, [fetchBlogs]);
 
-    if (!("IntersectionObserver" in window)) {
-      elements.forEach((element) =>
-        element.classList.add("BlogMain-visible")
-      );
-      return;
-    }
+  const categories = useMemo(() => {
+    const set = new Set(blogs.map((b) => b.category).filter(Boolean));
+    return ["All", ...Array.from(set)];
+  }, [blogs]);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("BlogMain-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -35px 0px",
-      }
-    );
-
-    elements.forEach((element) => observer.observe(element));
-
-    return () => observer.disconnect();
-  }, [activeCategory, searchText, showSearch]);
-
-  // Filter articles
   const filteredBlogs = useMemo(() => {
-    return blogData.filter((blog) => {
-      const matchesCategory =
-        activeCategory === "All" ||
-        blog.category === activeCategory;
-
-      const matchesSearch =
-        blog.title.toLowerCase().includes(searchText.toLowerCase()) ||
-        blog.description.toLowerCase().includes(searchText.toLowerCase());
-
-      return matchesCategory && matchesSearch;
+    const q = search.trim().toLowerCase();
+    return blogs.filter((blog) => {
+      const matchCat =
+        activeCategory === "All" || blog.category === activeCategory;
+      const matchQ =
+        !q ||
+        `${blog.title} ${blog.category} ${blog.author} ${blog.tags} ${blog.shortDescription}`
+          .toLowerCase()
+          .includes(q);
+      return matchCat && matchQ;
     });
-  }, [activeCategory, searchText]);
-
-  // Category selection
-  const handleCategory = (category) => {
-    setActiveCategory(category);
-  };
-
-  // Recent post navigation
-  const handleRecentPost = (id) => {
-    const element = document.getElementById(
-      `BlogMain-post-${id}`
-    );
-
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    }
-  };
-
-  // Search toggle
-  const handleSearchToggle = () => {
-    setShowSearch((previous) => {
-      if (previous) {
-        setSearchText("");
-      }
-      return !previous;
-    });
-  };
+  }, [blogs, search, activeCategory]);
 
   return (
-    <section className="BlogMain">
+    <section className="sxf-blog-page">
+      <div className="sxf-blog-container">
+        {/* Heading */}
+        <header className="sxf-blog-head">
+          <span className="sxf-blog-eyebrow">
+            <Sun size={14} /> SOLAREX INSIGHTS & GUIDES
+          </span>
+          <h1>
+            Solar Energy <span>Knowledge Hub</span>
+          </h1>
+          <p>
+            Expert guides, government subsidy updates, installation tips, and
+            clean energy stories curated by the Solarex team.
+          </p>
+        </header>
 
-      {/* Background Decorations */}
-      <div className="BlogMain-background-shape BlogMain-shape-one"></div>
-      <div className="BlogMain-background-shape BlogMain-shape-two"></div>
-
-      <div className="BlogMain-container">
-
-        {/* Main Content */}
-        <main className="BlogMain-main">
-
-          {/* Heading */}
-          <div className="BlogMain-heading BlogMain-reveal">
-
-            <span className="BlogMain-subtitle">
-              OUR KNOWLEDGE & EXPERTISE
-            </span>
-
-            <h1>
-              Latest <span>Solar</span> Insights
-            </h1>
-
-            <div className="BlogMain-heading-line">
-              <span></span>
-            </div>
-
-            <p>
-              Explore the latest solar projects, renewable energy
-              innovations and expert insights for a sustainable future.
-            </p>
-
-          </div>
-
-          {/* Toolbar */}
-          <div className="BlogMain-toolbar BlogMain-reveal">
-
-            <div className="BlogMain-results">
-              <span className="BlogMain-results-dot"></span>
-
-              {activeCategory === "All"
-                ? "Latest Articles"
-                : activeCategory}
-            </div>
-
-            <button
-              className={`BlogMain-search-toggle ${
-                showSearch ? "BlogMain-search-active" : ""
-              }`}
-              onClick={handleSearchToggle}
-              type="button"
-              aria-label="Toggle blog search"
-              aria-expanded={showSearch}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                width="18"
-                height="18"
+        {/* Controls */}
+        <div className="sxf-blog-controls">
+          <div className="sxf-blog-cats">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`sxf-blog-chip ${
+                  activeCategory === cat ? "is-active" : ""
+                }`}
+                onClick={() => setActiveCategory(cat)}
               >
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="m16 16 4 4"></path>
-              </svg>
-              Search
-            </button>
-
+                {cat}
+              </button>
+            ))}
           </div>
 
-          {/* Search */}
-          {showSearch && (
-            <div className="BlogMain-search-box">
-
-              <input
-                type="search"
-                placeholder="Search solar articles..."
-                value={searchText}
-                onChange={(e) => setSearchText(e.target.value)}
-                aria-label="Search solar articles"
-                autoFocus
-              />
-
-              {searchText && (
-                <button
-                  type="button"
-                  onClick={() => setSearchText("")}
-                  aria-label="Clear search"
-                >
-                  ×
-                </button>
-              )}
-
-            </div>
-          )}
-
-          {/* Blog Articles */}
-          <div className="BlogMain-list">
-
-            {filteredBlogs.length > 0 ? (
-              filteredBlogs.map((blog, index) => (
-                <article
-                  className="BlogMain-item BlogMain-reveal"
-                  id={`BlogMain-post-${blog.id}`}
-                  key={blog.id}
-                  style={{
-                    transitionDelay: `${Math.min(index * 90, 270)}ms`,
-                  }}
-                >
-
-                  {/* Image */}
-                  <div className="BlogMain-image">
-
-                    <img
-                      src={blog.image}
-                      alt={blog.title}
-                      loading={index > 1 ? "lazy" : "eager"}
-                    />
-
-                    <span className="BlogMain-image-overlay"></span>
-
-                    <span className="BlogMain-image-category">
-                      {blog.category}
-                    </span>
-
-                  </div>
-
-                  {/* Content */}
-                  <div className="BlogMain-content">
-
-                    <div className="BlogMain-meta">
-
-                      <span className="BlogMain-date">
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="15"
-                          height="15"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                        >
-                          <rect
-                            x="3"
-                            y="5"
-                            width="18"
-                            height="16"
-                            rx="2"
-                          />
-                          <path d="M16 3v4M8 3v4M3 10h18" />
-                        </svg>
-
-                        {blog.date}
-                      </span>
-
-                      <span className="BlogMain-read-time">
-                        {blog.readTime}
-                      </span>
-
-                    </div>
-
-                    <h2>{blog.title}</h2>
-
-                    <p>{blog.description}</p>
-
-                    <button
-                      type="button"
-                      className="BlogMain-read-more"
-                      onClick={() => handleRecentPost(blog.id)}
-                    >
-                      Read More
-                      <span>→</span>
-                    </button>
-
-                  </div>
-
-                </article>
-              ))
-            ) : (
-
-              <div className="BlogMain-empty">
-
-                <div className="BlogMain-empty-icon">✦</div>
-
-                <h3>No Articles Found</h3>
-
-                <p>
-                  No articles match your current search or category.
-                  Try another category or search term.
-                </p>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory("All");
-                    setSearchText("");
-                  }}
-                >
-                  View All Articles
-                </button>
-
-              </div>
-
-            )}
-
-          </div>
-
-        </main>
-
-        {/* RIGHT SIDEBAR */}
-        <aside className="BlogMain-sidebar">
-
-          {/* Categories */}
-          <div className="BlogMain-sidebar-section BlogMain-reveal">
-
-            <div className="BlogMain-sidebar-title">
-              <h3>Categories</h3>
-              <span></span>
-            </div>
-
-            <div className="BlogMain-category-list">
-
+          <div className="sxf-blog-search">
+            <Search size={17} />
+            <input
+              type="text"
+              placeholder="Search articles, topics, tags..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            {search && (
               <button
                 type="button"
-                className={`BlogMain-category-item ${
-                  activeCategory === "All"
-                    ? "BlogMain-category-active"
-                    : ""
-                }`}
-                onClick={() => handleCategory("All")}
-                aria-pressed={activeCategory === "All"}
+                onClick={() => setSearch("")}
+                aria-label="Clear search"
               >
-                <span className="BlogMain-category-icon">✦</span>
-                <span>All Articles</span>
-                <span className="BlogMain-category-arrow">›</span>
+                <X size={14} />
               </button>
-
-              {categories.map((category, index) => (
-                <button
-                  type="button"
-                  key={category}
-                  className={`BlogMain-category-item ${
-                    activeCategory === category
-                      ? "BlogMain-category-active"
-                      : ""
-                  }`}
-                  onClick={() => handleCategory(category)}
-                  aria-pressed={activeCategory === category}
-                >
-
-                  <span className="BlogMain-category-icon">
-                    {["☀", "✧", "▦", "♧"][index]}
-                  </span>
-
-                  <span>{category}</span>
-
-                  <span className="BlogMain-category-arrow">›</span>
-
-                </button>
-              ))}
-
-            </div>
-
+            )}
           </div>
+        </div>
 
-          {/* Recent Posts */}
-          <div className="BlogMain-sidebar-section BlogMain-recent-section BlogMain-reveal">
-
-            <div className="BlogMain-sidebar-title">
-              <h3>Recent Posts</h3>
-              <span></span>
-            </div>
-
-            <div className="BlogMain-recent-list">
-
-              {blogData.map((blog) => (
-                <button
-                  type="button"
-                  key={blog.id}
-                  className="BlogMain-recent-item"
-                  onClick={() => handleRecentPost(blog.id)}
-                  title={blog.title}
-                >
-
-                  <span>{blog.title}</span>
-
-                  <span className="BlogMain-recent-arrow">→</span>
-
-                </button>
-              ))}
-
-            </div>
-
+        {/* Content */}
+        {loading ? (
+          <div className="sxf-blog-grid">
+            {[1, 2, 3].map((n) => (
+              <div className="sxf-blog-skeleton" key={n}>
+                <div className="sxf-blog-sk-img" />
+                <div className="sxf-blog-sk-body">
+                  <div className="sxf-blog-sk-line is-lg" />
+                  <div className="sxf-blog-sk-line is-md" />
+                  <div className="sxf-blog-sk-line is-sm" />
+                </div>
+              </div>
+            ))}
           </div>
-
-          {/* Sidebar Highlight */}
-          <div className="BlogMain-sidebar-highlight BlogMain-reveal">
-
-            <div className="BlogMain-highlight-icon">☀</div>
-
-            <span>POWERING A GREENER TOMORROW</span>
-
+        ) : error ? (
+          <div className="sxf-blog-state">
+            <h3>Could not load articles</h3>
+            <p>{error}</p>
+            <button type="button" onClick={fetchBlogs}>
+              Try Again
+            </button>
+          </div>
+        ) : filteredBlogs.length === 0 ? (
+          <div className="sxf-blog-state">
+            <BookOpen size={38} />
             <h3>
-              A Brighter Future
-              <br />
-              Starts With Solar.
+              {blogs.length === 0
+                ? "New articles coming soon"
+                : "No matching articles found"}
             </h3>
-
-            <div className="BlogMain-highlight-line"></div>
-
             <p>
-              Discover innovative solar solutions and make
-              a sustainable difference.
+              {blogs.length === 0
+                ? "Published blog posts from the Admin Panel will appear here automatically."
+                : "Try clearing your search or selecting another category."}
             </p>
-
           </div>
+        ) : (
+          <div className="sxf-blog-grid">
+            {filteredBlogs.map((blog) => {
+              const targetUrl = `/blog/${encodeURIComponent(
+                blog.slug || blog._id
+              )}`;
+              const excerpt =
+                blog.shortDescription || stripHtml(blog.content).slice(0, 140);
+              const tagList = blog.tags
+                ? blog.tags
+                    .split(",")
+                    .map((t) => t.trim())
+                    .filter(Boolean)
+                    .slice(0, 3)
+                : [];
 
-        </aside>
+              return (
+                <article className="sxf-blog-card" key={blog._id}>
+                  <Link to={targetUrl} className="sxf-blog-card-media">
+                    {blog.featuredImage ? (
+                      <img
+                        src={getImageUrl(blog.featuredImage)}
+                        alt={blog.title}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="sxf-blog-placeholder">
+                        <Sun size={40} />
+                      </div>
+                    )}
+                    {blog.category && (
+                      <span className="sxf-blog-cat-pill">{blog.category}</span>
+                    )}
+                  </Link>
 
+                  <div className="sxf-blog-card-body">
+                    <div className="sxf-blog-meta">
+                      <span>
+                        <UserRound size={13} /> {blog.author || "Solarex Team"}
+                      </span>
+                      {blog.publishDate && (
+                        <span>
+                          <CalendarDays size={13} />{" "}
+                          {formatDate(blog.publishDate)}
+                        </span>
+                      )}
+                    </div>
+
+                    <h2>
+                      <Link to={targetUrl}>{blog.title}</Link>
+                    </h2>
+
+                    <p>{excerpt}</p>
+
+                    {tagList.length > 0 && (
+                      <div className="sxf-blog-tags">
+                        {tagList.map((tag) => (
+                          <span key={tag}>
+                            <Tag size={10} /> {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <Link to={targetUrl} className="sxf-blog-readmore">
+                      Read Full Article <ArrowRight size={15} />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
-
     </section>
   );
 };

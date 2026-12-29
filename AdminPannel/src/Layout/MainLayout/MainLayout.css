@@ -27,7 +27,7 @@
   --sxa-sidebar-full: 288px;
   --sxa-rail-w: 84px;
   --sxa-sidebar-w: var(--sxa-sidebar-full);
-  --sxa-topbar-h: 68px;
+  --sxa-topbar-h: 60px;
 
   --sxa-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sxa-font-ui: "Manrope", "Segoe UI", system-ui, sans-serif;

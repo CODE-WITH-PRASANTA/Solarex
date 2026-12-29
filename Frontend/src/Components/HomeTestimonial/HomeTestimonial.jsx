@@ -25,8 +25,9 @@ import HomeTestimonialHouse from "../../assets/testimonial-house.png";
 import "./HomeTestimonial.css";
 
 /* ---------- Settings ---------- */
-const HOMETESTIMONIAL_BRAND = "Famous-Power";
-const HOMETESTIMONIAL_STORAGE_KEY = "HomeTestimonialUserReviews";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const TESTIMONIAL_API = `${API_BASE}/api/testimonials`;
+const HOMETESTIMONIAL_BRAND = "Solarex";
 const HOMETESTIMONIAL_AUTOPLAY_MS = 4000; /* cards move every 4 seconds */
 const HOMETESTIMONIAL_MAX_TEXT = 400;
 
@@ -39,58 +40,7 @@ const HomeTestimonialRatingLabels = [
   "Excellent",
 ];
 
-/* Add an `image` to any item to show a photo instead of initials, e.g.
-   import rohit from "../../assets/rohit.jpg";  ->  image: rohit      */
-const HomeTestimonialDefaults = [
-  {
-    id: "default-1",
-    name: "Rohit Sharma",
-    city: "Bhubaneswar",
-    rating: 5,
-    text: `Excellent service and professional installation. My electricity bill has reduced by more than 70% after switching to solar with ${HOMETESTIMONIAL_BRAND}.`,
-    image: null,
-  },
-  {
-    id: "default-2",
-    name: "Priyanka Nayak",
-    city: "Cuttack",
-    rating: 5,
-    text: "The team was very helpful from consultation to installation. The system works perfectly and the after-sales support is also great!",
-    image: null,
-  },
-  {
-    id: "default-3",
-    name: "Sandeep Mohanty",
-    city: "Puri",
-    rating: 5,
-    text: "A reliable and trustworthy company. The solar system is high quality and saves a lot on our monthly electricity costs. Highly recommended!",
-    image: null,
-  },
-  {
-    id: "default-4",
-    name: "Ananya Das",
-    city: "Berhampur",
-    rating: 4,
-    text: "Smooth process, clear pricing and no hidden charges. The panels were installed in just two days and everything is working great.",
-    image: null,
-  },
-  {
-    id: "default-5",
-    name: "Suresh Patra",
-    city: "Rourkela",
-    rating: 5,
-    text: "We installed a rooftop system for our shop and the savings started from the very first month. Very professional team.",
-    image: null,
-  },
-  {
-    id: "default-6",
-    name: "Mamata Behera",
-    city: "Balasore",
-    rating: 5,
-    text: "Friendly staff who explained every detail of the subsidy and paperwork. Truly a stress-free experience from start to finish.",
-    image: null,
-  },
-];
+/* ---------- Live testimonials are fetched from MongoDB API ---------- */
 
 const HomeTestimonialFields = [
   {
@@ -183,10 +133,9 @@ const HomeTestimonialStars = ({ value, className = "" }) => (
 
 /* ---------- Component ---------- */
 const HomeTestimonial = () => {
-  const [reviews, setReviews] = useState(() => [
-    ...loadHomeTestimonialSaved(),
-    ...HomeTestimonialDefaults,
-  ]);
+  const [reviews, setReviews] = useState([]);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [perView, setPerView] = useState(getHomeTestimonialPerView);
@@ -241,18 +190,30 @@ const HomeTestimonial = () => {
     };
   }, [animate]);
 
-  /* Save only the visitor-submitted reviews (no email / phone stored) */
+  /* Fetch ONLY published testimonials from Backend MongoDB (no dummy fallback) */
   useEffect(() => {
-    try {
-      const userReviews = reviews.filter((item) => item.isUser);
-      window.localStorage.setItem(
-        HOMETESTIMONIAL_STORAGE_KEY,
-        JSON.stringify(userReviews)
-      );
-    } catch (error) {
-      /* storage unavailable - ignore */
-    }
-  }, [reviews]);
+    let mounted = true;
+    fetch(`${TESTIMONIAL_API}?published=true`)
+      .then((res) => res.json())
+      .then((result) => {
+        if (!mounted || !result.success || !Array.isArray(result.data)) return;
+        const liveReviews = result.data.map((item) => ({
+          id: item._id,
+          name: item.name,
+          city: item.city || "",
+          rating: item.rating || 5,
+          text: item.text,
+          image: null,
+        }));
+        setReviews(liveReviews);
+      })
+      .catch(() => {
+        if (mounted) setReviews([]);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   /* Clear pending timers on unmount */
   useEffect(
@@ -348,7 +309,7 @@ const HomeTestimonial = () => {
     return found;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const found = validate();
@@ -357,39 +318,37 @@ const HomeTestimonial = () => {
       return;
     }
 
-    const newReview = {
-      id: `user-${Date.now()}`,
-      name: form.name.trim(),
-      city: form.city.trim(),
-      rating,
-      text: form.text.trim(),
-      image: null,
-      isUser: true,
-    };
+    try {
+      setSubmitting(true);
+      setSubmitError("");
+      const res = await fetch(TESTIMONIAL_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          city: form.city.trim(),
+          text: form.text.trim(),
+          rating,
+        }),
+      });
+      const result = await res.json();
+      if (!res.ok) {
+        throw new Error(result.message || "Failed to submit testimonial.");
+      }
 
-    setReviews((previous) => [newReview, ...previous]);
-    setAnimate(false);
-    setActiveIndex(0);
-    setFreshId(newReview.id);
-    setForm(HomeTestimonialEmptyForm);
-    setRating(0);
-    setHoverRating(0);
-    setErrors({});
-    setSuccess(true);
-
-    /* bring the new card into view */
-    timersRef.current.push(
-      window.setTimeout(() => {
-        if (reviewsRef.current) {
-          reviewsRef.current.scrollIntoView({
-            behavior: reduceMotion ? "auto" : "smooth",
-            block: "start",
-          });
-        }
-      }, 250)
-    );
-    timersRef.current.push(window.setTimeout(() => setSuccess(false), 5000));
-    timersRef.current.push(window.setTimeout(() => setFreshId(null), 6000));
+      setForm(HomeTestimonialEmptyForm);
+      setRating(0);
+      setHoverRating(0);
+      setErrors({});
+      setSuccess(true);
+      timersRef.current.push(window.setTimeout(() => setSuccess(false), 6000));
+    } catch (err) {
+      setSubmitError(err.message || "Could not submit your testimonial.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const shownRating = hoverRating || rating;
@@ -588,11 +547,17 @@ const HomeTestimonial = () => {
                 )}
               </div>
 
-              <button type="submit" className="HomeTestimonial__submit">
+              <button type="submit" className="HomeTestimonial__submit" disabled={submitting}>
                 <FaPaperPlane className="HomeTestimonial__submit-icon" aria-hidden="true" />
-                <span>Submit Testimonial</span>
+                <span>{submitting ? "Submitting..." : "Submit Testimonial"}</span>
               </button>
             </div>
+
+            {submitError && (
+              <p className="HomeTestimonial__error" role="alert">
+                {submitError}
+              </p>
+            )}
 
             <p
               className={`HomeTestimonial__success ${
@@ -603,7 +568,7 @@ const HomeTestimonial = () => {
             >
               {success && (
                 <>
-                  <FaCheckCircle aria-hidden="true" /> Thank you! Your testimonial has been added below.
+                  <FaCheckCircle aria-hidden="true" /> Thank you! Your testimonial has been submitted for review.
                 </>
               )}
             </p>

@@ -1,436 +1,428 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
-  Camera,
+  UserRound,
   Mail,
   Phone,
-  MapPin,
   Building2,
-  User,
+  MapPin,
+  BriefcaseBusiness,
+  Camera,
+  Upload,
+  X,
   Save,
-  Eye,
-  EyeOff,
-  Lock,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
   ShieldCheck,
-  Package,
-  FileText,
-  Users,
-  Trash2,
-  Calendar,
 } from "lucide-react";
-import "../Settings/Settings.css";
 import "./Profile.css";
 
-const STORAGE_KEY = "solarex_admin_profile";
-const MAX_IMAGE_MB = 2;
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const PROFILE_API = `${API_BASE}/api/profile`;
 
-const defaultProfile = {
-  firstName: "Golden",
-  lastName: "Admin",
-  role: "Super Admin",
-  email: "admin@solarex.in",
-  phone: "+91 98765 43210",
-  bio: "Managing Solarex solar packages, blogs and team.",
-  company: "Golden Sparx",
-  designation: "Administrator",
-  address: "",
-  city: "Bhubaneswar",
-  state: "Odisha",
-  pincode: "",
-  avatar: "",
-  joined: "January 2025",
-};
+const ACCEPTED_IMAGE_TYPES =
+  "image/*,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp,.tif,.tiff,.svg,.heic,.heif,.ico,.jfif";
+const IMAGE_EXT_REGEX =
+  /\.(jpg|jpeg|png|webp|gif|avif|bmp|tif|tiff|svg|heic|heif|ico|jfif)$/i;
 
-const loadProfile = () => {
-  try {
-    return { ...defaultProfile, ...(JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}) };
-  } catch {
-    return defaultProfile;
+const getImageUrl = (img) => {
+  if (!img) return "";
+  if (img.startsWith("http://") || img.startsWith("https://") || img.startsWith("data:")) {
+    return img;
   }
+  return `${API_BASE}${img}`;
 };
 
-const getStrength = (pw) => {
-  let score = 0;
-  if (pw.length >= 8) score++;
-  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
-  if (/\d/.test(pw)) score++;
-  if (/[^A-Za-z0-9]/.test(pw)) score++;
-  return score;
-};
-
-const strengthLabels = ["Too weak", "Weak", "Okay", "Good", "Strong"];
+const getInitials = (name = "") =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || "")
+    .join("") || "SX";
 
 const Profile = () => {
-  const fileRef = useRef(null);
+  const [form, setForm] = useState({
+    fullName: "",
+    role: "Administrator",
+    email: "",
+    phone: "",
+    company: "",
+    location: "",
+    bio: "",
+  });
+  const [avatarFile, setAvatarFile] = useState(null);
+  const [preview, setPreview] = useState("");
+  const [removeAvatar, setRemoveAvatar] = useState(false);
 
-  const [profile, setProfile] = useState(loadProfile);
-  const [saved, setSaved] = useState(loadProfile);
-  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState(null);
 
-  const [pw, setPw] = useState({ current: "", next: "", confirm: "" });
-  const [show, setShow] = useState({ current: false, next: false, confirm: false });
-  const [pwErrors, setPwErrors] = useState({});
+  const fileInputRef = useRef(null);
 
-  const dirty = JSON.stringify(profile) !== JSON.stringify(saved);
-  const strength = getStrength(pw.next);
+  const showToast = useCallback((type, text) => {
+    setToast({ type, text, id: Date.now() });
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2800);
+    const t = setTimeout(() => setToast(null), 3500);
     return () => clearTimeout(t);
   }, [toast]);
 
-  const showToast = (msg, type = "success") => setToast({ msg, type });
+  useEffect(() => {
+    const token = localStorage.getItem("sxa_token");
+    fetch(PROFILE_API, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
+      .then((res) => {
+        if (res.status === 401) {
+          localStorage.removeItem("sxa_token");
+          window.location.href = "/login";
+          return null;
+        }
+        return res.json();
+      })
+      .then((result) => {
+        if (result?.success && result.data) {
+          const d = result.data;
+          setForm({
+            fullName: d.fullName || "",
+            role: d.role || "Administrator",
+            email: d.email || "",
+            phone: d.phone || "",
+            company: d.company || "",
+            location: d.location || "",
+            bio: d.bio || "",
+          });
+          setPreview(getImageUrl(d.avatar));
+        }
+      })
+      .catch(() => showToast("error", "Could not load profile from server"))
+      .finally(() => setLoading(false));
+  }, [showToast]);
 
-  const update = (key, value) => {
-    setProfile((p) => ({ ...p, [key]: value }));
-    if (errors[key]) setErrors((e) => ({ ...e, [key]: "" }));
-  };
+  useEffect(() => {
+    return () => {
+      if (preview && preview.startsWith("blob:")) URL.revokeObjectURL(preview);
+    };
+  }, [preview]);
 
-  /* AVATAR */
-
-  const handleAvatar = (e) => {
+  const handleAvatarChange = (e) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      return showToast("Please choose an image file", "error");
+    const valid =
+      (file.type && file.type.startsWith("image/")) ||
+      IMAGE_EXT_REGEX.test(file.name || "");
+    if (!valid) {
+      showToast("error", "Please select a valid image file.");
+      return;
     }
-    if (file.size > MAX_IMAGE_MB * 1024 * 1024) {
-      return showToast(`Image must be under ${MAX_IMAGE_MB} MB`, "error");
+    if (file.size > 15 * 1024 * 1024) {
+      showToast("error", "Image size must be less than 15 MB.");
+      return;
     }
 
-    const reader = new FileReader();
-    reader.onload = () => update("avatar", reader.result);
-    reader.readAsDataURL(file);
-    e.target.value = "";
+    if (preview && preview.startsWith("blob:")) URL.revokeObjectURL(preview);
+    setAvatarFile(file);
+    setPreview(URL.createObjectURL(file));
+    setRemoveAvatar(false);
   };
 
-  /* PROFILE SAVE */
-
-  const validate = () => {
-    const err = {};
-    if (!profile.firstName.trim()) err.firstName = "First name is required";
-    if (!/^\S+@\S+\.\S+$/.test(profile.email)) err.email = "Enter a valid email";
-    if (profile.phone && !/^[+()\d\s-]{8,16}$/.test(profile.phone)) {
-      err.phone = "Enter a valid phone number";
-    }
-    if (profile.pincode && !/^\d{6}$/.test(profile.pincode)) {
-      err.pincode = "Pincode must be 6 digits";
-    }
-    setErrors(err);
-    return Object.keys(err).length === 0;
+  const handleRemoveAvatar = () => {
+    if (preview && preview.startsWith("blob:")) URL.revokeObjectURL(preview);
+    setAvatarFile(null);
+    setPreview("");
+    setRemoveAvatar(true);
   };
 
-  const handleSave = (e) => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return showToast("Please fix the highlighted fields", "error");
+    if (!form.fullName.trim()) {
+      showToast("error", "Full name is required.");
+      return;
+    }
+
+    const payload = new FormData();
+    Object.entries(form).forEach(([k, v]) => payload.append(k, v));
+    if (avatarFile) {
+      payload.append("avatar", avatarFile);
+    } else if (removeAvatar) {
+      payload.append("removeAvatar", "true");
+    }
+
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-    } catch {
-      return showToast("Could not save, image may be too large", "error");
+      setSaving(true);
+      const token = localStorage.getItem("sxa_token");
+      const res = await fetch(PROFILE_API, {
+        method: "PUT",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        body: payload,
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.message || "Failed to update profile");
+
+      setAvatarFile(null);
+      setRemoveAvatar(false);
+      setPreview(getImageUrl(result.data.avatar));
+      localStorage.setItem(
+        "sxa_admin_user",
+        JSON.stringify({
+          email: result.data.email,
+          fullName: result.data.fullName,
+          role: result.data.role,
+          avatar: result.data.avatar,
+        })
+      );
+      window.dispatchEvent(
+        new CustomEvent("sxa-profile-updated", { detail: result.data })
+      );
+      showToast("success", "Profile saved successfully!");
+    } catch (err) {
+      showToast("error", err.message || "Could not save profile");
+    } finally {
+      setSaving(false);
     }
-    setSaved(profile);
-    showToast("Profile updated successfully");
   };
-
-  const handleDiscard = () => {
-    setProfile(saved);
-    setErrors({});
-  };
-
-  /* PASSWORD */
-
-  const handlePassword = (e) => {
-    e.preventDefault();
-    const err = {};
-    if (!pw.current) err.current = "Enter your current password";
-    if (pw.next.length < 8) err.next = "Use at least 8 characters";
-    else if (strength < 3) err.next = "Password is too weak";
-    if (pw.confirm !== pw.next) err.confirm = "Passwords do not match";
-    setPwErrors(err);
-    if (Object.keys(err).length) return;
-
-    /* TODO: call your change password API here */
-    setPw({ current: "", next: "", confirm: "" });
-    showToast("Password changed successfully");
-  };
-
-  const initials =
-    `${profile.firstName?.[0] || ""}${profile.lastName?.[0] || ""}`.toUpperCase() || "A";
-
-  const stats = [
-    { label: "Packages", value: "24", icon: Package },
-    { label: "Blogs", value: "18", icon: FileText },
-    { label: "Team", value: "9", icon: Users },
-  ];
-
-  const PwField = ({ id, label, error }) => (
-    <label className="sxa-field">
-      <span className="sxa-field-label">{label}</span>
-      <div className="sxa-pw">
-        <Lock size={16} className="sxa-pw-lock" />
-        <input
-          type={show[id] ? "text" : "password"}
-          className={`sxa-input sxa-pw-input ${error ? "has-error" : ""}`}
-          value={pw[id]}
-          autoComplete={id === "current" ? "current-password" : "new-password"}
-          onChange={(e) => {
-            setPw((p) => ({ ...p, [id]: e.target.value }));
-            if (pwErrors[id]) setPwErrors((x) => ({ ...x, [id]: "" }));
-          }}
-        />
-        <button
-          type="button"
-          className="sxa-pw-eye"
-          onClick={() => setShow((s) => ({ ...s, [id]: !s[id] }))}
-          aria-label={show[id] ? "Hide password" : "Show password"}
-        >
-          {show[id] ? <EyeOff size={17} /> : <Eye size={17} />}
-        </button>
-      </div>
-      {error && <span className="sxa-field-error">{error}</span>}
-    </label>
-  );
 
   return (
-    <div className="sxa-page">
-      <div className="sxa-page-head">
-        <div>
-          <h1 className="sxa-page-title">My Profile</h1>
-          <p className="sxa-page-sub">Update your personal details and password.</p>
-        </div>
-      </div>
-
-      {/* HERO */}
-      <section className="sxa-profile-hero">
-        <div className="sxa-hero-banner" />
-
-        <div className="sxa-hero-body">
-          <div className="sxa-avatar-wrap">
-            <div className="sxa-avatar">
-              {profile.avatar ? (
-                <img src={profile.avatar} alt="Profile" />
-              ) : (
-                <span>{initials}</span>
-              )}
-            </div>
-
-            <button
-              type="button"
-              className="sxa-avatar-btn"
-              onClick={() => fileRef.current?.click()}
-              aria-label="Change photo"
-            >
-              <Camera size={16} />
-            </button>
-
-            <input
-              ref={fileRef}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={handleAvatar}
-            />
-          </div>
-
-          <div className="sxa-hero-info">
-            <h2>
-              {profile.firstName} {profile.lastName}
-            </h2>
-            <div className="sxa-hero-meta">
-              <span className="sxa-badge sxa-badge-role">
-                <ShieldCheck size={12} /> {profile.role}
-              </span>
-              <span><Mail size={14} /> {profile.email}</span>
-              <span><MapPin size={14} /> {profile.city}, {profile.state}</span>
-              <span><Calendar size={14} /> Joined {profile.joined}</span>
-            </div>
-          </div>
-
-          {profile.avatar && (
-            <button
-              type="button"
-              className="sxa-btn sxa-btn-ghost sxa-btn-sm sxa-remove-photo"
-              onClick={() => update("avatar", "")}
-            >
-              <Trash2 size={14} /> Remove photo
-            </button>
-          )}
-        </div>
-
-        <div className="sxa-stats">
-          {stats.map((s) => {
-            const Icon = s.icon;
-            return (
-              <div className="sxa-stat" key={s.label}>
-                <span className="sxa-stat-icon"><Icon size={18} /></span>
-                <strong>{s.value}</strong>
-                <small>{s.label}</small>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <div className="sxa-profile-layout">
-        {/* LEFT: DETAILS FORM */}
-        <form className="sxa-profile-main" onSubmit={handleSave} noValidate>
-          <section className="sxa-card">
-            <header className="sxa-card-head">
-              <h3><User size={16} /> Personal information</h3>
-            </header>
-            <div className="sxa-card-body">
-              <div className="sxa-grid-2">
-                <label className="sxa-field">
-                  <span className="sxa-field-label">First name</span>
-                  <input
-                    className={`sxa-input ${errors.firstName ? "has-error" : ""}`}
-                    value={profile.firstName}
-                    onChange={(e) => update("firstName", e.target.value)}
-                  />
-                  {errors.firstName && <span className="sxa-field-error">{errors.firstName}</span>}
-                </label>
-
-                <label className="sxa-field">
-                  <span className="sxa-field-label">Last name</span>
-                  <input
-                    className="sxa-input"
-                    value={profile.lastName}
-                    onChange={(e) => update("lastName", e.target.value)}
-                  />
-                </label>
-
-                <label className="sxa-field">
-                  <span className="sxa-field-label">Email</span>
-                  <input
-                    type="email"
-                    className={`sxa-input ${errors.email ? "has-error" : ""}`}
-                    value={profile.email}
-                    onChange={(e) => update("email", e.target.value)}
-                  />
-                  {errors.email && <span className="sxa-field-error">{errors.email}</span>}
-                </label>
-
-                <label className="sxa-field">
-                  <span className="sxa-field-label">Phone</span>
-                  <input
-                    type="tel"
-                    className={`sxa-input ${errors.phone ? "has-error" : ""}`}
-                    value={profile.phone}
-                    onChange={(e) => update("phone", e.target.value)}
-                  />
-                  {errors.phone && <span className="sxa-field-error">{errors.phone}</span>}
-                </label>
-              </div>
-
-              <label className="sxa-field" style={{ marginTop: 16 }}>
-                <span className="sxa-field-label">About you</span>
-                <textarea
-                  className="sxa-input sxa-textarea"
-                  rows={3}
-                  maxLength={200}
-                  value={profile.bio}
-                  onChange={(e) => update("bio", e.target.value)}
-                />
-                <small className="sxa-field-hint">{profile.bio.length}/200</small>
-              </label>
-            </div>
-          </section>
-
-          <section className="sxa-card">
-            <header className="sxa-card-head">
-              <h3><Building2 size={16} /> Company and address</h3>
-            </header>
-            <div className="sxa-card-body">
-              <div className="sxa-grid-2">
-                <label className="sxa-field">
-                  <span className="sxa-field-label">Company</span>
-                  <input className="sxa-input" value={profile.company} onChange={(e) => update("company", e.target.value)} />
-                </label>
-                <label className="sxa-field">
-                  <span className="sxa-field-label">Designation</span>
-                  <input className="sxa-input" value={profile.designation} onChange={(e) => update("designation", e.target.value)} />
-                </label>
-              </div>
-
-              <label className="sxa-field" style={{ margin: "16px 0" }}>
-                <span className="sxa-field-label">Street address</span>
-                <input className="sxa-input" value={profile.address} onChange={(e) => update("address", e.target.value)} />
-              </label>
-
-              <div className="sxa-grid-3">
-                <label className="sxa-field">
-                  <span className="sxa-field-label">City</span>
-                  <input className="sxa-input" value={profile.city} onChange={(e) => update("city", e.target.value)} />
-                </label>
-                <label className="sxa-field">
-                  <span className="sxa-field-label">State</span>
-                  <input className="sxa-input" value={profile.state} onChange={(e) => update("state", e.target.value)} />
-                </label>
-                <label className="sxa-field">
-                  <span className="sxa-field-label">Pincode</span>
-                  <input
-                    inputMode="numeric"
-                    maxLength={6}
-                    className={`sxa-input ${errors.pincode ? "has-error" : ""}`}
-                    value={profile.pincode}
-                    onChange={(e) => update("pincode", e.target.value.replace(/\D/g, ""))}
-                  />
-                  {errors.pincode && <span className="sxa-field-error">{errors.pincode}</span>}
-                </label>
-              </div>
-
-              <div className="sxa-form-actions">
-                <button type="button" className="sxa-btn sxa-btn-ghost" onClick={handleDiscard} disabled={!dirty}>
-                  Discard
-                </button>
-                <button type="submit" className="sxa-btn sxa-btn-primary" disabled={!dirty}>
-                  <Save size={16} /> Save profile
-                </button>
-              </div>
-            </div>
-          </section>
-        </form>
-
-        {/* RIGHT: PASSWORD */}
-        <aside className="sxa-profile-side">
-          <form className="sxa-card" onSubmit={handlePassword} noValidate>
-            <header className="sxa-card-head">
-              <h3><Lock size={16} /> Change password</h3>
-              <p>Use a strong password you do not use anywhere else.</p>
-            </header>
-            <div className="sxa-card-body sxa-stack">
-              <PwField id="current" label="Current password" error={pwErrors.current} />
-              <PwField id="next" label="New password" error={pwErrors.next} />
-
-              {pw.next && (
-                <div className="sxa-meter" aria-live="polite">
-                  <div className="sxa-meter-bars">
-                    {[1, 2, 3, 4].map((n) => (
-                      <span key={n} className={n <= strength ? `on s${strength}` : ""} />
-                    ))}
-                  </div>
-                  <small>{strengthLabels[strength]}</small>
-                </div>
-              )}
-
-              <PwField id="confirm" label="Confirm new password" error={pwErrors.confirm} />
-
-              <button type="submit" className="sxa-btn sxa-btn-primary sxa-btn-block">
-                Update password
-              </button>
-            </div>
-          </form>
-        </aside>
-      </div>
-
+    <section className="sxa-pf">
       {toast && (
-        <div className={`sxa-toast is-${toast.type}`} role="status">
-          {toast.msg}
+        <div className={`sxa-pf-toast is-${toast.type}`} role="status">
+          {toast.type === "error" ? (
+            <AlertCircle size={18} />
+          ) : (
+            <CheckCircle2 size={18} />
+          )}
+          <span>{toast.text}</span>
+          <button type="button" onClick={() => setToast(null)}>
+            <X size={14} />
+          </button>
         </div>
       )}
-    </div>
+
+      {/* BANNER HERO */}
+      <div className="sxa-pf-hero">
+        <div className="sxa-pf-cover" />
+        <div className="sxa-pf-hero-body">
+          <div className="sxa-pf-avatar-block">
+            <div className="sxa-pf-avatar-ring">
+              <div className="sxa-pf-avatar">
+                {preview ? (
+                  <img src={preview} alt={form.fullName || "Admin"} />
+                ) : (
+                  <span>{getInitials(form.fullName)}</span>
+                )}
+              </div>
+              <button
+                type="button"
+                className="sxa-pf-avatar-cam"
+                onClick={() => fileInputRef.current?.click()}
+                title="Change avatar"
+              >
+                <Camera size={15} />
+              </button>
+            </div>
+          </div>
+
+          <div className="sxa-pf-hero-meta">
+            <h1>{form.fullName || "Solarex Admin"}</h1>
+            <div className="sxa-pf-badges">
+              <span className="sxa-pf-role">
+                <ShieldCheck size={13} /> {form.role || "Administrator"}
+              </span>
+              {form.location && (
+                <span className="sxa-pf-loc">
+                  <MapPin size={13} /> {form.location}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="sxa-pf-hero-btns">
+            <button
+              type="button"
+              className="sxa-pf-btn-ghost"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <Upload size={15} /> Upload Photo
+            </button>
+            {preview && (
+              <button
+                type="button"
+                className="sxa-pf-btn-remove"
+                onClick={handleRemoveAvatar}
+              >
+                <X size={15} /> Remove
+              </button>
+            )}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept={ACCEPTED_IMAGE_TYPES}
+              hidden
+              onChange={handleAvatarChange}
+            />
+          </div>
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="sxa-pf-card sxa-pf-loading">
+          <Loader2 size={24} className="sxa-pf-spin" /> Loading profile...
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="sxa-pf-grid">
+          {/* Left: Account Info */}
+          <div className="sxa-pf-card">
+            <div className="sxa-pf-card-head">
+              <h2>Personal Information</h2>
+              <p>Update your display name, role, and contact details.</p>
+            </div>
+
+            <div className="sxa-pf-fields">
+              <div className="sxa-pf-field">
+                <label htmlFor="pf-name">Full Name *</label>
+                <div className="sxa-pf-input">
+                  <UserRound size={16} />
+                  <input
+                    id="pf-name"
+                    type="text"
+                    name="fullName"
+                    value={form.fullName}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="sxa-pf-field">
+                <label htmlFor="pf-role">Role / Title</label>
+                <div className="sxa-pf-input">
+                  <BriefcaseBusiness size={16} />
+                  <input
+                    id="pf-role"
+                    type="text"
+                    name="role"
+                    value={form.role}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+
+              <div className="sxa-pf-field">
+                <label htmlFor="pf-email">Email Address</label>
+                <div className="sxa-pf-input">
+                  <Mail size={16} />
+                  <input
+                    id="pf-email"
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+
+              <div className="sxa-pf-field">
+                <label htmlFor="pf-phone">Phone Number</label>
+                <div className="sxa-pf-input">
+                  <Phone size={16} />
+                  <input
+                    id="pf-phone"
+                    type="tel"
+                    name="phone"
+                    value={form.phone}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        phone: e.target.value.replace(/\D/g, "").slice(0, 10),
+                      }))
+                    }
+                    maxLength={10}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Business Details */}
+          <div className="sxa-pf-card">
+            <div className="sxa-pf-card-head">
+              <h2>Organization & Bio</h2>
+              <p>Business identity details displayed in the admin console.</p>
+            </div>
+
+            <div className="sxa-pf-fields sxa-pf-fields-single">
+              <div className="sxa-pf-field">
+                <label htmlFor="pf-company">Company Name</label>
+                <div className="sxa-pf-input">
+                  <Building2 size={16} />
+                  <input
+                    id="pf-company"
+                    type="text"
+                    name="company"
+                    value={form.company}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+
+              <div className="sxa-pf-field">
+                <label htmlFor="pf-location">Location</label>
+                <div className="sxa-pf-input">
+                  <MapPin size={16} />
+                  <input
+                    id="pf-location"
+                    type="text"
+                    name="location"
+                    value={form.location}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+
+              <div className="sxa-pf-field">
+                <label htmlFor="pf-bio">Short Bio</label>
+                <textarea
+                  id="pf-bio"
+                  name="bio"
+                  rows={3}
+                  className="sxa-pf-textarea"
+                  value={form.bio}
+                  onChange={handleChange}
+                  placeholder="Write a brief bio..."
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Footer Save Bar */}
+          <div className="sxa-pf-savebar">
+            <span>Changes are saved securely to MongoDB.</span>
+            <button type="submit" className="sxa-pf-btn-primary" disabled={saving}>
+              {saving ? (
+                <>
+                  <Loader2 size={16} className="sxa-pf-spin" /> Saving...
+                </>
+              ) : (
+                <>
+                  <Save size={16} /> Save Profile Changes
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+      )}
+    </section>
   );
 };
 

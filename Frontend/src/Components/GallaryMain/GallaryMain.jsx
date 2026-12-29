@@ -1,440 +1,336 @@
-
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import {
-  ArrowUpRight,
-  ArrowRight,
   X,
   ChevronLeft,
   ChevronRight,
-  Sun,
-  Leaf,
-  Zap,
   Images,
+  MapPin,
+  Sun,
 } from "lucide-react";
-
-import { Link } from "react-router-dom";
 import "./GallaryMain.css";
 
-const galleryImages = [
-  {
-    id: 1,
-    title: "Modern Rooftop Solar Installation",
-    category: "Residential",
-    location: "Bhubaneswar, Odisha",
-    image:
-      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=90",
-  },
-  {
-    id: 2,
-    title: "Premium Residential Solar Project",
-    category: "Residential",
-    location: "Cuttack, Odisha",
-    image:
-      "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1400&q=90",
-  },
-  {
-    id: 3,
-    title: "Large Scale Solar Energy Farm",
-    category: "Commercial",
-    location: "Odisha, India",
-    image:
-      "https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1400&q=90",
-  },
-  {
-    id: 4,
-    title: "Sustainable Solar Power System",
-    category: "Residential",
-    location: "Puri, Odisha",
-    image:
-      "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1400&q=90",
-  },
-  {
-    id: 5,
-    title: "Industrial Solar Panel Project",
-    category: "Industrial",
-    location: "Odisha, India",
-    image:
-      "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1400&q=90",
-  },
-  {
-    id: 6,
-    title: "Clean Energy Infrastructure",
-    category: "Commercial",
-    location: "Odisha, India",
-    image:
-      "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1400&q=90",
-  },
-  {
-    id: 7,
-    title: "Solar Energy Technology",
-    category: "Industrial",
-    location: "Eastern India",
-    image:
-      "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1400&q=90",
-  },
-  {
-    id: 8,
-    title: "Renewable Energy Development",
-    category: "Commercial",
-    location: "Odisha, India",
-    image:
-      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=90",
-  },
-  {
-    id: 9,
-    title: "Future Ready Solar Installation",
-    category: "Residential",
-    location: "Bhubaneswar, Odisha",
-    image:
-      "https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1400&q=90",
-  },
-];
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const GALLERY_API = `${API_BASE}/api/gallery?published=true`;
 
 const categories = [
   "All Projects",
   "Residential",
   "Commercial",
   "Industrial",
+  "Maintenance",
 ];
 
+const getImageUrl = (image) => {
+  if (!image) return "";
+  if (
+    image.startsWith("http://") ||
+    image.startsWith("https://") ||
+    image.startsWith("data:")
+  ) {
+    return image;
+  }
+  return `${API_BASE}${image}`;
+};
+
+const getItemImages = (item) => {
+  if (!item) return [];
+  if (Array.isArray(item.images) && item.images.length > 0) return item.images;
+  return item.image ? [item.image] : [];
+};
+
 const GallaryMain = () => {
+  const [galleryImages, setGalleryImages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [activeCategory, setActiveCategory] = useState("All Projects");
   const [selectedImage, setSelectedImage] = useState(null);
+  const [lightboxSlides, setLightboxSlides] = useState([]);
+  const [slideIndex, setSlideIndex] = useState(0);
 
-  const filteredImages =
-    activeCategory === "All Projects"
-      ? galleryImages
-      : galleryImages.filter(
-          (item) => item.category === activeCategory
-        );
+  const fetchGallery = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const res = await fetch(GALLERY_API);
+      const result = await res.json();
+      if (!res.ok) {
+        throw new Error(result.message || "Failed to load gallery projects");
+      }
+      setGalleryImages(Array.isArray(result.data) ? result.data : []);
+    } catch (err) {
+      setError(err.message || "Unable to connect to the server.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchGallery();
+  }, [fetchGallery]);
+
+  const filteredImages = useMemo(() => {
+    if (activeCategory === "All Projects") return galleryImages;
+    return galleryImages.filter((item) => item.category === activeCategory);
+  }, [galleryImages, activeCategory]);
+
+  const openLightbox = useCallback((item) => {
+    const slides = getItemImages(item);
+    setSelectedImage(item);
+    setLightboxSlides(slides);
+    setSlideIndex(0);
+  }, []);
 
   const closeLightbox = useCallback(() => {
     setSelectedImage(null);
+    setLightboxSlides([]);
+    setSlideIndex(0);
   }, []);
 
   const showNext = useCallback(() => {
-    if (selectedImage === null || filteredImages.length === 0) return;
-
-    const currentIndex = filteredImages.findIndex(
-      (item) => item.id === selectedImage.id
-    );
-
-    const nextIndex = (currentIndex + 1) % filteredImages.length;
-    setSelectedImage(filteredImages[nextIndex]);
-  }, [selectedImage, filteredImages]);
+    if (!selectedImage || lightboxSlides.length === 0) return;
+    setSlideIndex((i) => (i + 1) % lightboxSlides.length);
+  }, [selectedImage, lightboxSlides]);
 
   const showPrevious = useCallback(() => {
-    if (selectedImage === null || filteredImages.length === 0) return;
-
-    const currentIndex = filteredImages.findIndex(
-      (item) => item.id === selectedImage.id
+    if (!selectedImage || lightboxSlides.length === 0) return;
+    setSlideIndex(
+      (i) => (i - 1 + lightboxSlides.length) % lightboxSlides.length
     );
+  }, [selectedImage, lightboxSlides]);
 
-    const previousIndex =
-      (currentIndex - 1 + filteredImages.length) %
-      filteredImages.length;
-
-    setSelectedImage(filteredImages[previousIndex]);
-  }, [selectedImage, filteredImages]);
-
-  // Scroll reveal animation
-  useEffect(() => {
-    const elements = document.querySelectorAll(".gallery-reveal");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("gallery-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px",
-      }
-    );
-
-    elements.forEach((element) => observer.observe(element));
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Keyboard controls
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (!selectedImage) return;
-
       if (event.key === "Escape") closeLightbox();
       if (event.key === "ArrowRight") showNext();
       if (event.key === "ArrowLeft") showPrevious();
     };
-
     window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedImage, closeLightbox, showNext, showPrevious]);
 
-  // Prevent background scrolling
   useEffect(() => {
-    document.body.style.overflow = selectedImage ? "hidden" : "";
-
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = selectedImage ? "hidden" : prev;
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prev;
     };
   }, [selectedImage]);
 
   return (
-    <main className="solar-gallery-page">
-
-      {/* SERVICES INTRO */}
-
-      <section className="gallery-services-intro">
-        <div className="gallery-leaf-decoration">
-          <Leaf />
-        </div>
-
-        <div className="gallery-intro-content gallery-reveal">
-          <span className="gallery-section-label">
-            <Sun size={15} />
-            OUR SERVICES
-          </span>
-
-          <h1>
-            Complete{" "}
-            <span>Solar & Energy</span>{" "}
-            Solutions
-          </h1>
-
-          <p>
-            From installation to maintenance, we deliver complete
-            renewable energy solutions designed to power your home,
-            business and future sustainably.
-          </p>
-
-          <div className="gallery-intro-line">
-            <span></span>
-            <Sun size={18} />
-            <span></span>
-          </div>
-        </div>
-      </section>
-
-      {/* PROJECT GALLERY */}
-
-      <section className="solar-project-gallery">
-        <div className="gallery-container">
-
-          {/* Gallery Heading */}
-
-          <div className="gallery-heading gallery-reveal">
-            <div className="gallery-heading-left">
-              <span className="gallery-section-label">
-                <Images size={15} />
-                OUR CREATIONS
-              </span>
-
-              <h2>
-                Projects That <span>Inspire.</span>
-                <br />
-                Power That <span>Lasts.</span>
-              </h2>
-
-              <p>
-                Explore our portfolio of solar installations and
-                renewable energy projects. Every project reflects
-                our commitment to quality, innovation and a
-                sustainable tomorrow.
-              </p>
-            </div>
-
-            <div className="gallery-heading-right">
-              <div className="gallery-project-count">
-                <strong>
-                  {galleryImages.length.toString().padStart(2, "0")}
-                </strong>
-                <span>Featured Projects</span>
-              </div>
-
-              <div className="gallery-count-icon">
-                <Sun size={32} />
-              </div>
-            </div>
-          </div>
-
-          {/* Category Filters */}
-
-          <div className="gallery-filter-wrapper gallery-reveal">
-            <div className="gallery-filters">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  className={`gallery-filter-btn ${
-                    activeCategory === category ? "active" : ""
-                  }`}
-                  onClick={() => setActiveCategory(category)}
-                >
-                  {category}
-
-                  {activeCategory === category && (
-                    <span className="gallery-filter-dot"></span>
-                  )}
-                </button>
-              ))}
-            </div>
-
-            <span className="gallery-result-count">
-              Showing {filteredImages.length} Projects
+    <section className="sxf-gal-page">
+      <div className="sxf-gal-container">
+        {/* Clean Header */}
+        <header className="sxf-gal-head">
+          <div>
+            <span className="sxf-gal-eyebrow">
+              <Sun size={14} /> PROJECT SHOWCASE
             </span>
+            <h1>
+              Our Solar <span>Gallery</span>
+            </h1>
+            <p>
+              Browse completed residential, commercial, and industrial solar
+              installations by Solarex.
+            </p>
           </div>
+          <div className="sxf-gal-count-pill">
+            <strong>{String(filteredImages.length).padStart(2, "0")}</strong>
+            <span>{filteredImages.length === 1 ? "Project" : "Projects"}</span>
+          </div>
+        </header>
 
-          {/* Gallery Grid */}
+        {/* Category Filters */}
+        <div className="sxf-gal-filters">
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={`sxf-gal-chip ${
+                activeCategory === category ? "is-active" : ""
+              }`}
+              onClick={() => setActiveCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
 
-          <div className="gallery-grid">
-            {filteredImages.map((item, index) => (
-              <article
-                className={`gallery-card gallery-card-${index + 1} gallery-reveal`}
-                key={item.id}
-                style={{
-                  transitionDelay: `${(index % 3) * 100}ms`,
-                }}
-                onClick={() => setSelectedImage(item)}
-              >
-                <div className="gallery-card-image">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                  />
-
-                  <div className="gallery-card-overlay">
-                    <span className="gallery-card-category">
-                      {item.category}
-                    </span>
-
-                    <div className="gallery-card-info">
-                      <div>
-                        <h3>{item.title}</h3>
-                        <p>{item.location}</p>
-                      </div>
-
-                      <span className="gallery-card-arrow">
-                        <ArrowUpRight size={21} />
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="gallery-card-number">
-                    {String(item.id).padStart(2, "0")}
-                  </div>
-                </div>
-              </article>
+        {/* Grid / States */}
+        {loading ? (
+          <div className="sxf-gal-grid">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <div key={n} className="sxf-gal-skeleton" />
             ))}
           </div>
-
-          {/* Bottom CTA */}
-
-          <div className="gallery-bottom-content gallery-reveal">
-            <div className="gallery-bottom-icon">
-              <Zap size={24} />
-            </div>
-
-            <h3>
-              Your Roof Could Be Our{" "}
-              <span>Next Success Story.</span>
-            </h3>
-
-            <p>
-              Ready to power your home or business with clean solar
-              energy? Let's build something sustainable together.
-            </p>
-
-            {/* UPDATED CONTACT BUTTON */}
-
-            <Link
-              to="/contact"
-              className="gallery-cta-button"
-            >
-              Get a Free Site Visit
-              <ArrowRight size={18} />
-            </Link>
+        ) : error ? (
+          <div className="sxf-gal-state">
+            <h3>Unable to load gallery</h3>
+            <p>{error}</p>
+            <button type="button" onClick={fetchGallery}>
+              Try Again
+            </button>
           </div>
+        ) : filteredImages.length === 0 ? (
+          <div className="sxf-gal-state">
+            <Images size={38} />
+            <h3>
+              {galleryImages.length === 0
+                ? "No gallery projects uploaded yet"
+                : `No ${activeCategory} projects found`}
+            </h3>
+            <p>
+              {galleryImages.length === 0
+                ? "Published projects from the Admin Panel will appear here automatically."
+                : "Try selecting another category filter."}
+            </p>
+          </div>
+        ) : (
+          <div className="sxf-gal-grid">
+            {filteredImages.map((item) => {
+              const imgs = getItemImages(item);
+              return (
+                <article
+                  key={item._id}
+                  className="sxf-gal-card"
+                  onClick={() => openLightbox(item)}
+                >
+                  <div className="sxf-gal-media">
+                    <img
+                      src={getImageUrl(imgs[0])}
+                      alt={item.title}
+                      loading="lazy"
+                    />
+                    <span className="sxf-gal-cat">{item.category}</span>
+                    {imgs.length > 1 && (
+                      <span className="sxf-gal-multi">
+                        <Images size={12} /> {imgs.length} Photos
+                      </span>
+                    )}
+                  </div>
 
-        </div>
-      </section>
+                  <div className="sxf-gal-body">
+                    <h3>{item.title}</h3>
+                    {item.location && (
+                      <span className="sxf-gal-loc">
+                        <MapPin size={13} /> {item.location}
+                      </span>
+                    )}
+                    {item.post && <p>{item.post}</p>}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
-      {/* IMAGE LIGHTBOX */}
-
+      {/* Professional Editorial Multi-Image Lightbox */}
       {selectedImage && (
         <div
-          className="gallery-lightbox"
+          className="sxf-gal-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedImage.title}
           onClick={closeLightbox}
         >
-          <button
-            className="gallery-lightbox-close"
-            onClick={closeLightbox}
-            aria-label="Close image preview"
-          >
-            <X size={26} />
-          </button>
-
-          <button
-            className="gallery-lightbox-arrow gallery-lightbox-prev"
-            onClick={(event) => {
-              event.stopPropagation();
-              showPrevious();
-            }}
-            aria-label="Previous image"
-          >
-            <ChevronLeft size={30} />
-          </button>
-
           <div
-            className="gallery-lightbox-content"
-            onClick={(event) => event.stopPropagation()}
+            className="sxf-gal-lb-card"
+            onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={selectedImage.image}
-              alt={selectedImage.title}
-            />
+            <button
+              type="button"
+              className="sxf-gal-lb-close"
+              onClick={closeLightbox}
+              aria-label="Close preview"
+            >
+              <X size={20} />
+            </button>
 
-            <div className="gallery-lightbox-caption">
-              <div>
-                <span>{selectedImage.category}</span>
-                <h3>{selectedImage.title}</h3>
-                <p>{selectedImage.location}</p>
-              </div>
+            {/* Left: Dark Image Stage */}
+            <div className="sxf-gal-lb-stage">
+              {lightboxSlides.length > 1 && (
+                <button
+                  type="button"
+                  className="sxf-gal-lb-nav is-prev"
+                  onClick={showPrevious}
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+              )}
 
-              <span className="gallery-lightbox-index">
-                {String(
-                  filteredImages.findIndex(
-                    (item) => item.id === selectedImage.id
-                  ) + 1
-                ).padStart(2, "0")}
-                {" / "}
-                {String(filteredImages.length).padStart(2, "0")}
+              <img
+                src={getImageUrl(
+                  lightboxSlides[slideIndex] || selectedImage.image
+                )}
+                alt={`${selectedImage.title} - photo ${slideIndex + 1}`}
+              />
+
+              {lightboxSlides.length > 1 && (
+                <button
+                  type="button"
+                  className="sxf-gal-lb-nav is-next"
+                  onClick={showNext}
+                  aria-label="Next image"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              )}
+
+              <span className="sxf-gal-lb-counter">
+                {String(slideIndex + 1).padStart(2, "0")} /{" "}
+                {String(lightboxSlides.length || 1).padStart(2, "0")}
               </span>
             </div>
-          </div>
 
-          <button
-            className="gallery-lightbox-arrow gallery-lightbox-next"
-            onClick={(event) => {
-              event.stopPropagation();
-              showNext();
-            }}
-            aria-label="Next image"
-          >
-            <ChevronRight size={30} />
-          </button>
+            {/* Right: Project Details & Thumbnail Strip */}
+            <aside className="sxf-gal-lb-info">
+              <div className="sxf-gal-lb-meta-top">
+                <span className="sxf-gal-cat is-inline">
+                  {selectedImage.category}
+                </span>
+                <h2>{selectedImage.title}</h2>
+                {selectedImage.location && (
+                  <p className="sxf-gal-lb-loc">
+                    <MapPin size={14} /> {selectedImage.location}
+                  </p>
+                )}
+                {selectedImage.post && (
+                  <p className="sxf-gal-lb-desc">{selectedImage.post}</p>
+                )}
+              </div>
+
+              {lightboxSlides.length > 1 && (
+                <div className="sxf-gal-lb-thumbs-wrap">
+                  <span className="sxf-gal-lb-thumbs-label">
+                    Project Photos ({lightboxSlides.length})
+                  </span>
+                  <div className="sxf-gal-lb-thumbs">
+                    {lightboxSlides.map((src, idx) => (
+                      <button
+                        type="button"
+                        key={src}
+                        className={`sxf-gal-lb-thumb ${
+                          idx === slideIndex ? "is-active" : ""
+                        }`}
+                        onClick={() => setSlideIndex(idx)}
+                        aria-label={`View photo ${idx + 1}`}
+                      >
+                        <img
+                          src={getImageUrl(src)}
+                          alt={`Thumbnail ${idx + 1}`}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </aside>
+          </div>
         </div>
       )}
-
-    </main>
+    </section>
   );
 };
 
