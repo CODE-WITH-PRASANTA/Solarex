@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   BrowserRouter,
@@ -25,12 +26,16 @@ import Testimonials from "./Component/Testimonials/Testimonials";
 import Enquiries from "./Component/Enquiries/Enquiries";
 import Users from "./Component/Users/Users";
 import Orders from "./Component/Orders/Orders";
+import AddProduct from "./Component/Addproduct/Addproduct";
+import ManageProduct from "./Component/ManageProduct/ManageProduct";
 
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("sxa_token");
+
   if (!token) {
     return <Navigate to="/login" replace />;
   }
+
   return children;
 };
 
@@ -66,7 +71,10 @@ function App() {
           }
         >
           {/* Default route */}
-          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route
+            index
+            element={<Navigate to="dashboard" replace />}
+          />
 
           {/* Dashboard */}
           <Route path="dashboard" element={<Dashboard />} />
@@ -80,7 +88,9 @@ function App() {
           <Route path="team/manage" element={<ManageTeam />} />
           <Route
             path="team-management"
-            element={<Navigate to="/admin/team/manage" replace />}
+            element={
+              <Navigate to="/admin/team/manage" replace />
+            }
           />
 
           {/* Blog Management */}
@@ -93,11 +103,16 @@ function App() {
           <Route path="gallery/manage" element={<ManageGallery />} />
           <Route
             path="galaxy-management"
-            element={<Navigate to="/admin/gallery/manage" replace />}
+            element={
+              <Navigate to="/admin/gallery/manage" replace />
+            }
           />
 
           {/* Testimonials */}
-          <Route path="testimonials" element={<Testimonials />} />
+          <Route
+            path="testimonials"
+            element={<Testimonials />}
+          />
 
           {/* Enquiries */}
           <Route path="enquiries" element={<Enquiries />} />
@@ -113,10 +128,17 @@ function App() {
 
           {/* Settings */}
           <Route path="settings" element={<Settings />} />
+
+          {/* Product Management */}
+          <Route path="product/add" element={<AddProduct />} />
+          <Route path="product/manage" element={<ManageProduct />} />
         </Route>
 
         {/* Redirect unknown routes */}
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route
+          path="*"
+          element={<Navigate to="/login" replace />}
+        />
       </Routes>
     </BrowserRouter>
   );

@@ -7,6 +7,8 @@ import {
   X,
   Sun,
   Package,
+  PackagePlus,
+  PackageSearch,
   Users,
   FileText,
   Images,
@@ -57,11 +59,11 @@ const excludedItems = [
 
 const newManagementItems = [
   {
-    
-  title: "Dashboard",
-  path: "/admin/dashboard",
-  icon: LayoutDashboard,
-},{
+    title: "Dashboard",
+    path: "/admin/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
     title: "Package Management",
     icon: Package,
     children: [
@@ -77,6 +79,25 @@ const newManagementItems = [
       },
     ],
   },
+
+  // NEW PRODUCT POSTING SECTION
+  {
+    title: "Product Posting",
+    icon: PackagePlus,
+    children: [
+      {
+        title: "Add Product",
+        path: "/admin/product/add",
+        icon: PackagePlus,
+      },
+      {
+        title: "Manage Product",
+        path: "/admin/product/manage",
+        icon: PackageSearch,
+      },
+    ],
+  },
+
   {
     title: "Team Management",
     icon: Users,
@@ -396,8 +417,7 @@ const Sidebar = ({
                   /* DROPDOWN MENU */
 
                   if (item.children) {
-                    const isOpen =
-                      openGroup === item.title;
+                    const isOpen = openGroup === item.title;
 
                     const hasActive =
                       activeRoute?.parent === item.title;

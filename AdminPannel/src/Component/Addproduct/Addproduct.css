@@ -1,0 +1,1178 @@
+
+/* =========================================================
+   SOLAREX ADMIN — PREMIUM ADD PRODUCT
+   Matches: AddProduct.jsx
+   Design Reference: AddPackage.css
+
+   SolarX Colour Palette:
+   Burgundy       #650D18
+   Burnt Orange   #A83B16
+   Copper Orange  #C65A27
+   Golden Orange  #DF812D
+   Saffron        #E9A83B
+   Golden Yellow  #F2C75C
+   Champagne      #F8EBD5
+   White          #FFFFFF
+========================================================= */
+
+.solar-add-product {
+  --sap-burgundy: #650D18;
+  --sap-burnt: #A83B16;
+  --sap-copper: #C65A27;
+  --sap-orange: #DF812D;
+  --sap-saffron: #E9A83B;
+  --sap-yellow: #F2C75C;
+  --sap-champagne: #F8EBD5;
+  --sap-white: #FFFFFF;
+
+  --sap-text: #3b1c08;
+  --sap-muted: #896b55;
+  --sap-border: rgba(198, 90, 39, 0.20);
+  --sap-input-bg: #fffdf9;
+
+  width: 100%;
+  min-height: calc(100vh - 60px);
+  margin: 0;
+  padding: 20px 28px 44px;
+  color: var(--sap-text);
+  font-family: var(--sxa-font-ui, "Manrope", "Segoe UI", system-ui, sans-serif);
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.solar-add-product *,
+.solar-add-product *::before,
+.solar-add-product *::after {
+  box-sizing: border-box;
+}
+
+.solar-add-product button,
+.solar-add-product input,
+.solar-add-product select {
+  font-family: inherit;
+}
+
+/* =========================================================
+   PAGE WRAPPER
+========================================================= */
+
+.sap-page {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.sap-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 19px 23px;
+  border: 1px solid rgba(233, 168, 59, 0.40);
+  border-radius: 16px;
+
+  background:
+    radial-gradient(
+      420px 180px at 100% 0%,
+      rgba(242, 199, 92, 0.30),
+      transparent 65%
+    ),
+    radial-gradient(
+      280px 140px at 0% 100%,
+      rgba(198, 90, 39, 0.12),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.97),
+      rgba(248, 235, 213, 0.82)
+    );
+
+  box-shadow:
+    0 12px 26px rgba(101, 13, 24, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  animation: sapFadeUp 0.45s ease both;
+}
+
+.sap-header-content {
+  min-width: 0;
+}
+
+.sap-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 7px;
+  color: #92745d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sap-breadcrumb-arrow {
+  color: var(--sap-orange);
+  font-weight: 800;
+}
+
+.sap-current-page {
+  color: var(--sap-burnt);
+  font-weight: 800;
+}
+
+.sap-header h1 {
+  margin: 0 0 5px;
+  color: var(--sap-burgundy);
+  font-family: var(--sxa-font-display, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(25px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.4px;
+}
+
+.sap-header p {
+  max-width: 650px;
+  margin: 0;
+  color: #85664e;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.sap-header-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 15px;
+  background: linear-gradient(
+    135deg,
+    var(--sap-burgundy),
+    var(--sap-burnt),
+    var(--sap-orange)
+  );
+  color: #fff;
+  box-shadow: 0 9px 20px rgba(101, 13, 24, 0.20);
+}
+
+.sap-header-icon span {
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* =========================================================
+   FORM LAYOUT
+========================================================= */
+
+.sap-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================================
+   SECTION CARDS
+========================================================= */
+
+.sap-section {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 23px 24px 25px;
+  border: 1px solid rgba(198, 90, 39, 0.17);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 12px 30px rgba(101, 13, 24, 0.045);
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  animation: sapFadeUp 0.5s ease both;
+}
+
+.sap-section:hover {
+  border-color: rgba(223, 129, 45, 0.40);
+  box-shadow: 0 16px 36px rgba(101, 13, 24, 0.065);
+}
+
+.sap-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--sap-burgundy) 0%,
+    var(--sap-burnt) 30%,
+    var(--sap-copper) 55%,
+    var(--sap-orange) 78%,
+    var(--sap-yellow) 100%
+  );
+}
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.sap-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 21px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(198, 90, 39, 0.13);
+}
+
+.sap-section-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1px solid rgba(223, 129, 45, 0.20);
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    #fff5df,
+    var(--sap-champagne)
+  );
+  color: var(--sap-burnt);
+  font-size: 12px;
+  font-weight: 800;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.sap-section:hover .sap-section-icon {
+  transform: scale(1.05);
+  background: linear-gradient(
+    135deg,
+    var(--sap-burnt),
+    var(--sap-orange)
+  );
+  color: #fff;
+}
+
+.sap-section-heading h2 {
+  margin: 0 0 3px;
+  color: var(--sap-burgundy);
+  font-family: var(--sxa-font-display, "Cormorant Garamond", Georgia, serif);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.sap-section-heading p {
+  margin: 0;
+  color: var(--sap-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.sap-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.sap-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.sap-full-width {
+  grid-column: 1 / -1;
+}
+
+.sap-field label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  color: #4b2007;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.sap-field label span {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* =========================================================
+   INPUTS AND SELECTS
+========================================================= */
+
+.sap-field > input,
+.sap-field > select,
+.sap-input-prefix input,
+.sap-input-suffix input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid rgba(198, 90, 39, 0.23);
+  border-radius: 11px;
+  outline: none;
+  background: var(--sap-input-bg);
+  color: var(--sap-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.sap-field > input::placeholder,
+.sap-input-prefix input::placeholder,
+.sap-input-suffix input::placeholder {
+  color: #b59a82;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sap-field > input:hover,
+.sap-field > select:hover,
+.sap-input-prefix:hover,
+.sap-input-suffix:hover {
+  border-color: rgba(223, 129, 45, 0.55);
+}
+
+.sap-field > input:focus,
+.sap-field > select:focus,
+.sap-input-prefix:focus-within,
+.sap-input-suffix:focus-within {
+  border-color: var(--sap-orange);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(233, 168, 59, 0.17);
+}
+
+.sap-field > select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A83B16' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 15px;
+}
+
+.sap-field > select option {
+  color: var(--sap-text);
+  background: #fff;
+}
+
+.sap-field input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.sap-field input[type="number"]::-webkit-inner-spin-button,
+.sap-field input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+/* =========================================================
+   CURRENCY PREFIX INPUT
+========================================================= */
+
+.sap-input-prefix,
+.sap-input-suffix {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid rgba(198, 90, 39, 0.23);
+  border-radius: 11px;
+  background: var(--sap-input-bg);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.sap-input-prefix:focus-within,
+.sap-input-suffix:focus-within {
+  border-color: var(--sap-orange);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(233, 168, 59, 0.17);
+}
+
+.sap-input-prefix > span,
+.sap-input-suffix > span {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  flex: 0 0 43px;
+  border-right: 1px solid rgba(198, 90, 39, 0.14);
+  background: #fff3df;
+  color: var(--sap-burnt);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sap-input-suffix > span {
+  border-right: 0;
+  border-left: 1px solid rgba(198, 90, 39, 0.14);
+}
+
+.sap-input-prefix input,
+.sap-input-suffix input {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sap-input-prefix input:focus,
+.sap-input-suffix input:focus {
+  border: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* =========================================================
+   TINYMCE EDITOR
+========================================================= */
+
+.sap-editor-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  border: 1px solid rgba(198, 90, 39, 0.23);
+  border-radius: 12px;
+  background: #fffdf9;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sap-editor-wrapper:focus-within {
+  border-color: var(--sap-orange);
+  box-shadow: 0 0 0 4px rgba(233, 168, 59, 0.15);
+}
+
+.sap-editor-wrapper .tox-tinymce {
+  width: 100% !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  overflow: hidden;
+  font-family: var(--sxa-font-ui, "Manrope", "Segoe UI", system-ui, sans-serif) !important;
+}
+
+/* Editor header */
+
+.sap-editor-wrapper .tox .tox-editor-header {
+  border-bottom: 1px solid rgba(198, 90, 39, 0.15) !important;
+  background: linear-gradient(
+    135deg,
+    #fffaf1,
+    #fff5e5
+  ) !important;
+  box-shadow: none !important;
+}
+
+.sap-editor-wrapper .tox .tox-toolbar-overlord,
+.sap-editor-wrapper .tox .tox-toolbar,
+.sap-editor-wrapper .tox .tox-toolbar__primary {
+  background: transparent !important;
+}
+
+.sap-editor-wrapper .tox .tox-toolbar__group {
+  padding: 3px 4px !important;
+  border-color: rgba(198, 90, 39, 0.15) !important;
+}
+
+.sap-editor-wrapper .tox .tox-tbtn {
+  border-radius: 6px !important;
+}
+
+.sap-editor-wrapper .tox .tox-tbtn:hover {
+  background: #fbe8d5 !important;
+}
+
+.sap-editor-wrapper .tox .tox-tbtn--enabled,
+.sap-editor-wrapper .tox .tox-tbtn--enabled:hover {
+  background: #f5dfc6 !important;
+}
+
+.sap-editor-wrapper .tox .tox-tbtn svg {
+  fill: var(--sap-burnt) !important;
+}
+
+.sap-editor-wrapper .tox .tox-tbtn__select-label {
+  color: #65301c !important;
+  font-size: 12px !important;
+}
+
+/* Editor writing area */
+
+.sap-editor-wrapper .tox .tox-edit-area {
+  border-top: 0 !important;
+}
+
+.sap-editor-wrapper .tox .tox-edit-area__iframe {
+  background: #fffdf9 !important;
+}
+
+/* Editor status bar */
+
+.sap-editor-wrapper .tox .tox-statusbar {
+  min-height: 29px !important;
+  padding: 3px 10px !important;
+  border-top: 1px solid rgba(198, 90, 39, 0.13) !important;
+  background: #fffaf1 !important;
+}
+
+.sap-editor-wrapper .tox .tox-statusbar__text-container,
+.sap-editor-wrapper .tox .tox-statusbar__path-item,
+.sap-editor-wrapper .tox .tox-statusbar__wordcount {
+  color: #896b55 !important;
+  font-size: 11px !important;
+}
+
+/* TinyMCE popup menus */
+
+.tox-tinymce-aux .tox .tox-menu,
+.tox-tinymce-aux .tox .tox-dialog {
+  border: 1px solid rgba(198, 90, 39, 0.22) !important;
+  border-radius: 10px !important;
+}
+
+.tox-tinymce-aux .tox .tox-collection__item--active {
+  background: #fff0dc !important;
+}
+
+/* =========================================================
+   PRODUCT PHOTO UPLOAD
+========================================================= */
+
+.sap-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 220px;
+  padding: 27px 20px;
+  border: 1.5px dashed rgba(198, 90, 39, 0.42);
+  border-radius: 15px;
+  background: linear-gradient(
+    135deg,
+    #fffcf5,
+    #fff5df
+  );
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.sap-upload-area:hover {
+  border-color: var(--sap-orange);
+  background: linear-gradient(
+    135deg,
+    #fffaf0,
+    #ffefd0
+  );
+  box-shadow: 0 8px 20px rgba(198, 90, 39, 0.07);
+}
+
+.sap-upload-area:focus-visible {
+  outline: 3px solid rgba(223, 129, 45, 0.25);
+  outline-offset: 3px;
+}
+
+.sap-upload-area input[type="file"] {
+  display: none;
+}
+
+/* Upload icon */
+
+.sap-upload-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(223, 129, 45, 0.20);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #ffe7a8,
+    #fbd38d
+  );
+  color: var(--sap-burnt);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.sap-upload-area:hover .sap-upload-icon {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 17px rgba(198, 90, 39, 0.14);
+}
+
+.sap-upload-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+/* Upload text */
+
+.sap-upload-area h3 {
+  margin: 0 0 4px;
+  color: #4b2007;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.sap-upload-area p {
+  margin: 0;
+  color: #896b55;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.sap-upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 37px;
+  margin-top: 13px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: linear-gradient(
+    135deg,
+    var(--sap-copper),
+    var(--sap-orange),
+    var(--sap-saffron)
+  );
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 7px 16px rgba(198, 90, 39, 0.20);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sap-upload-area:hover .sap-upload-button {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(198, 90, 39, 0.27);
+}
+
+.sap-upload-area small {
+  margin-top: 12px;
+  color: #9b8069;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   UPLOADED PHOTO AREA
+========================================================= */
+
+.sap-photo-area {
+  width: 100%;
+  margin-top: 21px;
+  animation: sapFadeUp 0.3s ease both;
+}
+
+.sap-photo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.sap-photo-heading h3 {
+  margin: 0;
+  color: var(--sap-burgundy);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sap-photo-heading span {
+  padding: 5px 11px;
+  border: 1px solid rgba(223, 129, 45, 0.22);
+  border-radius: 999px;
+  background: #fff5e5;
+  color: var(--sap-burnt);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Photo grid */
+
+.sap-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+/* Photo card */
+
+.sap-photo-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(198, 90, 39, 0.19);
+  border-radius: 13px;
+  background: #fffdf9;
+  box-shadow: 0 4px 12px rgba(101, 13, 24, 0.035);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.sap-photo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(101, 13, 24, 0.09);
+}
+
+.sap-photo-card img {
+  display: block;
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  background: #fff4df;
+}
+
+/* Photo information */
+
+.sap-photo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 11px;
+}
+
+.sap-photo-info span {
+  display: block;
+  overflow: hidden;
+  color: #4b2007;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sap-photo-info small {
+  color: #896b55;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* Remove photo button */
+
+.sap-remove-photo {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: var(--sap-burgundy);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.17);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sap-remove-photo:hover {
+  transform: scale(1.08);
+  background: #b42318;
+}
+
+.sap-remove-photo:focus-visible {
+  outline: 3px solid rgba(223, 129, 45, 0.45);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   FORM ACTION BUTTONS
+========================================================= */
+
+.sap-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  padding: 17px 21px;
+  border: 1px solid rgba(233, 168, 59, 0.35);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 25px rgba(101, 13, 24, 0.045);
+}
+
+/* Shared button styles */
+
+.sap-form-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 21px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sap-form-actions button:active {
+  transform: scale(0.97);
+}
+
+/* Reset button */
+
+.sap-reset-btn {
+  border: 1px solid rgba(198, 90, 39, 0.30);
+  background: #fff;
+  color: var(--sap-burnt);
+}
+
+.sap-reset-btn:hover {
+  border-color: var(--sap-orange);
+  background: #fff4df;
+  box-shadow: 0 5px 12px rgba(198, 90, 39, 0.08);
+}
+
+/* Submit button */
+
+.sap-submit-btn {
+  border: 0;
+  background: linear-gradient(
+    135deg,
+    var(--sap-burgundy) 0%,
+    var(--sap-burnt) 35%,
+    var(--sap-copper) 68%,
+    var(--sap-orange) 100%
+  );
+  color: #fff;
+  box-shadow: 0 9px 20px rgba(101, 13, 24, 0.20);
+}
+
+.sap-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 25px rgba(101, 13, 24, 0.27);
+}
+
+.sap-submit-btn span {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.17);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Keyboard accessibility */
+
+.sap-form-actions button:focus-visible {
+  outline: 3px solid rgba(223, 129, 45, 0.35);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes sapFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 980px) {
+  .solar-add-product {
+    padding: 18px 20px 36px;
+  }
+
+  .sap-section {
+    padding: 21px 20px 23px;
+  }
+
+  .sap-photo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 720px) {
+  .solar-add-product {
+    padding: 15px 13px 28px;
+  }
+
+  .sap-header {
+    gap: 12px;
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  .sap-header h1 {
+    font-size: 25px;
+  }
+
+  .sap-header p {
+    font-size: 11.5px;
+  }
+
+  .sap-header-icon {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+    border-radius: 12px;
+  }
+
+  .sap-header-icon span {
+    font-size: 26px;
+  }
+
+  .sap-page form {
+    gap: 15px;
+  }
+
+  .sap-section {
+    padding: 19px 14px 21px;
+    border-radius: 14px;
+  }
+
+  .sap-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 17px;
+    padding-bottom: 13px;
+  }
+
+  .sap-section-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    border-radius: 10px;
+    font-size: 11px;
+  }
+
+  .sap-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .sap-section-heading p {
+    font-size: 11px;
+  }
+
+  .sap-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .sap-full-width {
+    grid-column: auto;
+  }
+
+  .sap-field > input,
+  .sap-field > select,
+  .sap-input-prefix,
+  .sap-input-suffix {
+    height: 44px;
+  }
+
+  .sap-upload-area {
+    min-height: 205px;
+    padding: 23px 13px;
+  }
+
+  .sap-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sap-photo-card img {
+    height: 120px;
+  }
+
+  .sap-form-actions {
+    justify-content: stretch;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .sap-form-actions button {
+    flex: 1;
+    min-width: 0;
+    min-height: 43px;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+
+  /* TinyMCE mobile toolbar */
+
+  .sap-editor-wrapper .tox .tox-toolbar__primary {
+    flex-wrap: wrap !important;
+  }
+
+  .sap-editor-wrapper .tox .tox-toolbar__group {
+    flex-wrap: wrap !important;
+    padding: 2px !important;
+  }
+
+  .sap-editor-wrapper .tox .tox-tbtn {
+    width: 29px !important;
+    height: 29px !important;
+  }
+
+  .sap-editor-wrapper .tox .tox-statusbar {
+    min-height: 25px !important;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+  .solar-add-product {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .sap-header {
+    padding: 13px;
+  }
+
+  .sap-header-icon {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+
+  .sap-header h1 {
+    font-size: 23px;
+  }
+
+  .sap-section {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .sap-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .sap-photo-grid {
+    gap: 8px;
+  }
+
+  .sap-photo-card img {
+    height: 105px;
+  }
+
+  .sap-photo-info {
+    padding: 8px;
+  }
+
+  .sap-form-actions {
+    gap: 8px;
+    padding: 11px;
+  }
+
+  .sap-form-actions button {
+    gap: 5px;
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .solar-add-product *,
+  .solar-add-product *::before,
+  .solar-add-product *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

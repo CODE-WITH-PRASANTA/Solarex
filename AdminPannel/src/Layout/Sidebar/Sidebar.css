@@ -1,3 +1,4 @@
+
 /* =========================================
    SOLAREX ADMIN: SIDEBAR
    Tokens come from MainLayout.css (.sxa-shell)
@@ -13,14 +14,19 @@
   left: 0;
   bottom: 0;
   z-index: 1100;
-
   width: var(--sxa-sidebar-w);
 
   display: flex;
   flex-direction: column;
   overflow: hidden;
 
-  background: linear-gradient(185deg, #fff9ec 0%, #fbebcb 48%, #f7d9a2 100%);
+  background: linear-gradient(
+    185deg,
+    #fff9ec 0%,
+    #fbebcb 48%,
+    #f7d9a2 100%
+  );
+
   border-right: 1px solid var(--sxa-line);
   box-shadow: 4px 0 24px rgba(156, 66, 16, 0.08);
 
@@ -32,7 +38,8 @@
     box-shadow 0.38s ease;
 }
 
-/* soft sun glow, top left */
+/* SOFT SUN GLOW */
+
 .sxa-sidebar::before {
   content: "";
   position: absolute;
@@ -41,11 +48,16 @@
   width: 280px;
   height: 280px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 210, 74, 0.6), transparent 66%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 210, 74, 0.6),
+    transparent 66%
+  );
   pointer-events: none;
 }
 
-/* gold hairline on the right edge (continuous, no break beside the header) */
+/* GOLD RIGHT EDGE */
+
 .sxa-sidebar::after {
   content: "";
   position: absolute;
@@ -53,12 +65,14 @@
   right: 0;
   bottom: 0;
   width: 2px;
+
   background: linear-gradient(
     180deg,
     rgba(244, 181, 49, 0.55),
     rgba(238, 141, 20, 0.95) 40%,
     rgba(244, 181, 49, 0.55)
   );
+
   opacity: 0.7;
   pointer-events: none;
 }
@@ -105,18 +119,24 @@
   place-items: center;
 
   border-radius: 50%;
-  background: linear-gradient(135deg, #7a3208 0%, #c0692b 55%, #ee8d14 100%);
+  background: linear-gradient(
+    135deg,
+    #7a3208 0%,
+    #c0692b 55%,
+    #ee8d14 100%
+  );
+
   color: #fff;
   box-shadow: 0 5px 14px rgba(156, 66, 16, 0.34);
 }
 
-/* rotating golden rim */
 .sxa-brand-icon::before {
   content: "";
   position: absolute;
   inset: -3px;
   z-index: -1;
   border-radius: 50%;
+
   background: conic-gradient(
     from 0deg,
     rgba(255, 210, 74, 0),
@@ -124,6 +144,7 @@
     #ee8d14,
     rgba(255, 210, 74, 0) 62%
   );
+
   animation: sxaSpin 5s linear infinite;
 }
 
@@ -137,6 +158,7 @@
 
   max-width: 180px;
   margin-left: 12px;
+
   overflow: hidden;
   white-space: nowrap;
 
@@ -147,7 +169,13 @@
 }
 
 .sxa-brand-name {
-  background: linear-gradient(90deg, #7a3208, #c0692b 55%, #ee8d14);
+  background: linear-gradient(
+    90deg,
+    #7a3208,
+    #c0692b 55%,
+    #ee8d14
+  );
+
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -178,6 +206,7 @@
 
   border: 1px solid var(--sxa-line);
   border-radius: 13px;
+
   background: rgba(255, 255, 255, 0.7);
   color: var(--sxa-burnt);
   cursor: pointer;
@@ -189,7 +218,10 @@
 
 .sxa-sidebar-content {
   flex: 1;
+  min-height: 0;
+
   padding: 18px 14px 12px;
+
   overflow-x: hidden;
   overflow-y: auto;
 
@@ -220,6 +252,7 @@
 .sxa-section-label span {
   max-width: 160px;
   overflow: hidden;
+
   transition:
     opacity 0.2s ease,
     max-width 0.38s var(--sxa-ease);
@@ -229,7 +262,12 @@
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, rgba(192, 105, 43, 0.35), transparent);
+
+  background: linear-gradient(
+    90deg,
+    rgba(192, 105, 43, 0.35),
+    transparent
+  );
 }
 
 .sxa-nav {
@@ -238,7 +276,7 @@
   gap: 4px;
 }
 
-/* ---------- link ---------- */
+/* ---------- MAIN LINK ---------- */
 
 .sxa-link {
   position: relative;
@@ -254,6 +292,7 @@
 
   border: 0;
   border-radius: 15px;
+
   background: transparent;
   color: #6e4a2c;
 
@@ -278,17 +317,20 @@
     box-shadow 0.3s ease;
 }
 
-/* light sweep on hover */
+/* LIGHT SWEEP */
+
 .sxa-link::after {
   content: "";
   position: absolute;
   inset: 0;
+
   background: linear-gradient(
     110deg,
     transparent 30%,
     rgba(255, 255, 255, 0.55) 50%,
     transparent 70%
   );
+
   transform: translateX(-120%);
   pointer-events: none;
 }
@@ -310,6 +352,7 @@
   place-items: center;
 
   border-radius: 12px;
+
   background: rgba(192, 105, 43, 0.1);
   color: var(--sxa-copper);
 
@@ -350,7 +393,9 @@
 .sxa-link:hover {
   background: rgba(255, 255, 255, 0.62);
   color: var(--sxa-burnt);
+
   transform: translateX(3px);
+
   box-shadow: 0 6px 16px rgba(156, 66, 16, 0.08);
 }
 
@@ -367,11 +412,12 @@
   outline-offset: 2px;
 }
 
-/* active page */
+/* ACTIVE PAGE */
 
 .sxa-link.is-active {
   background: var(--sxa-copper-grad);
   color: #fff;
+
   box-shadow:
     0 10px 24px rgba(156, 66, 16, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
@@ -380,11 +426,14 @@
 .sxa-link.is-active::before {
   content: "";
   position: absolute;
+
   left: 0;
   top: 13px;
   bottom: 13px;
+
   width: 4px;
   border-radius: 0 4px 4px 0;
+
   background: var(--sxa-yellow);
   box-shadow: 0 0 12px rgba(255, 210, 74, 0.9);
 }
@@ -398,7 +447,7 @@
   transform: translateX(2px);
 }
 
-/* group that contains the active page */
+/* ACTIVE DROPDOWN PARENT */
 
 .sxa-group.has-active > .sxa-link:not(.is-active) {
   background: rgba(244, 181, 49, 0.2);
@@ -415,7 +464,9 @@
   opacity: 1;
 }
 
-/* ---------- submenu (smooth height, no max-height hack) ---------- */
+/* =========================================
+   SUBMENU
+========================================= */
 
 .sxa-submenu {
   display: grid;
@@ -434,9 +485,12 @@
 
 .sxa-submenu-inner {
   min-height: 0;
+
   margin-left: 27px;
   padding-left: 14px;
+
   overflow: hidden;
+
   border-left: 1.5px solid rgba(192, 105, 43, 0.28);
 }
 
@@ -444,6 +498,7 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
+
   padding: 6px 0;
 }
 
@@ -457,11 +512,14 @@
   gap: 10px;
 
   padding: 0 12px;
+
   border-radius: 11px;
+
   color: #85603f;
 
   font-size: 12.5px;
   font-weight: 600;
+
   text-decoration: none;
   white-space: nowrap;
 
@@ -477,14 +535,18 @@
   transition: color 0.2s ease;
 }
 
-/* little connector from the tree line */
+/* TREE CONNECTOR */
+
 .sxa-sublink::before {
   content: "";
   position: absolute;
+
   left: -14px;
   top: 50%;
+
   width: 10px;
   height: 1.5px;
+
   background: rgba(192, 105, 43, 0.28);
 }
 
@@ -495,7 +557,12 @@
 }
 
 .sxa-sublink.is-active {
-  background: linear-gradient(90deg, rgba(244, 181, 49, 0.4), rgba(238, 141, 20, 0.12));
+  background: linear-gradient(
+    90deg,
+    rgba(244, 181, 49, 0.4),
+    rgba(238, 141, 20, 0.12)
+  );
+
   color: var(--sxa-burnt-deep);
   font-weight: 800;
 }
@@ -525,7 +592,12 @@
 
   border: 1px solid rgba(244, 181, 49, 0.5);
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 236, 190, 0.7));
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 236, 190, 0.7)
+  );
 }
 
 .sxa-footer-icon {
@@ -547,7 +619,9 @@
   content: "";
   position: absolute;
   inset: 0;
+
   border-radius: 12px;
+
   box-shadow: 0 0 0 0 rgba(244, 181, 49, 0.6);
   animation: sxaPulse 2.4s ease-out infinite;
 }
@@ -577,8 +651,7 @@
 }
 
 /* =========================================
-   COLLAPSED RAIL (desktop)
-   Icons keep the exact same x-position, so nothing jumps
+   COLLAPSED RAIL
 ========================================= */
 
 .sxa-sidebar.is-collapsed .sxa-brand-info {
@@ -614,7 +687,7 @@
 }
 
 /* =========================================
-   TOOLTIP (collapsed rail)
+   TOOLTIP
 ========================================= */
 
 .sxa-tip {
@@ -624,27 +697,44 @@
 
   padding: 9px 15px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #7a3208, #9c4210 50%, #c0692b);
+
+  background: linear-gradient(
+    135deg,
+    #7a3208,
+    #9c4210 50%,
+    #c0692b
+  );
+
   color: #fff;
 
-  font-family: var(--sxa-font-ui, "Manrope", sans-serif);
+  font-family: var(
+    --sxa-font-ui,
+    "Manrope",
+    sans-serif
+  );
+
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
 
   box-shadow: 0 10px 26px rgba(122, 50, 8, 0.32);
+
   transform: translateY(-50%);
   pointer-events: none;
+
   animation: sxaTipIn 0.18s ease backwards;
 }
 
 .sxa-tip::before {
   content: "";
   position: absolute;
+
   left: -4px;
   top: 50%;
+
   width: 9px;
   height: 9px;
+
   background: #7a3208;
   transform: translateY(-50%) rotate(45deg);
 }
@@ -670,6 +760,7 @@
   0% {
     box-shadow: 0 0 0 0 rgba(244, 181, 49, 0.6);
   }
+
   70%,
   100% {
     box-shadow: 0 0 0 12px rgba(244, 181, 49, 0);
@@ -684,7 +775,7 @@
 }
 
 /* =========================================
-   MOBILE / TABLET: off-canvas drawer
+   MOBILE / TABLET
 ========================================= */
 
 @media (max-width: 900px) {
@@ -711,11 +802,13 @@
     display: block;
 
     background: rgba(60, 25, 6, 0.45);
+
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
 
     opacity: 0;
     pointer-events: none;
+
     transition: opacity 0.35s ease;
   }
 
