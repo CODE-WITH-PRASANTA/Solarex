@@ -13,6 +13,8 @@ import {
   LayoutDashboard,
   MessageSquareQuote,
   Mail,
+  UserCheck,
+  ShoppingBag,
 } from "lucide-react";
 
 import { menuSections } from "../adminMenu";
@@ -137,6 +139,16 @@ const newManagementItems = [
     title: "Enquiries",
     path: "/admin/enquiries",
     icon: Mail,
+  },
+  {
+    title: "Users",
+    path: "/admin/users",
+    icon: UserCheck,
+  },
+  {
+    title: "Orders",
+    path: "/admin/orders",
+    icon: ShoppingBag,
   },
 ];
 
