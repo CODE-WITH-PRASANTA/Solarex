@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   FileText,
@@ -57,13 +58,7 @@ const toSlug = (val = "") =>
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-");
 
-const getImageUrl = (img) => {
-  if (!img) return "";
-  if (img.startsWith("http://") || img.startsWith("https://") || img.startsWith("data:")) {
-    return img;
-  }
-  return `${API_BASE}${img}`;
-};
+const getImageUrl = (img) => resolveMediaUrl(img);
 
 const Addblog = () => {
   const navigate = useNavigate();

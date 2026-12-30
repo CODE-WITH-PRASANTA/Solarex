@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import { createPortal } from "react-dom";
 import {
   Users,
@@ -33,13 +34,7 @@ const emptyForm = {
   email: "",
 };
 
-const getImageUrl = (image) => {
-  if (!image) return "";
-  if (image.startsWith("http://") || image.startsWith("https://") || image.startsWith("data:")) {
-    return image;
-  }
-  return `${API_BASE}${image}`;
-};
+const getImageUrl = (img) => resolveMediaUrl(img);
 
 const getInitials = (name = "") =>
   name

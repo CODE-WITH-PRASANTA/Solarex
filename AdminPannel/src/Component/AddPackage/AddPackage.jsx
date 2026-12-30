@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from "react";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Sun,
@@ -25,13 +26,7 @@ const PACKAGE_API = `${API_BASE}/api/packages`;
 const IMAGE_EXT_REGEX =
   /\.(jpg|jpeg|png|webp|gif|avif|bmp|tif|tiff|svg|heic|heif|ico|jfif)$/i;
 
-const getImageUrl = (img) => {
-  if (!img) return "";
-  if (img.startsWith("http://") || img.startsWith("https://") || img.startsWith("data:")) {
-    return img;
-  }
-  return `${API_BASE}${img}`;
-};
+const getImageUrl = (img) => resolveMediaUrl(img);
 
 const initialFormData = {
   gridType: "On-Grid",

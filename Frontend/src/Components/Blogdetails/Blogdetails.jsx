@@ -10,21 +10,12 @@ import {
   ArrowRight,
   Loader2,
 } from "lucide-react";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import "./Blogdetails.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
-const getImageUrl = (img) => {
-  if (!img) return "";
-  if (
-    img.startsWith("http://") ||
-    img.startsWith("https://") ||
-    img.startsWith("data:")
-  ) {
-    return img;
-  }
-  return `${API_BASE}${img}`;
-};
+const getImageUrl = (img) => resolveMediaUrl(img);
 
 const formatDate = (dateStr) => {
   if (!dateStr) return "";

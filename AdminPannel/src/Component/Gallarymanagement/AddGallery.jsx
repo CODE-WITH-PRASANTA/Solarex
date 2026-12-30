@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Images,
@@ -37,17 +38,7 @@ const emptyForm = {
   status: "Published",
 };
 
-const getImageUrl = (image) => {
-  if (!image) return "";
-  if (
-    image.startsWith("http://") ||
-    image.startsWith("https://") ||
-    image.startsWith("data:")
-  ) {
-    return image;
-  }
-  return `${API_BASE}${image}`;
-};
+const getImageUrl = (img) => resolveMediaUrl(img);
 
 const isImageFile = (file) =>
   Boolean(

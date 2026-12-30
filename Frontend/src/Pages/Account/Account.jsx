@@ -24,15 +24,12 @@ import {
 } from "react-icons/fa";
 import { useShop } from "../../context/ShopContext";
 import { loadRazorpayScript } from "../../utils/razorpay";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import "./Account.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
-const resolveAvatar = (avatar) => {
-  if (!avatar) return "";
-  if (/^https?:\/\//i.test(avatar) || avatar.startsWith("data:")) return avatar;
-  return `${API_BASE}${avatar.startsWith("/") ? "" : "/"}${avatar}`;
-};
+const resolveAvatar = (avatar) => resolveMediaUrl(avatar);
 
 const NAV_ITEMS = [
   { id: "profile", label: "My Profile", icon: <FaUser /> },

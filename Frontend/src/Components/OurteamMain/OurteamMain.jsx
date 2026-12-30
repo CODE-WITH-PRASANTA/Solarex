@@ -1,20 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import "./OurteamMain.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 const TEAM_API = `${API_BASE}/api/team`;
 
-const getImageUrl = (image) => {
-  if (!image) return "";
-  if (
-    image.startsWith("http://") ||
-    image.startsWith("https://") ||
-    image.startsWith("data:")
-  ) {
-    return image;
-  }
-  return `${API_BASE}${image}`;
-};
+const getImageUrl = (image) => resolveMediaUrl(image);
 
 const getInitials = (name = "") =>
   name

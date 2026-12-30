@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import "./ResidentialMain.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
@@ -19,17 +20,7 @@ const PACKAGE_API = `${API_BASE}/api/packages?active=true`;
 
 const GRID_TABS = ["All", "On-Grid", "Off-Grid", "Hybrid"];
 
-const getImageUrl = (img) => {
-  if (!img) return "";
-  if (
-    img.startsWith("http://") ||
-    img.startsWith("https://") ||
-    img.startsWith("data:")
-  ) {
-    return img;
-  }
-  return `${API_BASE}${img}`;
-};
+const getImageUrl = (img) => resolveMediaUrl(img);
 
 const formatInr = (val) => {
   const num = Number(val);

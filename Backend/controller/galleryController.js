@@ -1,69 +1,7 @@
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
-import sharp from "sharp";
 import Gallery from "../model/galleryModel.js";
+import { uploadFileToR2, removeUploadedFile } from "../middleware/upload.js";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const UPLOADS_ROOT = path.join(__dirname, "..", "uploads");
-const UPLOADS_DIR = path.join(UPLOADS_ROOT, "gallery");
-
-const ensureUploadsDir = () => {
-  if (!fs.existsSync(UPLOADS_DIR)) {
-    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-  }
-};
-
-const removeUploadedFile = (imagePath) => {
-  if (!imagePath || !imagePath.startsWith("/uploads/")) return;
-  const relative = imagePath.replace(/^\/uploads\//, "").replace(/^(\.\.(\/|\\|$))+/, "");
-  const fullPath = path.join(UPLOADS_ROOT, relative);
-  if (fs.existsSync(fullPath)) {
-    try {
-      fs.unlinkSync(fullPath);
-    } catch {
-      // ignore cleanup error
-    }
-  }
-};
-
-const getSafeExt = (originalName = "") => {
-  const ext = path.extname(originalName).toLowerCase().replace(/[^a-z0-9.]/g, "");
-  return ext && ext.length <= 6 ? ext : ".bin";
-};
-
-const processGalleryImage = async (file) => {
-  ensureUploadsDir();
-  const baseName = `gallery-${Date.now()}-${Math.round(Math.random() * 1e6)}`;
-  const ext = getSafeExt(file.originalname);
-
-  // Keep SVG / animated GIF untouched to preserve vector/animation
-  if (ext === ".svg" || ext === ".gif" || file.mimetype === "image/svg+xml" || file.mimetype === "image/gif") {
-    const filename = `${baseName}${ext || ".svg"}`;
-    fs.writeFileSync(path.join(UPLOADS_DIR, filename), file.buffer);
-    return `/uploads/gallery/${filename}`;
-  }
-
-  // Try optimizing to WebP with Sharp; gracefully fall back to saving original format
-  try {
-    const filename = `${baseName}.webp`;
-    const outputPath = path.join(UPLOADS_DIR, filename);
-    await sharp(file.buffer)
-      .rotate()
-      .resize(1400, 960, {
-        fit: "inside",
-        withoutEnlargement: true,
-      })
-      .webp({ quality: 85 })
-      .toFile(outputPath);
-    return `/uploads/gallery/${filename}`;
-  } catch {
-    const filename = `${baseName}${ext}`;
-    fs.writeFileSync(path.join(UPLOADS_DIR, filename), file.buffer);
-    return `/uploads/gallery/${filename}`;
-  }
-};
+const processGalleryImage = async (file) => uploadFileToR2(file, "gallery");
 
 const collectUploadedFiles = (req) => {
   if (Array.isArray(req.files) && req.files.length > 0) return req.files;

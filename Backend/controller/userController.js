@@ -1,59 +1,13 @@
 import crypto from "crypto";
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
-import sharp from "sharp";
 import jwt from "jsonwebtoken";
 import User from "../model/User.js";
+import { uploadFileToR2, removeUploadedFile } from "../middleware/upload.js";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const USERS_UPLOAD_DIR = path.join(__dirname, "..", "uploads", "users");
-
-const ensureUploadDir = () => {
-  if (!fs.existsSync(USERS_UPLOAD_DIR)) {
-    fs.mkdirSync(USERS_UPLOAD_DIR, { recursive: true });
-  }
+const removeOldAvatar = async (avatarUrl) => {
+  await removeUploadedFile(avatarUrl);
 };
 
-const removeOldAvatar = (avatarUrl) => {
-  if (!avatarUrl || !avatarUrl.startsWith("/uploads/users/")) return;
-  const filePath = path.join(__dirname, "..", avatarUrl);
-  if (fs.existsSync(filePath)) {
-    try {
-      fs.unlinkSync(filePath);
-    } catch {
-      // ignore unlink error
-    }
-  }
-};
-
-const saveUserAvatar = async (file) => {
-  ensureUploadDir();
-  const ext = path.extname(file.originalname || "").toLowerCase() || ".png";
-  const stamp = `${Date.now()}-${Math.round(Math.random() * 1e6)}`;
-
-  if (ext === ".svg" || ext === ".gif") {
-    const filename = `user-${stamp}${ext}`;
-    fs.writeFileSync(path.join(USERS_UPLOAD_DIR, filename), file.buffer);
-    return `/uploads/users/${filename}`;
-  }
-
-  const webpName = `user-${stamp}.webp`;
-  const webpPath = path.join(USERS_UPLOAD_DIR, webpName);
-  try {
-    await sharp(file.buffer)
-      .rotate()
-      .resize(400, 400, { fit: "cover", withoutEnlargement: true })
-      .webp({ quality: 84 })
-      .toFile(webpPath);
-    return `/uploads/users/${webpName}`;
-  } catch {
-    const fallbackName = `user-${stamp}${ext}`;
-    fs.writeFileSync(path.join(USERS_UPLOAD_DIR, fallbackName), file.buffer);
-    return `/uploads/users/${fallbackName}`;
-  }
-};
+const saveUserAvatar = async (file) => uploadFileToR2(file, "users");
 
 const JWT_SECRET = process.env.JWT_SECRET || "solarex_secret_key_2026";
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "7d";
@@ -360,7 +314,7 @@ export const updateProfile = async (req, res) => {
 
     if (req.file) {
       const nextAvatar = await saveUserAvatar(req.file);
-      if (existing.avatar) removeOldAvatar(existing.avatar);
+      if (existing.avatar) await removeOldAvatar(existing.avatar);
       existing.avatar = nextAvatar;
     }
 
