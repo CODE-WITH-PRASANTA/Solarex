@@ -6,7 +6,6 @@ import {
   FaChevronDown,
   FaUser,
 } from "react-icons/fa";
-import Solarex from "../../assets/Solarex.png";
 import "./Navbar.css";
 
 const BREAKPOINT = 1100;
@@ -151,7 +150,7 @@ const Navbar = () => {
           onClick={closeMenu}
         >
           <img
-            src={Solarex}
+            src='https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/Solarex.webp'
             alt="Solarex logo"
             className="Navbar__logo"
             decoding="async"
@@ -175,7 +174,7 @@ const Navbar = () => {
           <div className="Navbar__mobile-header">
             <span className="Navbar__mobile-brand">
               <img
-                src={Solarex}
+                src="https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/Solarex.webp"
                 alt="Solarex logo"
                 className="Navbar__mobile-logo"
               />

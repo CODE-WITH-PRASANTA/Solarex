@@ -152,7 +152,7 @@ const services = [
     icon: 'solar',
     title: 'Solar Panel Installation',
     text: 'High-efficiency solar systems for homes and businesses.',
-    image: img1,
+    image: 'https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/homeservice-1.webp',
     link: '/solar-panel-installation',
   },
   {
@@ -160,7 +160,7 @@ const services = [
     icon: 'battery',
     title: 'Battery Storage',
     text: 'Store excess solar energy and use it when you need it.',
-    image: img2,
+    image: 'https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/homeservice-2.webp',
     link: '/solar-panel-installation',
   },
   {
@@ -168,7 +168,7 @@ const services = [
     icon: 'sun',
     title: 'Solar System Design',
     text: 'Custom-designed solar solutions tailored to your energy needs.',
-    image: img3,
+    image: 'https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/Home_solar-consultantIMG3_(1).webp',
     link: '/solar-panel-installation',
   },
   {
@@ -176,7 +176,7 @@ const services = [
     icon: 'wrench',
     title: 'Solar Maintenance',
     text: 'Keep your solar system running at peak performance.',
-    image: img4,
+    image: 'https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/homeservice-4.webp',
     link: '/services/solar-maintenance',
   },
 ]

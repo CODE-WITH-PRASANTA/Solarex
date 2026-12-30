@@ -211,7 +211,7 @@ const HomeMainTwo = () => {
             <div className="HomeMainTwo-image-float">
               <div className="HomeMainTwo-image-wrap">
                 <img
-                  src={aboutImage}
+                  src='https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/homesolar-2.webp'
                   alt="Solarex technician installing rooftop solar panels"
                   className="HomeMainTwo-image"
                 />

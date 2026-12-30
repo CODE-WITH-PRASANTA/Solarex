@@ -52,10 +52,10 @@ const features = [
 ];
 
 const images = [
-  { src: homeAbout1, alt: "Solarex rooftop solar home" },
-  { src: homeAbout2, alt: "Solarex solar panel installation" },
-  { src: homeAbout3, alt: "Solarex solar inverter and battery" },
-  { src: homeAbout4, alt: "Solarex EV charging station" },
+  { src: 'https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/homeabout-1.webp', alt: "Solarex rooftop solar home" },
+  { src: 'https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/homeabout-2.webp', alt: "Solarex solar panel installation" },
+  { src: 'https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/Home_About_img1-1.webp', alt: "Solarex solar inverter and battery" },
+  { src: 'https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/Home_About_img2-1.webp', alt: "Solarex EV charging station" },
 ];
 
 const HomeAbout = () => {

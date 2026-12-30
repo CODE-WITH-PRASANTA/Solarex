@@ -246,7 +246,7 @@ const Footer = () => {
           <div className="footer-brand">
             <a href="/" className="footer-logo-link" aria-label="Solarex home">
               <img
-                src={Solarex}
+                src='https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/Solarex.webp'
                 alt="Solarex logo"
                 className="footer-logo"
                 loading="lazy"

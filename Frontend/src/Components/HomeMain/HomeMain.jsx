@@ -249,7 +249,7 @@ const HomeMain = () => {
             <div className="HomeMain-image-wrap">
 
               <img
-                src={homeSolar}
+                src='https://pub-94685c91e9234194a6c0bd1ea570dac3.r2.dev/assets/homesolar.webp'
                 alt="Home powered by Solarex rooftop solar panels"
                 className="HomeMain-image"
               />
