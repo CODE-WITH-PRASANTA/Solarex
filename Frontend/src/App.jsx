@@ -8,6 +8,9 @@ import {
   useLocation,
 } from "react-router-dom";
 
+// Context
+import { ShopProvider } from "./context/ShopContext";
+
 // Components
 import EnquiryPopup from "./Components/EnquiryPopup/EnquiryPopup";
 import Loader from "./Components/Loader/Loader";
@@ -29,6 +32,10 @@ import Residential from "./Pages/Residential/Residential";
 import Blog from "./Pages/Blog/Blog";
 import Gallary from "./Pages/Gallary/Gallary";
 import Product from "./Pages/Product/Product";
+import ProductDetails from "./Pages/ProductDetails/ProductDetails";
+import Cart from "./Pages/Cart/Cart";
+import Wishlist from "./Pages/Wishlist/Wishlist";
+import Account from "./Pages/Account/Account";
 import Login from "./Components/Login/Login";
 
 // Service Components
@@ -91,31 +98,30 @@ const NotFound = () => (
 const App = () => {
   return (
     <BrowserRouter>
-      <EnquiryPopup />
-      <Loader />
+      <ShopProvider>
+        <EnquiryPopup />
+        <Loader />
 
-      <ScrollToTop />
+        <ScrollToTop />
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          minHeight: "100vh",
-        }}
-      >
-        <Topbar />
-        <Navbar />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            minHeight: "100vh",
+          }}
+        >
+          <Topbar />
+          <Navbar />
 
         <main style={{ flex: 1 }}>
           <Routes>
             {/* Home */}
             <Route path="/" element={<Home />} />
 
-            {/* Login */}
-            <Route
-              path="/login"
-              element={<Login onLogin={loginFn} />}
-            />
+            {/* Login & Sign Up */}
+            <Route path="/login" element={<Login initialMode="login" />} />
+            <Route path="/signup" element={<Login initialMode="signup" />} />
 
             {/* General Pages */}
             <Route path="/breadcrumb" element={<Breadcrumb />} />
@@ -175,6 +181,14 @@ const App = () => {
 
             {/* Products */}
             <Route path="/product" element={<Product />} />
+            <Route path="/product/:slug" element={<ProductDetails />} />
+
+            {/* Cart & Wishlist */}
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/wishlist" element={<Wishlist />} />
+
+            {/* User Account */}
+            <Route path="/account" element={<Account />} />
 
             {/* Individual Product Details */}
             <Route
@@ -187,9 +201,10 @@ const App = () => {
           </Routes>
         </main>
 
-        <Footer />
-        <FloatingIcons />
-      </div>
+          <Footer />
+          <FloatingIcons />
+        </div>
+      </ShopProvider>
     </BrowserRouter>
   );
 };

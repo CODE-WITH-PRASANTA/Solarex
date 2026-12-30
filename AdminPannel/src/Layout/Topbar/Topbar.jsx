@@ -13,19 +13,10 @@ import {
 
 import "./Topbar.css";
 
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
-const getAvatarUrl = (avatar) => {
-  if (!avatar) return "";
-  if (
-    avatar.startsWith("http://") ||
-    avatar.startsWith("https://") ||
-    avatar.startsWith("data:")
-  ) {
-    return avatar;
-  }
-  return `${API_BASE}${avatar}`;
-};
+const getAvatarUrl = (avatar) => resolveMediaUrl(avatar);
 
 const readStoredUser = () => {
   try {

@@ -8,22 +8,13 @@ import {
   Sun,
   Clock,
 } from "lucide-react";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import "./Homelatestblog.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 const BLOG_API = `${API_BASE}/api/blogs?published=true`;
 
-const getImageUrl = (img) => {
-  if (!img) return "";
-  if (
-    img.startsWith("http://") ||
-    img.startsWith("https://") ||
-    img.startsWith("data:")
-  ) {
-    return img;
-  }
-  return `${API_BASE}${img}`;
-};
+const getImageUrl = (img) => resolveMediaUrl(img);
 
 const stripHtml = (html = "") =>
   html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();

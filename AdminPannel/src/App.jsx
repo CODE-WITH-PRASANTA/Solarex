@@ -23,6 +23,8 @@ import Profile from "./Component/Profile/Profile";
 import Dashboard from "./Component/Dashboard/Dashboard";
 import Testimonials from "./Component/Testimonials/Testimonials";
 import Enquiries from "./Component/Enquiries/Enquiries";
+import Users from "./Component/Users/Users";
+import Orders from "./Component/Orders/Orders";
 
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("sxa_token");
@@ -99,6 +101,12 @@ function App() {
 
           {/* Enquiries */}
           <Route path="enquiries" element={<Enquiries />} />
+
+          {/* Users */}
+          <Route path="users" element={<Users />} />
+
+          {/* Orders */}
+          <Route path="orders" element={<Orders />} />
 
           {/* Profile */}
           <Route path="profile" element={<Profile />} />

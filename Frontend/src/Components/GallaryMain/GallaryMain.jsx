@@ -7,6 +7,7 @@ import {
   MapPin,
   Sun,
 } from "lucide-react";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import "./GallaryMain.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
@@ -20,17 +21,7 @@ const categories = [
   "Maintenance",
 ];
 
-const getImageUrl = (image) => {
-  if (!image) return "";
-  if (
-    image.startsWith("http://") ||
-    image.startsWith("https://") ||
-    image.startsWith("data:")
-  ) {
-    return image;
-  }
-  return `${API_BASE}${image}`;
-};
+const getImageUrl = (image) => resolveMediaUrl(image);
 
 const getItemImages = (item) => {
   if (!item) return [];

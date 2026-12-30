@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import "./HomeGallery.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
@@ -7,17 +8,7 @@ const GALLERY_API = `${API_BASE}/api/gallery?published=true`;
 
 const SIZES = ["large", "normal", "normal", "wide", "wide"];
 
-const getImageUrl = (img) => {
-  if (!img) return "";
-  if (
-    img.startsWith("http://") ||
-    img.startsWith("https://") ||
-    img.startsWith("data:")
-  ) {
-    return img;
-  }
-  return `${API_BASE}${img}`;
-};
+const getImageUrl = (img) => resolveMediaUrl(img);
 
 const getItemImages = (item) => {
   if (!item) return [];

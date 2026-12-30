@@ -1,4 +1,3 @@
-
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap");
 
 .pm {
@@ -8,7 +7,6 @@
   --panel: #f4f4f4;
   --ink: #16191f;
   --line: #e8e8e8;
-
   max-width: 1320px;
   margin: 0 auto;
   padding: 32px 24px 56px;
@@ -326,6 +324,50 @@
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   margin-top: 8px;
+}
+
+/* Inline Cart Counter Stepper */
+.pm-counter {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  min-height: 44px;
+  border: 1.5px solid var(--orange);
+  border-radius: 10px;
+  background: var(--tint);
+  overflow: hidden;
+  animation: pm-pop 0.25s ease;
+}
+
+.pm .pm-counter-btn {
+  height: 100%;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--deep);
+  background: transparent;
+  border: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.pm .pm-counter-btn:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+.pm .pm-counter-btn:active {
+  transform: scale(0.9);
+}
+
+.pm-counter-val {
+  text-align: center;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--ink);
+  user-select: none;
 }
 
 .pm .pm-btn {
