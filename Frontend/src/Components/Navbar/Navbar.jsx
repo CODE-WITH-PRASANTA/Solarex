@@ -12,13 +12,10 @@ import {
   FaBoxOpen,
   FaLock,
 } from "react-icons/fa";
-<<<<<<< HEAD
-=======
 import { useNavigate } from "react-router-dom";
 import { useShop } from "../../context/ShopContext";
 import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import Solarex from "../../assets/Solarex.png";
->>>>>>> 28f4b9ffbe40c5359998196ccd2db06285659692
 import "./Navbar.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";

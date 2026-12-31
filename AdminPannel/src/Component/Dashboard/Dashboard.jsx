@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import { useNavigate } from "react-router-dom";
 import {
   ResponsiveContainer,
@@ -15,11 +14,16 @@ import {
 } from "recharts";
 import {
   Package,
+  ShoppingBag,
+  ShoppingCart,
+  IndianRupee,
   FileText,
   Tag,
   Users,
+  UserCheck,
   Images,
   MessageSquare,
+  MessageSquareQuote,
   Plus,
   RefreshCw,
   ArrowUpRight,
@@ -31,19 +35,19 @@ import {
   BarChart3,
   PieChart as PieChartIcon,
 } from "lucide-react";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import "./Dashboard.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
-
 const getImageUrl = (img) => resolveMediaUrl(img);
 
 const formatInr = (val) => {
   const num = Number(val);
-  if (!val || Number.isNaN(num)) return "—";
+  if (val === undefined || val === null || val === "" || Number.isNaN(num)) return "₹0";
   return `₹${num.toLocaleString("en-IN")}`;
 };
 
-const CHART_COLORS = ["#c0692b", "#ee8d14", "#f4b531", "#7a3208", "#16a34a"];
+const CHART_COLORS = ["#c0692b", "#ee8d14", "#f4b531", "#7a3208", "#16a34a", "#3b5bdb"];
 
 const getStoredName = () => {
   try {
@@ -62,6 +66,10 @@ const Dashboard = () => {
   const [lastUpdated, setLastUpdated] = useState(null);
 
   const [data, setData] = useState({
+    products: [],
+    orders: [],
+    users: [],
+    testimonials: [],
     packages: [],
     blogs: [],
     categories: [],
@@ -74,6 +82,10 @@ const Dashboard = () => {
     try {
       setLoading(true);
       const endpoints = [
+        { key: "products", url: `${API_BASE}/api/products` },
+        { key: "orders", url: `${API_BASE}/api/orders?paymentStatus=Paid` },
+        { key: "users", url: `${API_BASE}/api/users` },
+        { key: "testimonials", url: `${API_BASE}/api/testimonials` },
         { key: "packages", url: `${API_BASE}/api/packages` },
         { key: "blogs", url: `${API_BASE}/api/blogs` },
         { key: "categories", url: `${API_BASE}/api/categories` },
@@ -112,6 +124,19 @@ const Dashboard = () => {
   }, [fetchAll]);
 
   const metrics = useMemo(() => {
+    const totalRevenue = data.orders.reduce(
+      (sum, o) => sum + Number(o.totalAmount || 0),
+      0
+    );
+    const activeProducts = data.products.filter(
+      (p) => (p.status || "Active") === "Active"
+    ).length;
+    const activeUsers = data.users.filter(
+      (u) => (u.status || "Active") === "Active"
+    ).length;
+    const publishedTestimonials = data.testimonials.filter(
+      (t) => t.status === "Published"
+    ).length;
     const activePackages = data.packages.filter(
       (p) => (p.status || "Active") === "Active"
     ).length;
@@ -124,9 +149,6 @@ const Dashboard = () => {
     const publishedTeam = data.team.filter(
       (m) => (m.status || "Published") === "Published"
     ).length;
-    const publishedGallery = data.gallery.filter(
-      (g) => (g.status || "Published") === "Published"
-    ).length;
     const totalGalleryPhotos = data.gallery.reduce((sum, g) => {
       if (Array.isArray(g.images) && g.images.length > 0) return sum + g.images.length;
       return sum + (g.image ? 1 : 0);
@@ -136,11 +158,14 @@ const Dashboard = () => {
     ).length;
 
     return {
+      totalRevenue,
+      activeProducts,
+      activeUsers,
+      publishedTestimonials,
       activePackages,
       publishedBlogs,
       activeCategories,
       publishedTeam,
-      publishedGallery,
       totalGalleryPhotos,
       newContacts,
     };
@@ -148,42 +173,84 @@ const Dashboard = () => {
 
   const barData = useMemo(
     () => [
+      { name: "Products", count: data.products.length },
+      { name: "Orders", count: data.orders.length },
+      { name: "Users", count: data.users.length },
       { name: "Packages", count: data.packages.length },
       { name: "Blogs", count: data.blogs.length },
-      { name: "Categories", count: data.categories.length },
-      { name: "Team", count: data.team.length },
-      { name: "Gallery", count: data.gallery.length },
       { name: "Enquiries", count: data.contacts.length },
+      { name: "Gallery", count: data.gallery.length },
+      { name: "Team", count: data.team.length },
     ],
     [data]
   );
 
   const pieData = useMemo(() => {
-    const counts = {};
-    data.packages.forEach((p) => {
-      const k = p.gridType || "Other";
-      counts[k] = (counts[k] || 0) + 1;
+    const prodCounts = {};
+    data.products.forEach((p) => {
+      const k = p.category || "Other";
+      prodCounts[k] = (prodCounts[k] || 0) + 1;
     });
-    const pkgEntries = Object.entries(counts).map(([name, value]) => ({
+    const prodEntries = Object.entries(prodCounts).map(([name, value]) => ({
       name,
       value,
     }));
-    if (pkgEntries.length > 0) return pkgEntries;
+    if (prodEntries.length > 0) return prodEntries;
 
-    const gCounts = {};
-    data.gallery.forEach((g) => {
-      const k = g.category || "Residential";
-      gCounts[k] = (gCounts[k] || 0) + 1;
+    const pkgCounts = {};
+    data.packages.forEach((p) => {
+      const k = p.gridType || "Other";
+      pkgCounts[k] = (pkgCounts[k] || 0) + 1;
     });
-    return Object.entries(gCounts).map(([name, value]) => ({ name, value }));
+    return Object.entries(pkgCounts).map(([name, value]) => ({ name, value }));
   }, [data]);
 
   const pieTitle =
-    data.packages.length > 0
-      ? "Packages by Grid Type"
-      : "Gallery by Category";
+    data.products.length > 0
+      ? "Products by Category"
+      : "Packages by Grid Type";
 
   const kpis = [
+    {
+      label: "Total Revenue",
+      value: formatInr(metrics.totalRevenue),
+      sub: `${data.orders.length} paid orders`,
+      icon: IndianRupee,
+      tone: "is-emerald",
+      to: "/admin/orders",
+    },
+    {
+      label: "Paid Orders",
+      value: data.orders.length,
+      sub: "Razorpay verified",
+      icon: ShoppingBag,
+      tone: "is-copper",
+      to: "/admin/orders",
+    },
+    {
+      label: "Products",
+      value: data.products.length,
+      sub: `${metrics.activeProducts} active`,
+      icon: ShoppingCart,
+      tone: "is-gold",
+      to: "/admin/product/manage",
+    },
+    {
+      label: "Registered Users",
+      value: data.users.length,
+      sub: `${metrics.activeUsers} active`,
+      icon: UserCheck,
+      tone: "is-amber",
+      to: "/admin/users",
+    },
+    {
+      label: "Enquiries",
+      value: data.contacts.length,
+      sub: `${metrics.newContacts} new`,
+      icon: MessageSquare,
+      tone: "is-burnt",
+      to: "/admin/enquiries",
+    },
     {
       label: "Solar Packages",
       value: data.packages.length,
@@ -201,12 +268,20 @@ const Dashboard = () => {
       to: "/admin/blog/manage",
     },
     {
-      label: "Blog Categories",
-      value: data.categories.length,
-      sub: `${metrics.activeCategories} active`,
-      icon: Tag,
+      label: "Testimonials",
+      value: data.testimonials.length,
+      sub: `${metrics.publishedTestimonials} published`,
+      icon: MessageSquareQuote,
+      tone: "is-slate",
+      to: "/admin/testimonials",
+    },
+    {
+      label: "Gallery Projects",
+      value: data.gallery.length,
+      sub: `${metrics.totalGalleryPhotos} photos`,
+      icon: Images,
       tone: "is-amber",
-      to: "/admin/blog/category",
+      to: "/admin/gallery/manage",
     },
     {
       label: "Team Members",
@@ -215,22 +290,6 @@ const Dashboard = () => {
       icon: Users,
       tone: "is-emerald",
       to: "/admin/team/manage",
-    },
-    {
-      label: "Gallery Projects",
-      value: data.gallery.length,
-      sub: `${metrics.totalGalleryPhotos} photos`,
-      icon: Images,
-      tone: "is-burnt",
-      to: "/admin/gallery/manage",
-    },
-    {
-      label: "Enquiries",
-      value: data.contacts.length,
-      sub: `${metrics.newContacts} new`,
-      icon: MessageSquare,
-      tone: "is-slate",
-      to: null,
     },
   ];
 
@@ -251,8 +310,8 @@ const Dashboard = () => {
           </span>
           <h1>Welcome back, {adminName}</h1>
           <p>
-            Live overview synced from MongoDB across packages, blogs,
-            categories, team directory, gallery, and enquiries.
+            Live command center synced from MongoDB &amp; Cloudflare R2 across
+            orders, revenue, products, users, enquiries, packages, blogs, and media.
             {lastUpdated && (
               <span className="sxa-db-synced">
                 {" "}
@@ -279,29 +338,35 @@ const Dashboard = () => {
           <button
             type="button"
             className="sxa-db-quick-btn"
-            onClick={() => navigate("/admin/package/add")}
+            onClick={() => navigate("/admin/product/add")}
           >
-            <Plus size={16} /> Add Package
+            <Plus size={16} /> Add Product
           </button>
         </div>
       </header>
 
       {/* QUICK SHORTCUT STRIP */}
       <div className="sxa-db-shortcuts">
+        <button type="button" onClick={() => navigate("/admin/product/add")}>
+          <ShoppingCart size={15} /> Add Product
+        </button>
+        <button type="button" onClick={() => navigate("/admin/orders")}>
+          <ShoppingBag size={15} /> Orders
+        </button>
+        <button type="button" onClick={() => navigate("/admin/users")}>
+          <UserCheck size={15} /> Users
+        </button>
+        <button type="button" onClick={() => navigate("/admin/enquiries")}>
+          <MessageSquare size={15} /> Enquiries
+        </button>
         <button type="button" onClick={() => navigate("/admin/package/add")}>
           <Package size={15} /> New Package
         </button>
         <button type="button" onClick={() => navigate("/admin/blog/add")}>
           <FileText size={15} /> Write Blog
         </button>
-        <button type="button" onClick={() => navigate("/admin/blog/category")}>
-          <Tag size={15} /> Categories
-        </button>
         <button type="button" onClick={() => navigate("/admin/gallery/add")}>
           <Images size={15} /> Upload Gallery
-        </button>
-        <button type="button" onClick={() => navigate("/admin/team/add")}>
-          <Users size={15} /> Add Member
         </button>
       </div>
 
@@ -340,7 +405,7 @@ const Dashboard = () => {
           <div className="sxa-db-card-head">
             <div>
               <h2>
-                <BarChart3 size={18} /> Content & Data Overview
+                <BarChart3 size={18} /> Platform Activity Overview
               </h2>
               <p>Live record counts across every Solarex module</p>
             </div>
@@ -389,7 +454,7 @@ const Dashboard = () => {
                     dataKey="count"
                     radius={[10, 10, 4, 4]}
                     fill="url(#solarexBarGrad)"
-                    barSize={38}
+                    barSize={32}
                   />
                   <defs>
                     <linearGradient
@@ -415,7 +480,7 @@ const Dashboard = () => {
               <h2>
                 <PieChartIcon size={18} /> {pieTitle}
               </h2>
-              <p>Distribution across active records</p>
+              <p>Distribution across active catalogue records</p>
             </div>
           </div>
 
@@ -426,7 +491,7 @@ const Dashboard = () => {
               </div>
             ) : pieData.length === 0 ? (
               <div className="sxa-db-center sxa-db-muted">
-                Add packages or gallery projects to see breakdown.
+                Add products or packages to see breakdown.
               </div>
             ) : (
               <div className="sxa-db-pie-wrap">
@@ -480,6 +545,66 @@ const Dashboard = () => {
 
       {/* RECENT PANELS */}
       <div className="sxa-db-recent-grid">
+        {/* Recent Products */}
+        <div className="sxa-db-card">
+          <div className="sxa-db-card-head">
+            <div>
+              <h2>Recent Products</h2>
+              <p>Latest items stored in Cloudflare R2</p>
+            </div>
+            <button
+              type="button"
+              className="sxa-db-link"
+              onClick={() => navigate("/admin/product/manage")}
+            >
+              View all <ArrowUpRight size={14} />
+            </button>
+          </div>
+
+          {data.products.length === 0 ? (
+            <div className="sxa-db-empty-sm">No products added yet.</div>
+          ) : (
+            <div className="sxa-db-list">
+              {data.products.slice(0, 4).map((prod) => {
+                const cover = Array.isArray(prod.photos) && prod.photos[0];
+                const selling =
+                  Number(prod.finalPrice) > 0
+                    ? Number(prod.finalPrice)
+                    : Math.round(
+                        (Number(prod.price) || 0) -
+                          ((Number(prod.price) || 0) * (Number(prod.discountPercentage) || 0)) / 100
+                      );
+                return (
+                  <div
+                    className="sxa-db-list-row"
+                    key={prod._id}
+                    onClick={() =>
+                      navigate("/admin/product/add", {
+                        state: { editProduct: prod },
+                      })
+                    }
+                  >
+                    <div className="sxa-db-thumb">
+                      {cover ? (
+                        <img src={getImageUrl(cover)} alt={prod.title} />
+                      ) : (
+                        <ShoppingCart size={18} />
+                      )}
+                    </div>
+                    <div className="sxa-db-row-info">
+                      <strong>{prod.title}</strong>
+                      <small>
+                        <Tag size={11} /> {prod.category} • {prod.type}
+                      </small>
+                    </div>
+                    <span className="sxa-db-price">{formatInr(selling)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
         {/* Recent Packages */}
         <div className="sxa-db-card">
           <div className="sxa-db-card-head">
@@ -583,62 +708,6 @@ const Dashboard = () => {
           )}
         </div>
 
-        {/* Recent Team */}
-        <div className="sxa-db-card">
-          <div className="sxa-db-card-head">
-            <div>
-              <h2>Team Directory</h2>
-              <p>Members synced with /our-team</p>
-            </div>
-            <button
-              type="button"
-              className="sxa-db-link"
-              onClick={() => navigate("/admin/team/manage")}
-            >
-              View all <ArrowUpRight size={14} />
-            </button>
-          </div>
-
-          {data.team.length === 0 ? (
-            <div className="sxa-db-empty-sm">No team members yet.</div>
-          ) : (
-            <div className="sxa-db-list">
-              {data.team.slice(0, 4).map((member) => (
-                <div
-                  className="sxa-db-list-row"
-                  key={member._id}
-                  onClick={() =>
-                    navigate("/admin/team/add", {
-                      state: { editItem: member },
-                    })
-                  }
-                >
-                  <div className="sxa-db-thumb is-round">
-                    {member.image ? (
-                      <img src={getImageUrl(member.image)} alt={member.name} />
-                    ) : (
-                      <Users size={16} />
-                    )}
-                  </div>
-                  <div className="sxa-db-row-info">
-                    <strong>{member.name}</strong>
-                    <small>{member.designation}</small>
-                  </div>
-                  <span
-                    className={`sxa-db-pill ${
-                      (member.status || "Published") === "Published"
-                        ? "is-live"
-                        : "is-draft"
-                    }`}
-                  >
-                    <Globe size={10} /> {member.status || "Published"}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
         {/* Recent Gallery */}
         <div className="sxa-db-card">
           <div className="sxa-db-card-head">
@@ -690,6 +759,60 @@ const Dashboard = () => {
         </div>
       </div>
 
+      {/* RECENT PAID ORDERS */}
+      {data.orders.length > 0 && (
+        <div className="sxa-db-card" style={{ marginTop: 18 }}>
+          <div className="sxa-db-card-head">
+            <div>
+              <h2>
+                <ShoppingBag size={18} /> Recent Paid Orders
+              </h2>
+              <p>Orders with verified successful Razorpay payments</p>
+            </div>
+            <button
+              type="button"
+              className="sxa-db-link"
+              onClick={() => navigate("/admin/orders")}
+            >
+              View all <ArrowUpRight size={14} />
+            </button>
+          </div>
+
+          <div className="sxa-db-table-wrap">
+            <table className="sxa-db-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.orders.slice(0, 5).map((order) => (
+                  <tr key={order._id}>
+                    <td>
+                      <strong>{order.orderNumber}</strong>
+                    </td>
+                    <td>{order.user?.name || order.shippingAddress?.fullName || "—"}</td>
+                    <td>{order.items?.length || 0} item(s)</td>
+                    <td>
+                      <strong>{formatInr(order.totalAmount)}</strong>
+                    </td>
+                    <td>
+                      <span className="sxa-db-pill is-live">
+                        {order.orderStatus || "Confirmed"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
       {/* RECENT ENQUIRIES */}
       {data.contacts.length > 0 && (
         <div className="sxa-db-card" style={{ marginTop: 18 }}>
@@ -698,8 +821,15 @@ const Dashboard = () => {
               <h2>
                 <MessageSquare size={18} /> Recent Website Enquiries
               </h2>
-              <p>Latest submissions from the Frontend Contact page</p>
+              <p>Latest submissions from the Contact page &amp; popup</p>
             </div>
+            <button
+              type="button"
+              className="sxa-db-link"
+              onClick={() => navigate("/admin/enquiries")}
+            >
+              View all <ArrowUpRight size={14} />
+            </button>
           </div>
 
           <div className="sxa-db-table-wrap">

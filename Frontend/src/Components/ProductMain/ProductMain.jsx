@@ -1,84 +1,71 @@
-
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useShop } from "../../context/ShopContext";
-import {
-  CATEGORIES,
-  DUMMY_PRODUCTS,
-  slugifyProduct,
-} from "../../data/productsData";
+import { slugifyProduct } from "../../data/productsData";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import "./ProductMain.css";
 
-export { DUMMY_PRODUCTS };
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const PRODUCTS_API = `${API_BASE}/api/products?active=true`;
 
-const rupee = (n) => "₹" + Number(n).toLocaleString("en-IN");
+const rupee = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+const stripHtml = (html = "") =>
+  String(html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+const toNum = (v) => Number(String(v ?? "").replace(/[^\d.]/g, "")) || 0;
+const same = (a, b) =>
+  String(a ?? "").trim().toLowerCase() === String(b ?? "").trim().toLowerCase();
 
-const SLIDERS = [
-  {
-    key: "price",
-    label: "Price Range",
-    min: 5000,
-    max: 700000,
-    step: 500,
-    show: rupee,
-  },
-  {
-    key: "power",
-    label: "Power / Capacity",
-    min: 0.5,
-    max: 10,
-    step: 0.1,
-    show: (v) => `${v} kW`,
-  },
-  {
-    key: "area",
-    label: "Area Required",
-    min: 5,
-    max: 1000,
-    step: 1,
-    show: (v) => `${v} sqft`,
-  },
-  {
-    key: "backup",
-    label: "Battery Backup",
-    min: 0,
-    max: 24,
-    step: 1,
-    show: (v) => `${v} Hr`,
-  },
-];
+const normalizeProduct = (p, i) => {
+  const mrp = toNum(p.price);
+  const discount = Math.min(100, Math.max(0, toNum(p.discountPercentage)));
+  const finalPrice =
+    toNum(p.finalPrice) > 0
+      ? toNum(p.finalPrice)
+      : Math.round(mrp - (mrp * discount) / 100);
+  const photos = Array.isArray(p.photos)
+    ? p.photos.map(resolveMediaUrl).filter(Boolean)
+    : Array.isArray(p.images)
+      ? p.images.map(resolveMediaUrl).filter(Boolean)
+      : [];
 
-const MAX = Object.fromEntries(
-  SLIDERS.map((s) => [s.key, s.max])
-);
+  return {
+    raw: p,
+    id: p._id ?? p.id ?? `row-${i}`,
+    slug: p.slug || slugifyProduct(p.title ?? p.name),
+    name: String(p.title ?? p.name ?? "Unnamed product"),
+    category: p.category || "Solar",
+    subCategory: p.type || p.subCategory || "",
+    description: stripHtml(p.description ?? ""),
+    image: photos[0] || resolveMediaUrl(p.image) || "",
+    photos,
+    mrp,
+    discount,
+    price: finalPrice || mrp,
+    power: toNum(p.powerCapacity ?? p.power),
+    powerLabel: String(p.powerCapacity ?? (p.power ? `${p.power} kW` : "")),
+    area: toNum(p.areaRequired ?? p.area),
+    backup: toNum(p.backup),
+  };
+};
 
+// Scroll reveal helper
 function Reveal({ children, delay = 0 }) {
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
-
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) {
-      setSeen(true);
-      return;
-    }
-
+    if (!("IntersectionObserver" in window)) return setSeen(true);
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
+      ([e]) => {
+        if (e.isIntersecting) {
           setSeen(true);
           io.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
-
-    if (ref.current) {
-      io.observe(ref.current);
-    }
-
+    if (ref.current) io.observe(ref.current);
     return () => io.disconnect();
   }, []);
-
   return (
     <div
       ref={ref}
@@ -90,37 +77,8 @@ function Reveal({ children, delay = 0 }) {
   );
 }
 
-const toNum = (v) =>
-  Number(String(v ?? "").replace(/[^\d.]/g, "")) || 0;
-
-const same = (a, b) =>
-  String(a ?? "").trim().toLowerCase() ===
-  String(b ?? "").trim().toLowerCase();
-
-const clean = (p, i) => ({
-  raw: p,
-  id: String(p.id ?? p._id ?? `row-${i}`),
-  name: String(p.name ?? "Unnamed product"),
-  category: p.category ?? "",
-  subCategory: p.subCategory ?? "",
-  description: p.description ?? "",
-  image: p.images?.[0] ?? p.image ?? "",
-  images:
-    Array.isArray(p.images) && p.images.length
-      ? p.images
-      : [p.image].filter(Boolean),
-  price: toNum(p.price),
-  power: toNum(p.power),
-  area: toNum(p.area),
-  backup: toNum(p.backup),
-});
-
-const wait = (ms) =>
-  new Promise((resolve) => setTimeout(resolve, ms));
-
 function Photo({ src, alt }) {
   const [failed, setFailed] = useState(false);
-
   return (
     <div className="pm-photo">
       {failed || !src ? (
@@ -130,6 +88,7 @@ function Photo({ src, alt }) {
           src={src}
           alt={alt}
           loading="lazy"
+          style={{ objectFit: "contain", padding: "6px", background: "#fff8ef" }}
           onError={() => setFailed(true)}
         />
       )}
@@ -137,16 +96,8 @@ function Photo({ src, alt }) {
   );
 }
 
-export default function ProductMain(props) {
+export default function ProductMain({ onAddToCart, onBuyNow }) {
   const navigate = useNavigate();
-
-  const {
-    loading = false,
-    error = null,
-    onAddToCart,
-    onBuyNow,
-  } = props;
-
   const {
     getItemQty,
     isWishlisted,
@@ -157,167 +108,143 @@ export default function ProductMain(props) {
     showToast,
   } = useShop();
 
-  // Product data
-  const source =
-    "products" in props
-      ? props.products
-      : DUMMY_PRODUCTS;
+  const [rawProducts, setRawProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const products = (Array.isArray(source) ? source : [])
-    .filter(Boolean)
-    .map(clean);
-
-  // Categories
-  const categories = props.categories?.length
-    ? props.categories
-    : CATEGORIES;
-
-  // States
   const [open, setOpen] = useState({});
   const [cat, setCat] = useState("");
   const [sub, setSub] = useState("");
-  const [range, setRange] = useState(MAX);
   const [more, setMore] = useState(false);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("");
+  const [maxPrice, setMaxPrice] = useState(1000000);
+  const [priceCap, setPriceCap] = useState(1000000);
   const [buyStatus, setBuyStatus] = useState({});
-
   const locks = useRef(new Set());
+  const top = useRef(null);
 
-  // Category selection
-  const choose = (category, subCategory = "") => {
-    setCat(category);
-    setSub(subCategory);
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        setError("");
+        const res = await fetch(PRODUCTS_API);
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.message || "Failed to load products.");
+        const data = Array.isArray(result.data) ? result.data : [];
+        setRawProducts(data);
 
-    setOpen((current) => ({
-      ...current,
-      [category]: true,
+        const prices = data.map((p) => {
+          const mrp = toNum(p.price);
+          const d = Math.min(100, Math.max(0, toNum(p.discountPercentage)));
+          return toNum(p.finalPrice) > 0 ? toNum(p.finalPrice) : Math.round(mrp - (mrp * d) / 100);
+        });
+        const highest = prices.length ? Math.max(...prices, 10000) : 1000000;
+        const rounded = Math.ceil(highest / 1000) * 1000;
+        setMaxPrice(rounded);
+        setPriceCap(rounded);
+      } catch (err) {
+        setError(err.message || "Could not load products.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchProducts();
+  }, []);
+
+  const products = useMemo(
+    () => rawProducts.filter(Boolean).map(normalizeProduct),
+    [rawProducts]
+  );
+
+  // Build dynamic category tree from database products
+  const categories = useMemo(() => {
+    const map = new Map();
+    products.forEach((p) => {
+      if (!p.category) return;
+      if (!map.has(p.category)) map.set(p.category, new Set());
+      if (p.subCategory) map.get(p.category).add(p.subCategory);
+    });
+    return Array.from(map.entries()).map(([name, subsSet]) => ({
+      name,
+      subs: Array.from(subsSet),
     }));
+  }, [products]);
+
+  const choose = (c, s = "") => {
+    setCat(c);
+    setSub(s);
+    setOpen((o) => ({ ...o, [c]: true }));
   };
 
-  // Reset filters
   const reset = () => {
     setCat("");
     setSub("");
-    setRange(MAX);
+    setPriceCap(maxPrice);
     setQuery("");
     setSort("");
     setOpen({});
   };
 
-  // Navigate to separate product detail page
-  const view = (product) => {
-    const slug =
-      product.raw?.slug ||
-      slugifyProduct(product.name);
-
-    navigate(`/product/${slug}`);
+  const view = (p) => {
+    navigate(`/product/${p.slug || slugifyProduct(p.name)}`);
   };
 
-  // Add to cart
-  const handleAdd = (product) => {
-    addToCart(product, 1);
-    onAddToCart?.(product.raw);
+  const handleAdd = (p) => {
+    addToCart(p, 1);
+    onAddToCart?.(p.raw);
   };
 
-  // Buy now
-  const handleBuy = async (product) => {
-    const key = product.id;
-
+  const handleBuy = async (p) => {
+    const key = p.id;
     if (locks.current.has(key)) return;
-
     locks.current.add(key);
-
-    setBuyStatus((current) => ({
-      ...current,
-      [key]: "busy",
-    }));
-
+    setBuyStatus((st) => ({ ...st, [key]: "busy" }));
     try {
-      if (getItemQty(product.id) === 0) {
-        addToCart(product, 1);
+      if (getItemQty(p.id) === 0) {
+        addToCart(p, 1);
       }
-
       if (onBuyNow) {
-        await Promise.all([
-          onBuyNow(product.raw),
-          wait(350),
-        ]);
-
-        setBuyStatus((current) => ({
-          ...current,
-          [key]: "done",
-        }));
-
-        await wait(600);
+        await onBuyNow(p.raw);
+        setBuyStatus((st) => ({ ...st, [key]: "done" }));
       } else {
         navigate("/cart");
+        setBuyStatus((st) => ({ ...st, [key]: "idle" }));
       }
-    } catch (err) {
-      console.error("Buy Now Error:", err);
-
-      showToast(
-        "Could not start checkout. Please try again.",
-        "info"
-      );
-    } finally {
-      setBuyStatus((current) => ({
-        ...current,
-        [key]: "idle",
-      }));
-
-      locks.current.delete(key);
+    } catch {
+      showToast("Could not start checkout. Please try again.", "info");
     }
+    setBuyStatus((st) => ({ ...st, [key]: "idle" }));
+    locks.current.delete(key);
   };
 
-  // Product filtering
-  const list = products.filter((product) => {
-    const categoryMatch =
-      !cat || same(product.category, cat);
-
-    const subCategoryMatch =
-      !sub || same(product.subCategory, sub);
-
-    const sliderMatch = SLIDERS.every(
-      ({ key }) =>
-        range[key] >= MAX[key] ||
-        product[key] <= range[key]
+  const list = useMemo(() => {
+    const filtered = products.filter(
+      (p) =>
+        (!cat || same(p.category, cat)) &&
+        (!sub || same(p.subCategory, sub)) &&
+        p.price <= priceCap &&
+        `${p.name} ${p.category} ${p.subCategory} ${p.powerLabel}`
+          .toLowerCase()
+          .includes(query.trim().toLowerCase())
     );
+    if (sort === "low") filtered.sort((a, b) => a.price - b.price);
+    if (sort === "high") filtered.sort((a, b) => b.price - a.price);
+    return filtered;
+  }, [products, cat, sub, priceCap, query, sort]);
 
-    const searchMatch = product.name
-      .toLowerCase()
-      .includes(query.trim().toLowerCase());
-
-    return (
-      categoryMatch &&
-      subCategoryMatch &&
-      sliderMatch &&
-      searchMatch
-    );
-  });
-
-  // Sorting
-  if (sort === "low") {
-    list.sort((a, b) => a.price - b.price);
-  } else if (sort === "high") {
-    list.sort((a, b) => b.price - a.price);
-  }
-
-  // Wishlist
-  const heart = (product) => {
-    const liked = isWishlisted(product.id);
-
+  const heart = (p) => {
+    const liked = isWishlisted(p.id);
     return (
       <button
         type="button"
         className={`pm-heart${liked ? " is-liked" : ""}`}
         aria-pressed={liked}
-        aria-label={
-          `${liked ? "Remove from wishlist" : "Add to wishlist"} ${product.name}`
-        }
-        onClick={(event) => {
-          event.stopPropagation();
-          toggleWishlist(product);
+        aria-label={`${liked ? "Remove from wishlist" : "Add to wishlist"} ${p.name}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleWishlist(p);
         }}
       >
         {liked ? "♥" : "♡"}
@@ -325,49 +252,28 @@ export default function ProductMain(props) {
     );
   };
 
-  // Cart and purchase actions
-  const actions = (product) => {
-    const qty = getItemQty(product.id);
-
-    const bState =
-      buyStatus[product.id] ?? "idle";
-
+  const actions = (p) => {
+    const qty = getItemQty(p.id);
     return (
-      <div
-        className="pm-actions"
-        onClick={(event) => event.stopPropagation()}
-      >
+      <div className="pm-actions" onClick={(e) => e.stopPropagation()}>
         {qty > 0 ? (
-          <div
-            className="pm-counter"
-            role="group"
-            aria-label={`Quantity for ${product.name}`}
-          >
+          <div className="pm-counter" role="group" aria-label={`Quantity for ${p.name}`}>
             <button
               type="button"
               className="pm-counter-btn"
-              onClick={() =>
-                decrementQty(product.id)
-              }
-              aria-label={`Decrease quantity of ${product.name}`}
+              onClick={() => decrementQty(p.id)}
+              aria-label={`Decrease quantity of ${p.name}`}
             >
               −
             </button>
-
-            <span
-              className="pm-counter-val"
-              aria-live="polite"
-            >
+            <span className="pm-counter-val" aria-live="polite">
               {qty}
             </span>
-
             <button
               type="button"
               className="pm-counter-btn"
-              onClick={() =>
-                incrementQty(product.id)
-              }
-              aria-label={`Increase quantity of ${product.name}`}
+              onClick={() => incrementQty(p.id)}
+              aria-label={`Increase quantity of ${p.name}`}
             >
               +
             </button>
@@ -375,336 +281,196 @@ export default function ProductMain(props) {
         ) : (
           <button
             type="button"
-            className="pm-btn"
-            onClick={() => handleAdd(product)}
+            className="pm-btn pm-btn-solid"
+            onClick={() => handleAdd(p)}
           >
             Add to Cart
           </button>
         )}
-
-        <button
-          type="button"
-          disabled={bState !== "idle"}
-          aria-live="polite"
-          className={`pm-btn pm-btn-solid is-${bState}`}
-          onClick={() => handleBuy(product)}
-        >
-          {bState === "busy" && (
-            <span className="pm-spin" />
-          )}
-
-          {bState === "busy"
-            ? "Please wait…"
-            : bState === "done"
-              ? "✓ Done"
-              : "Buy Now"}
-        </button>
       </div>
     );
   };
 
-  // Main product listing
   return (
-    <section className="pm">
-
-      {/* CATEGORY PANEL */}
-      <div className="pm-panel">
-
-        <p className="pm-eyebrow">
-          Browse Collection
-        </p>
-
-        <h2>All Categories</h2>
-
-        <div className="pm-cats">
-          {categories.map(({ name, subs = [] }) => (
-            <div key={name}>
-
-              <div className="pm-cat">
-
-                <button
-                  type="button"
-                  className={`pm-cat-name${
-                    cat === name ? " is-active" : ""
-                  }`}
-                  onClick={() => choose(name)}
-                >
-                  {name}
-                </button>
-
-                <button
-                  type="button"
-                  className="pm-toggle"
-                  aria-label={`Toggle ${name}`}
-                  aria-expanded={!!open[name]}
-                  onClick={() =>
-                    setOpen((current) => ({
-                      ...current,
-                      [name]: !current[name],
-                    }))
-                  }
-                >
-                  <i />
-                </button>
-
+    <section className="pm" ref={top}>
+      {categories.length > 0 && (
+        <div className="pm-panel">
+          <p className="pm-eyebrow">Browse Collection</p>
+          <h2>All Categories</h2>
+          <div className="pm-cats">
+            {categories.map(({ name, subs = [] }) => (
+              <div key={name}>
+                <div className="pm-cat">
+                  <button
+                    type="button"
+                    className={`pm-cat-name${cat === name ? " is-active" : ""}`}
+                    onClick={() => choose(name)}
+                  >
+                    {name}
+                  </button>
+                  {subs.length > 0 && (
+                    <button
+                      type="button"
+                      className="pm-toggle"
+                      aria-label={`Toggle ${name}`}
+                      aria-expanded={!!open[name]}
+                      onClick={() => setOpen((o) => ({ ...o, [name]: !o[name] }))}
+                    >
+                      <i />
+                    </button>
+                  )}
+                </div>
+                {open[name] && subs.length > 0 && (
+                  <ul>
+                    {subs.map((s) => (
+                      <li key={s}>
+                        <button
+                          type="button"
+                          className={sub === s ? "is-active" : ""}
+                          onClick={() => choose(name, s)}
+                        >
+                          {s}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
+            ))}
+          </div>
 
-              {open[name] && (
-                <ul>
-                  {subs.map((subName) => (
-                    <li key={subName}>
-                      <button
-                        type="button"
-                        className={
-                          sub === subName
-                            ? "is-active"
-                            : ""
-                        }
-                        onClick={() =>
-                          choose(name, subName)
-                        }
-                      >
-                        {subName}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
+          <div className="pm-refine">
+            <div>
+              <p className="pm-eyebrow">Customize Results</p>
+              <h2>Refine Your Search</h2>
             </div>
-          ))}
-        </div>
-
-        {/* FILTER HEADER */}
-        <div className="pm-refine">
-
-          <div>
-            <p className="pm-eyebrow">
-              Customize Results
-            </p>
-
-            <h2>Refine Your Search</h2>
+            <button type="button" className="pm-btn" onClick={reset}>
+              ↺ Reset
+            </button>
+          </div>
+          <div className="pm-sliders" style={{ gridTemplateColumns: "1fr" }}>
+            <label>
+              <span className="pm-row">
+                <span>Max Price</span>
+                <b>{rupee(priceCap)}</b>
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={maxPrice}
+                step={500}
+                value={priceCap}
+                style={{ "--fill": `${maxPrice ? (priceCap / maxPrice) * 100 : 100}%` }}
+                onChange={(e) => setPriceCap(Number(e.target.value))}
+              />
+              <span className="pm-row">
+                <span>₹0</span>
+                <span>{rupee(maxPrice)}</span>
+              </span>
+            </label>
           </div>
 
           <button
             type="button"
-            className="pm-btn"
-            onClick={reset}
+            className="pm-more"
+            aria-expanded={more}
+            onClick={() => setMore(!more)}
           >
-            ↺ Reset
+            <span>More filters</span>
+            <span>{more ? "−" : "+"}</span>
           </button>
-
-        </div>
-
-        {/* FILTER SLIDERS */}
-        <div className="pm-sliders">
-
-          {SLIDERS.map((slider) => (
-            <label key={slider.key}>
-
-              <span className="pm-row">
-                <span>{slider.label}</span>
-
-                <b>
-                  {slider.show(range[slider.key])}
-                </b>
-              </span>
-
+          {more && (
+            <div className="pm-extra">
               <input
-                type="range"
-                min={slider.min}
-                max={slider.max}
-                step={slider.step}
-                value={range[slider.key]}
-                style={{
-                  "--fill": `${
-                    ((range[slider.key] - slider.min) /
-                      (slider.max - slider.min)) *
-                    100
-                  }%`,
-                }}
-                onChange={(event) =>
-                  setRange((current) => ({
-                    ...current,
-                    [slider.key]: Number(
-                      event.target.value
-                    ),
-                  }))
-                }
+                type="search"
+                placeholder="Search products"
+                aria-label="Search products"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
               />
-
-              <span className="pm-row">
-                <span>
-                  {slider.show(slider.min)}
-                </span>
-
-                <span>
-                  {slider.show(slider.max)}
-                </span>
-              </span>
-
-            </label>
-          ))}
-
+              <select
+                aria-label="Sort by price"
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+              >
+                <option value="">Default order</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+              </select>
+            </div>
+          )}
         </div>
+      )}
 
-        {/* MORE FILTERS */}
-        <button
-          type="button"
-          className="pm-more"
-          aria-expanded={more}
-          onClick={() =>
-            setMore((current) => !current)
-          }
-        >
-          <span>More filters</span>
-
-          <span>{more ? "−" : "+"}</span>
-        </button>
-
-        {more && (
-          <div className="pm-extra">
-
-            <input
-              type="search"
-              placeholder="Search products"
-              aria-label="Search products"
-              value={query}
-              onChange={(event) =>
-                setQuery(event.target.value)
-              }
-            />
-
-            <select
-              aria-label="Sort by price"
-              value={sort}
-              onChange={(event) =>
-                setSort(event.target.value)
-              }
-            >
-              <option value="">
-                Default order
-              </option>
-
-              <option value="low">
-                Price: low to high
-              </option>
-
-              <option value="high">
-                Price: high to low
-              </option>
-            </select>
-
-          </div>
-        )}
-
-      </div>
-
-      {/* PRODUCT RESULT HEADER */}
       <div className="pm-row pm-result">
         <h3>
           {sub || cat || "All Products"} ({list.length})
         </h3>
       </div>
 
-      {/* LOADING */}
       {loading ? (
-        <p className="pm-empty">
-          Loading products…
-        </p>
-
+        <p className="pm-empty">Loading products…</p>
       ) : error ? (
-
-        /* ERROR */
-        <p className="pm-empty">
-          Could not load products. Please refresh.
-        </p>
-
+        <p className="pm-empty">Could not load products: {error}</p>
       ) : list.length === 0 ? (
-
-        /* EMPTY PRODUCTS */
         <div className="pm-empty">
-
           <p>
-            No products match these filters.
+            {products.length === 0
+              ? "No products available yet. Add products from the Admin Panel."
+              : "No products match these filters."}
           </p>
-
-          <button
-            type="button"
-            className="pm-btn"
-            onClick={reset}
-          >
-            Reset filters
-          </button>
-
+          {products.length > 0 && (
+            <button type="button" className="pm-btn" onClick={reset}>
+              Reset filters
+            </button>
+          )}
         </div>
-
       ) : (
-
-        /* PRODUCT GRID */
         <div className="pm-grid">
-
-          {list.map((product, index) => (
-            <Reveal
-              key={product.id}
-              delay={(index % 4) * 70}
-            >
-
+          {list.map((p, i) => (
+            <Reveal key={p.id} delay={(i % 4) * 60}>
               <article
                 className="pm-card"
-                role="button"
-                tabIndex={0}
-                aria-label={`View ${product.name} details`}
-                onClick={() => view(product)}
-                onKeyDown={(event) => {
-                  if (
-                    event.key === "Enter" ||
-                    event.key === " "
-                  ) {
-                    event.preventDefault();
-                    view(product);
+                onClick={() => view(p)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    view(p);
                   }
                 }}
+                tabIndex={0}
               >
-
-                {/* WISHLIST */}
-                {heart(product)}
-
-                {/* PRODUCT IMAGE AND NAME */}
+                {heart(p)}
                 <div className="pm-open">
-
-                  <Photo
-                    src={product.image}
-                    alt={product.name}
-                  />
-
-                  <strong>
-                    {product.name}
-                  </strong>
-
+                  <Photo src={p.image} alt={p.name} />
+                  <strong>{p.name}</strong>
                 </div>
-
-                {/* DESCRIPTION */}
                 <p>
-                  {product.description}
+                  {p.description
+                    ? p.description.length > 90
+                      ? `${p.description.slice(0, 90)}…`
+                      : p.description
+                    : [p.category, p.subCategory, p.powerLabel].filter(Boolean).join(" • ")}
                 </p>
-
-                {/* PRICE */}
-                <p className="pm-price">
-                  {rupee(product.price)}
-                </p>
-
-                {/* CART AND BUY BUTTONS */}
-                {actions(product)}
-
+                <div className="pm-price" style={{ display: "flex", alignItems: "baseline", gap: "8px", flexWrap: "wrap" }}>
+                  <span>{rupee(p.price)}</span>
+                  {p.discount > 0 && (
+                    <>
+                      <small style={{ fontSize: "0.82rem", color: "#8c6d60", textDecoration: "line-through", fontWeight: 500 }}>
+                        {rupee(p.mrp)}
+                      </small>
+                      <small style={{ fontSize: "0.72rem", color: "#18794e", fontWeight: 800, background: "#eaf7ef", padding: "2px 6px", borderRadius: "999px" }}>
+                        {p.discount}% OFF
+                      </small>
+                    </>
+                  )}
+                </div>
+                {actions(p)}
               </article>
-
             </Reveal>
           ))}
-
         </div>
       )}
-
     </section>
   );
 }

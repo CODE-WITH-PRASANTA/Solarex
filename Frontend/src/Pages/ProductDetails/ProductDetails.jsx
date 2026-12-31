@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import {
   FaArrowLeft,
@@ -9,32 +9,53 @@ import {
   FaPlus,
   FaBolt,
   FaRulerCombined,
-  FaBatteryFull,
   FaShieldAlt,
-  FaTools,
-  FaCheckCircle,
-  FaPhoneAlt,
   FaSolarPanel,
-  FaSun,
   FaArrowRight,
 } from "react-icons/fa";
-import { DUMMY_PRODUCTS, findProductBySlug, slugifyProduct } from "../../data/productsData";
+import { slugifyProduct } from "../../data/productsData";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 import { useShop } from "../../context/ShopContext";
 import "./ProductDetails.css";
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 const formatINR = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+const toNum = (v) => Number(String(v ?? "").replace(/[^\d.]/g, "")) || 0;
+const stripHtml = (html = "") =>
+  String(html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
-const TRUST_BADGES = [
-  { icon: <FaShieldAlt />, title: "MNRE Approved", sub: "Govt. subsidy eligible" },
-  { icon: <FaCheckCircle />, title: "25-Yr Warranty", sub: "Performance assured" },
-  { icon: <FaTools />, title: "Free Site Survey", sub: "Expert engineering" },
-  { icon: <FaSun />, title: "Net Metering", sub: "End-to-end support" },
-];
+const normalize = (p) => {
+  const mrp = toNum(p.price);
+  const discount = Math.min(100, Math.max(0, toNum(p.discountPercentage)));
+  const finalPrice =
+    toNum(p.finalPrice) > 0
+      ? toNum(p.finalPrice)
+      : Math.round(mrp - (mrp * discount) / 100);
+  const photos = Array.isArray(p.photos)
+    ? p.photos.map(resolveMediaUrl).filter(Boolean)
+    : [];
+
+  return {
+    ...p,
+    id: p._id || p.id,
+    slug: p.slug || slugifyProduct(p.title || p.name),
+    name: p.title || p.name || "Solar Product",
+    mrp,
+    discount,
+    price: finalPrice || mrp,
+    photos,
+    image: photos[0] || "",
+  };
+};
 
 export default function ProductDetails() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState("specs");
+  const [product, setProduct] = useState(null);
+  const [allProducts, setAllProducts] = useState([]);
+  const [activePhoto, setActivePhoto] = useState("");
+  const [loading, setLoading] = useState(true);
 
   const {
     getItemQty,
@@ -45,19 +66,64 @@ export default function ProductDetails() {
     toggleWishlist,
   } = useShop();
 
-  const product = useMemo(() => findProductBySlug(slug, DUMMY_PRODUCTS), [slug]);
+  useEffect(() => {
+    const load = async () => {
+      try {
+        setLoading(true);
+        const [detailRes, listRes] = await Promise.all([
+          fetch(`${API_BASE}/api/products/${encodeURIComponent(slug || "")}`),
+          fetch(`${API_BASE}/api/products?active=true`),
+        ]);
+
+        if (detailRes.ok) {
+          const detailJson = await detailRes.json();
+          if (detailJson.data) {
+            const norm = normalize(detailJson.data);
+            setProduct(norm);
+            setActivePhoto(norm.photos[0] || "");
+          } else {
+            setProduct(null);
+          }
+        } else {
+          setProduct(null);
+        }
+
+        if (listRes.ok) {
+          const listJson = await listRes.json();
+          setAllProducts(
+            Array.isArray(listJson.data) ? listJson.data.map(normalize) : []
+          );
+        }
+      } catch {
+        setProduct(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
+  }, [slug]);
 
   const related = useMemo(() => {
     if (!product) return [];
-    const sameCat = DUMMY_PRODUCTS.filter(
+    const sameCat = allProducts.filter(
       (p) => p.category === product.category && p.id !== product.id
     );
     if (sameCat.length >= 4) return sameCat.slice(0, 4);
-    const others = DUMMY_PRODUCTS.filter(
+    const others = allProducts.filter(
       (p) => p.category !== product.category && p.id !== product.id
     );
     return [...sameCat, ...others].slice(0, 4);
-  }, [product]);
+  }, [product, allProducts]);
+
+  if (loading) {
+    return (
+      <section className="pd-page">
+        <div className="pd-notfound">
+          <p>Loading product details…</p>
+        </div>
+      </section>
+    );
+  }
 
   if (!product) {
     return (
@@ -67,7 +133,7 @@ export default function ProductDetails() {
             <FaSolarPanel />
           </div>
           <h1>Product Not Found</h1>
-          <p>We couldn't find the solar product you're looking for.</p>
+          <p>We couldn&apos;t find the solar product you&apos;re looking for.</p>
           <Link to="/product" className="pd-btn-primary">
             <FaArrowLeft /> Back to Products
           </Link>
@@ -76,39 +142,42 @@ export default function ProductDetails() {
     );
   }
 
-  const image = product.images?.[0] || product.image || "";
+  const image = activePhoto || product.image || "";
   const qty = getItemQty(product.id);
   const liked = isWishlisted(product.id);
-  const estEmi = Math.round(product.price / 36);
+  const estEmi = toNum(product.emiPerMonth) || Math.round(product.price / 36);
+  const subsidy = toNum(product.subsidyAmount);
 
   const handleBuyNow = () => {
     if (qty === 0) {
-      addToCart({ ...product, image }, 1);
+      addToCart({ ...product, image: product.image }, 1);
     }
     navigate("/cart");
   };
 
   const specs = [
     { label: "Category", value: product.category },
-    { label: "Type / Sub-category", value: product.subCategory },
-    product.power ? { label: "Power / Capacity", value: `${product.power} kW` } : null,
-    product.area ? { label: "Area Required", value: `${product.area} sq.ft` } : null,
-    product.backup ? { label: "Battery Backup", value: `${product.backup} Hours` } : null,
-    { label: "Warranty", value: "Up to 25 Years Performance" },
-    { label: "Installation Support", value: "PAN-Odisha Certified Team" },
-    { label: "Net Metering Ready", value: "Yes (Discom Support Included)" },
+    product.type ? { label: "System Type", value: product.type } : null,
+    product.powerCapacity ? { label: "Power / Capacity", value: product.powerCapacity } : null,
+    product.areaRequired ? { label: "Area Required", value: `${product.areaRequired} sq.ft` } : null,
+    product.warranty ? { label: "Warranty", value: product.warranty } : null,
+    product.installationSupport
+      ? { label: "Installation Support", value: product.installationSupport }
+      : null,
+    product.netMeteringReady
+      ? { label: "Net Metering Ready", value: product.netMeteringReady }
+      : null,
+    subsidy > 0 ? { label: "Subsidy Amount", value: formatINR(subsidy) } : null,
   ].filter(Boolean);
 
   return (
     <section className="pd-page">
-      {/* Top Breadcrumb Bar */}
+      {/* Top Breadcrumb Bar (matches URL: /product/:slug) */}
       <div className="pd-breadcrumb-wrap">
         <nav className="pd-breadcrumb" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
           <span>/</span>
-          <Link to="/product">Products</Link>
-          <span>/</span>
-          <span>{product.category}</span>
+          <Link to="/product">Product</Link>
           <span>/</span>
           <strong>{product.name}</strong>
         </nav>
@@ -124,14 +193,14 @@ export default function ProductDetails() {
 
       {/* Main Split Hero */}
       <div className="pd-hero">
-        {/* Left: Product Visual */}
+        {/* Left: Product Gallery */}
         <div className="pd-media-col">
           <div className="pd-image-card">
-            <span className="pd-category-pill">{product.subCategory || product.category}</span>
+            <span className="pd-category-pill">{product.type || product.category}</span>
             <button
               type="button"
               className={`pd-media-heart ${liked ? "is-liked" : ""}`}
-              onClick={() => toggleWishlist({ ...product, image })}
+              onClick={() => toggleWishlist({ ...product, image: product.image })}
               aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
               aria-pressed={liked}
             >
@@ -145,73 +214,123 @@ export default function ProductDetails() {
                 <FaSolarPanel className="pd-image-fallback" />
               )}
             </div>
-          </div>
 
-          <div className="pd-trust-grid">
-            {TRUST_BADGES.map((b) => (
-              <div className="pd-trust-item" key={b.title}>
-                <div className="pd-trust-icon">{b.icon}</div>
-                <div>
-                  <strong>{b.title}</strong>
-                  <span>{b.sub}</span>
-                </div>
+            {product.photos.length > 1 && (
+              <div
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  marginTop: "12px",
+                  overflowX: "auto",
+                  paddingBottom: "4px",
+                }}
+              >
+                {product.photos.map((url, idx) => (
+                  <button
+                    key={url}
+                    type="button"
+                    onClick={() => setActivePhoto(url)}
+                    style={{
+                      width: "68px",
+                      height: "60px",
+                      flexShrink: 0,
+                      borderRadius: "10px",
+                      overflow: "hidden",
+                      border:
+                        url === image ? "2px solid #B34F05" : "1px solid #F0DFC9",
+                      background: "#fff",
+                      padding: "2px",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <img
+                      src={url}
+                      alt={`${product.name} ${idx + 1}`}
+                      style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                    />
+                  </button>
+                ))}
               </div>
-            ))}
+            )}
           </div>
         </div>
 
         {/* Right: Product Info & Actions */}
         <div className="pd-info-col">
           <p className="pd-eyebrow">
-            {product.category} {product.subCategory ? `• ${product.subCategory}` : ""}
+            {product.category} {product.type ? `• ${product.type}` : ""}
           </p>
           <h1 className="pd-title">{product.name}</h1>
 
           <div className="pd-price-box">
-            <div className="pd-price-main">{formatINR(product.price)}</div>
+            <div style={{ display: "flex", alignItems: "baseline", gap: "12px", flexWrap: "wrap" }}>
+              <div className="pd-price-main">{formatINR(product.price)}</div>
+              {product.discount > 0 && (
+                <>
+                  <span style={{ fontSize: "17px", color: "#8C6D60", textDecoration: "line-through" }}>
+                    {formatINR(product.mrp)}
+                  </span>
+                  <span
+                    style={{
+                      padding: "3px 10px",
+                      borderRadius: "999px",
+                      background: "#EAF7EF",
+                      border: "1px solid #B6E0C5",
+                      color: "#18794E",
+                      fontSize: "12.5px",
+                      fontWeight: 800,
+                    }}
+                  >
+                    {product.discount}% OFF
+                  </span>
+                </>
+              )}
+            </div>
             <div className="pd-price-meta">
               <span className="pd-emi-pill">EMI from {formatINR(estEmi)}/mo*</span>
-              <span className="pd-tax-note">Subsidy applicable for residential orders</span>
+              {subsidy > 0 && (
+                <span className="pd-emi-pill">Subsidy {formatINR(subsidy)}</span>
+              )}
             </div>
           </div>
 
-          <p className="pd-desc">
-            {product.description} Engineered for high Indian ambient temperatures with
-            reliable efficiency, durable build quality, and dedicated Solarex after-sales support.
-          </p>
+          {product.description ? (
+            <div
+              className="pd-desc"
+              dangerouslySetInnerHTML={{ __html: product.description }}
+            />
+          ) : null}
 
-          {/* Key Metric Pills */}
           <div className="pd-metrics">
-            {product.power > 0 && (
+            {product.powerCapacity && (
               <div className="pd-metric">
                 <FaBolt className="pd-metric-icon" />
                 <div>
                   <span>Capacity</span>
-                  <strong>{product.power} kW</strong>
+                  <strong>{product.powerCapacity}</strong>
                 </div>
               </div>
             )}
-            {product.area > 0 && (
+            {product.areaRequired && (
               <div className="pd-metric">
                 <FaRulerCombined className="pd-metric-icon" />
                 <div>
                   <span>Space Needed</span>
-                  <strong>{product.area} sq.ft</strong>
+                  <strong>{product.areaRequired} sq.ft</strong>
                 </div>
               </div>
             )}
-            {product.backup > 0 && (
+            {product.warranty && (
               <div className="pd-metric">
-                <FaBatteryFull className="pd-metric-icon" />
+                <FaShieldAlt className="pd-metric-icon" />
                 <div>
-                  <span>Backup</span>
-                  <strong>{product.backup} Hr</strong>
+                  <span>Warranty</span>
+                  <strong>{product.warranty}</strong>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Primary Actions */}
           <div className="pd-actions">
             {qty > 0 ? (
               <div className="pd-counter" role="group" aria-label={`Quantity for ${product.name}`}>
@@ -238,7 +357,7 @@ export default function ProductDetails() {
               <button
                 type="button"
                 className="pd-btn-outline"
-                onClick={() => addToCart({ ...product, image }, 1)}
+                onClick={() => addToCart({ ...product, image: product.image }, 1)}
               >
                 <FaShoppingCart /> Add to Cart
               </button>
@@ -252,30 +371,6 @@ export default function ProductDetails() {
               Buy Now <FaArrowRight />
             </button>
           </div>
-
-          {/* Secondary Utility Actions */}
-          <div className="pd-secondary-actions">
-            <button
-              type="button"
-              className={`pd-wishlist-btn ${liked ? "is-liked" : ""}`}
-              onClick={() => toggleWishlist({ ...product, image })}
-            >
-              {liked ? <FaHeart /> : <FaRegHeart />}
-              {liked ? "Saved in Wishlist" : "Save to Wishlist"}
-            </button>
-
-            <Link to="/contact" className="pd-consult-btn">
-              <FaPhoneAlt /> Free Consultation
-            </Link>
-          </div>
-
-          {/* Highlights List */}
-          <ul className="pd-highlights">
-            <li><FaCheckCircle /> High-efficiency components built for Indian weather</li>
-            <li><FaCheckCircle /> Complete subsidy documentation &amp; net metering help</li>
-            <li><FaCheckCircle /> Fast installation by Solarex certified engineers</li>
-            <li><FaCheckCircle /> Dedicated post-installation maintenance support</li>
-          </ul>
         </div>
       </div>
 
@@ -283,8 +378,8 @@ export default function ProductDetails() {
       <div className="pd-tabs-section">
         <div className="pd-tabs-bar" role="tablist">
           {[
-            { id: "overview", label: "Overview" },
             { id: "specs", label: "Technical Specifications" },
+            { id: "overview", label: "Overview" },
             { id: "warranty", label: "Installation & Warranty" },
           ].map((tab) => (
             <button
@@ -302,24 +397,12 @@ export default function ProductDetails() {
 
         <div className="pd-tab-panel">
           {activeTab === "overview" && (
-            <div className="pd-overview-grid">
-              <div className="pd-overview-card">
-                <h3>Designed for Maximum Solar Savings</h3>
-                <p>
-                  The <strong>{product.name}</strong> is tailored to deliver dependable,
-                  clean energy generation with minimal upkeep. Whether upgrading a residential
-                  rooftop or powering a commercial facility, Solarex ensures optimal sizing,
-                  safe wiring, and high return on investment.
-                </p>
-              </div>
-              <div className="pd-overview-card">
-                <h3>Why Choose Solarex?</h3>
-                <ul>
-                  <li>Transparent pricing with zero hidden installation charges</li>
-                  <li>Government-approved MNRE &amp; DISCOM compliant hardware</li>
-                  <li>Real-time monitoring options for effortless tracking</li>
-                </ul>
-              </div>
+            <div className="pd-overview-card">
+              {product.overview ? (
+                <div dangerouslySetInnerHTML={{ __html: product.overview }} />
+              ) : (
+                <p>{stripHtml(product.description) || "Premium Solarex product built for reliable performance."}</p>
+              )}
             </div>
           )}
 
@@ -337,20 +420,20 @@ export default function ProductDetails() {
           {activeTab === "warranty" && (
             <div className="pd-overview-grid">
               <div className="pd-overview-card">
-                <h3>End-to-End Installation</h3>
-                <p>
-                  Our team handles site inspection, structural layout design, earthing,
-                  lightning protection, and net metering approvals so your transition to
-                  solar is smooth and stress-free.
-                </p>
+                <h3>Installation Details</h3>
+                {product.installationDetails ? (
+                  <div dangerouslySetInnerHTML={{ __html: product.installationDetails }} />
+                ) : (
+                  <p>Professional installation support by certified Solarex engineers.</p>
+                )}
               </div>
               <div className="pd-overview-card">
-                <h3>Comprehensive Warranty</h3>
-                <p>
-                  Backed by industry-leading performance warranties and responsive local
-                  service support from Solarex to keep your system running at peak output
-                  year after year.
-                </p>
+                <h3>Warranty Details</h3>
+                {product.warrantyDetails ? (
+                  <div dangerouslySetInnerHTML={{ __html: product.warrantyDetails }} />
+                ) : (
+                  <p>Backed by manufacturer and Solarex performance warranty support.</p>
+                )}
               </div>
             </div>
           )}
@@ -372,11 +455,9 @@ export default function ProductDetails() {
 
           <div className="pd-related-grid">
             {related.map((item) => {
-              const rImg = item.images?.[0] || "";
+              const rImg = item.image || "";
               const rQty = getItemQty(item.id);
               const rLiked = isWishlisted(item.id);
-              const rSlug = item.slug || slugifyProduct(item.name);
-
               return (
                 <article className="pd-rel-card" key={item.id}>
                   <button
@@ -388,11 +469,11 @@ export default function ProductDetails() {
                     {rLiked ? <FaHeart /> : <FaRegHeart />}
                   </button>
 
-                  <Link to={`/product/${rSlug}`} className="pd-rel-link">
+                  <Link to={`/product/${item.slug}`} className="pd-rel-link">
                     <div className="pd-rel-img">
                       {rImg ? <img src={rImg} alt={item.name} loading="lazy" /> : <FaSolarPanel />}
                     </div>
-                    <span className="pd-rel-cat">{item.subCategory || item.category}</span>
+                    <span className="pd-rel-cat">{item.type || item.category}</span>
                     <h3>{item.name}</h3>
                     <p className="pd-rel-price">{formatINR(item.price)}</p>
                   </Link>
